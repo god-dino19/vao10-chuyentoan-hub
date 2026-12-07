@@ -1,0 +1,368 @@
+import { useState, useCallback, useEffect } from 'react';
+import {
+  LayoutDashboard,
+  Map,
+  BookMarked,
+  FlaskConical,
+  Compass,
+  Settings as SettingsIcon,
+  Flame,
+  GraduationCap,
+  Sun,
+  Moon,
+} from 'lucide-react';
+import { useProgress } from './hooks/useProgress';
+import Dashboard from './pages/Dashboard';
+import Roadmap from './pages/Roadmap';
+import MistakeLog from './pages/MistakeLog';
+import LabTools from './pages/LabTools';
+import GeometryStudio from './pages/GeometryStudio';
+import Settings from './pages/Settings';
+import LessonView from './pages/LessonView';
+
+const THEME_STORAGE_KEY = 'vao10_theme';
+
+const NAV_TABS = [
+  { id: 'dashboard', label: 'Tổng quan', Icon: LayoutDashboard },
+  { id: 'roadmap', label: 'Lộ trình', Icon: Map },
+  { id: 'mistakes', label: 'Sổ tay lỗi sai', Icon: BookMarked },
+  { id: 'lab', label: 'Phòng Luyện Thi', Icon: FlaskConical },
+  { id: 'geometry-studio', label: 'Xưởng Hình học', Icon: Compass },
+  { id: 'settings', label: 'Cài đặt', Icon: SettingsIcon },
+];
+
+function getInitialTheme() {
+  if (typeof window === 'undefined') return 'light';
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'dark' || saved === 'light') return saved;
+  } catch {
+    // Ignore storage error
+  }
+  return 'light';
+}
+
+export default function App() {
+  const {
+    progressMap,
+    notesMap,
+    mistakes,
+    studyDates,
+    lastLessonId,
+    dailyGoal,
+    streak,
+    todayCount,
+    setStatus,
+    saveNote,
+    addMistake,
+    deleteMistake,
+    setLastLessonId,
+    setDailyGoal,
+    exportData,
+    importData,
+    resetData,
+  } = useProgress();
+
+  const [theme, setTheme] = useState(getInitialTheme);
+  const [activeTab, setActiveTab] = useState(() => {
+    if (typeof window !== 'undefined' && window.location.pathname === '/geometry-studio') {
+      return 'geometry-studio';
+    }
+    return 'dashboard';
+  });
+  const [activeLessonId, setActiveLessonId] = useState(null);
+  const [roadmapStageFilter, setRoadmapStageFilter] = useState('all');
+  const [studioPresetId, setStudioPresetId] = useState('hh-1');
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage error
+    }
+    return () => {};
+  }, [theme]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      if (window.location.pathname === '/geometry-studio') {
+        setActiveTab('geometry-studio');
+        setActiveLessonId(null);
+      } else if (activeTab === 'geometry-studio') {
+        setActiveTab('dashboard');
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [activeTab]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
+
+  const handleSelectTab = useCallback((tabId) => {
+    setActiveTab(tabId);
+    setActiveLessonId(null);
+    if (tabId === 'roadmap') {
+      setRoadmapStageFilter('all');
+    }
+    if (typeof window !== 'undefined') {
+      const targetPath = tabId === 'geometry-studio' ? '/geometry-studio' : '/';
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState(null, '', targetPath);
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleOpenGeometryStudio = useCallback((presetId = 'hh-1') => {
+    if (presetId) setStudioPresetId(presetId);
+    setActiveTab('geometry-studio');
+    setActiveLessonId(null);
+    if (typeof window !== 'undefined' && window.location.pathname !== '/geometry-studio') {
+      window.history.pushState(null, '', '/geometry-studio');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleOpenPartRoadmap = useCallback((partId) => {
+    setRoadmapStageFilter(partId);
+    setActiveTab('roadmap');
+    setActiveLessonId(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleOpenLesson = useCallback(
+    (lessonId) => {
+      if (!lessonId) return;
+      setLastLessonId(lessonId);
+      setActiveLessonId(lessonId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [setLastLessonId]
+  );
+
+  const handleBackFromLesson = useCallback(() => {
+    setActiveLessonId(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleLessonStatusChange = useCallback(
+    (arg1, arg2) => {
+      if (arg2 !== undefined) {
+        setStatus(arg1, arg2);
+      } else if (activeLessonId) {
+        setStatus(activeLessonId, arg1);
+      }
+    },
+    [activeLessonId, setStatus]
+  );
+
+  const handleLessonSaveNote = useCallback(
+    (arg1, arg2) => {
+      if (arg2 !== undefined) {
+        saveNote(arg1, arg2);
+      } else if (activeLessonId) {
+        saveNote(activeLessonId, arg1);
+      }
+    },
+    [activeLessonId, saveNote]
+  );
+
+  return (
+    <div className="min-h-screen bg-[#F6F7F4] dark:bg-[#0B1311] text-slate-800 dark:text-slate-100 font-sans flex flex-col transition-colors duration-200">
+      {/* Thanh Header cố định */}
+      <header className="sticky top-0 z-40 bg-white/90 dark:bg-[#111C19]/92 backdrop-blur-md border-b border-slate-200/90 dark:border-[#1E322C]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="h-16 flex items-center justify-between gap-3">
+            {/* Góc trái: Logo Vào 10 Chuyên Toán Hub */}
+            <button
+              type="button"
+              onClick={() => handleSelectTab('dashboard')}
+              className="flex items-center gap-2.5 text-left group cursor-pointer shrink-0"
+            >
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#065F46] to-[#0F766E] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                <GraduationCap className="w-5 h-5" />
+              </div>
+              <div className="leading-tight">
+                <div className="text-base font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <span>Vào 10 Chuyên Toán</span>
+                  <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/70 text-[#065F46] dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                    Hub
+                  </span>
+                </div>
+                <div className="hidden sm:block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  KHTN &amp; Sở GD&amp;ĐT Hà Nội
+                </div>
+              </div>
+            </button>
+
+            {/* Ở giữa: Active Underline / Soft Tint Pill (Desktop) */}
+            <nav
+              aria-label="Điều hướng chính"
+              className="hidden md:flex items-center gap-1"
+            >
+              {NAV_TABS.map((tab) => {
+                const NavIcon = tab.Icon;
+                const isCurrent = !activeLessonId && activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => handleSelectTab(tab.id)}
+                    className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border-b-2 ${
+                      isCurrent
+                        ? 'bg-emerald-50/80 dark:bg-emerald-950/50 text-[#065F46] dark:text-emerald-300 border-[#065F46] dark:border-emerald-400'
+                        : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-[#065F46] dark:hover:text-emerald-300 hover:bg-slate-100/70 dark:hover:bg-white/5 rounded-xl'
+                    }`}
+                  >
+                    <NavIcon className="w-4 h-4 shrink-0" />
+                    <span>{tab.label}</span>
+                    {tab.id === 'mistakes' && mistakes.length > 0 && (
+                      <span
+                        className={`font-mono text-[11px] px-1.5 py-0.2 rounded-full ${
+                          isCurrent
+                            ? 'bg-[#065F46] text-white dark:bg-emerald-500 dark:text-slate-950'
+                            : 'bg-amber-100 dark:bg-amber-950/60 text-[#D97706] dark:text-amber-300'
+                        }`}
+                      >
+                        {mistakes.length}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </nav>
+
+            {/* Góc phải: Theme Toggle + Streak */}
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                title={theme === 'dark' ? 'Chuyển sang Chế độ Sáng' : 'Chuyển sang Chế độ Tối'}
+                aria-label="Chuyển đổi giao diện Sáng / Tối"
+                className="w-9 h-9 rounded-xl border border-slate-200 dark:border-[#1E322C] bg-slate-50 dark:bg-[#0B1311] text-slate-600 dark:text-amber-300 hover:border-emerald-300 dark:hover:border-emerald-700 flex items-center justify-center transition-colors cursor-pointer"
+              >
+                {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              </button>
+
+              <div
+                title={`Chuỗi ngày học liên tiếp: ${streak} ngày`}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 px-3 py-1.5"
+              >
+                <Flame className="w-4 h-4 text-[#D97706] dark:text-amber-400 fill-amber-400/25" />
+                <span className="font-mono text-sm font-extrabold text-[#D97706] dark:text-amber-300">
+                  {streak}
+                </span>
+                <span className="hidden sm:inline text-xs font-semibold text-amber-900/80 dark:text-amber-200/80">
+                  ngày
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Thanh Tab trên màn hình nhỏ (Mobile) */}
+          <nav
+            aria-label="Điều hướng di động"
+            className="md:hidden flex items-center gap-1 overflow-x-auto pb-2.5 pt-0.5"
+          >
+            {NAV_TABS.map((tab) => {
+              const NavIcon = tab.Icon;
+              const isCurrent = !activeLessonId && activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => handleSelectTab(tab.id)}
+                  className={`flex-1 min-w-fit inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border-b-2 ${
+                    isCurrent
+                      ? 'bg-emerald-50 dark:bg-emerald-950/60 text-[#065F46] dark:text-emerald-300 border-[#065F46] dark:border-emerald-400'
+                      : 'border-transparent bg-slate-100/80 dark:bg-[#0B1311] text-slate-600 dark:text-slate-400'
+                  }`}
+                >
+                  <NavIcon className="w-3.5 h-3.5 shrink-0" />
+                  <span className="whitespace-nowrap">{tab.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+      </header>
+
+      {/* Nội dung trang chính / LessonView */}
+      <main
+        className={`flex-1 w-full mx-auto ${
+          !activeLessonId && activeTab === 'geometry-studio'
+            ? 'max-w-[1600px] px-2 sm:px-4 pt-3'
+            : 'max-w-6xl px-4 sm:px-6 pt-6'
+        }`}
+      >
+        {activeLessonId ? (
+          <LessonView
+            lessonId={activeLessonId}
+            onBack={handleBackFromLesson}
+            onSelectLesson={handleOpenLesson}
+            onOpenGeometryStudio={handleOpenGeometryStudio}
+            status={progressMap[activeLessonId] || 'not_started'}
+            onChangeStatus={handleLessonStatusChange}
+            note={notesMap[activeLessonId] || ''}
+            onSaveNote={handleLessonSaveNote}
+            onAddMistake={addMistake}
+          />
+        ) : activeTab === 'dashboard' ? (
+          <Dashboard
+            progressMap={progressMap}
+            mistakes={mistakes}
+            studyDates={studyDates}
+            streak={streak}
+            todayCount={todayCount}
+            dailyGoal={dailyGoal}
+            lastLessonId={lastLessonId}
+            onOpenLesson={handleOpenLesson}
+            onOpenPart={handleOpenPartRoadmap}
+            onNavigateTab={handleSelectTab}
+          />
+        ) : activeTab === 'roadmap' ? (
+          <Roadmap
+            progressMap={progressMap}
+            notesMap={notesMap}
+            initialStage={roadmapStageFilter}
+            onOpenLesson={handleOpenLesson}
+          />
+        ) : activeTab === 'mistakes' ? (
+          <MistakeLog
+            mistakes={mistakes}
+            onAddMistake={addMistake}
+            onDeleteMistake={deleteMistake}
+          />
+        ) : activeTab === 'lab' ? (
+          <LabTools
+            mistakes={mistakes}
+            onAddMistake={addMistake}
+            onDeleteMistake={deleteMistake}
+          />
+        ) : activeTab === 'geometry-studio' ? (
+          <GeometryStudio key={studioPresetId} initialPresetId={studioPresetId} />
+        ) : (
+          <Settings
+            dailyGoal={dailyGoal}
+            onChangeDailyGoal={setDailyGoal}
+            progressMap={progressMap}
+            notesMap={notesMap}
+            mistakes={mistakes}
+            streak={streak}
+            onExportData={exportData}
+            onImportData={importData}
+            onResetData={resetData}
+          />
+        )}
+      </main>
+    </div>
+  );
+}
