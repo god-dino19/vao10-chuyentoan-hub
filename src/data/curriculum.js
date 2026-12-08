@@ -22,10 +22,10 @@ export const STAGES = [
   },
   {
     id: 4,
-    name: 'Phần 4: Tiếng Anh Điều kiện, Chiến thuật Casio & Tài liệu',
-    shortName: 'Anh ĐK & Chiến thuật',
-    description: 'Chiến thuật 120 phút, Casio fx-580/880, Checklist 12 lỗi oan, Tiếng Anh ĐK & kho tài liệu miễn phí.',
-    count: 4,
+    name: 'Phần 4: Chiến thuật Phòng thi & Casio Thực chiến',
+    shortName: 'Chiến thuật & Casio',
+    description: 'Chiến thuật 120 phút, Trạm khóa điểm 8,5–9,5, Checklist 12 lỗi oan & Cẩm nang Casio fx-580VN X / fx-880BTG.',
+    count: 2,
   },
 ];
 
@@ -721,11 +721,11 @@ export const CURRICULUM = [
     isReady: true,
   },
 
-  // Phần 4: Tiếng Anh Điều kiện, Chiến thuật Casio & Kho Tài liệu Miễn phí
+  // Phần 4: Chiến thuật Phòng thi & Casio Thực chiến
   {
     id: 'tl-1',
     stage: 4,
-    stageName: 'Phần 4: Tiếng Anh Điều kiện, Chiến thuật Casio & Tài liệu',
+    stageName: 'Phần 4: Chiến thuật Phòng thi & Casio Thực chiến',
     subject: 'Chiến thuật & Casio',
     title: 'Chiến thuật phòng thi 120 phút, Trạm khóa điểm 8,5–9,5 & Checklist 12 lỗi mất điểm oan',
     difficulty: 'Nền tảng',
@@ -736,35 +736,13 @@ export const CURRICULUM = [
   {
     id: 'tl-2',
     stage: 4,
-    stageName: 'Phần 4: Tiếng Anh Điều kiện, Chiến thuật Casio & Tài liệu',
+    stageName: 'Phần 4: Chiến thuật Phòng thi & Casio Thực chiến',
     subject: 'Chiến thuật & Casio',
     title: 'Cẩm nang Bấm máy tính Casio thực chiến (fx-580VN X & fx-880BTG)',
     difficulty: 'Nền tảng',
     examWeight: 'Kiểm chứng tức thì Câu II, Câu III & Soi điểm rơi Câu V',
     estimatedTime: '15 phút',
     isReady: true,
-  },
-  {
-    id: 'anh-1',
-    stage: 4,
-    stageName: 'Phần 4: Tiếng Anh Điều kiện, Chiến thuật Casio & Tài liệu',
-    subject: 'Tiếng Anh ĐK',
-    title: 'Checklist ngữ pháp THCS tránh điểm liệt < 4.0',
-    difficulty: 'Nền tảng',
-    examWeight: 'Điều kiện ≥ 4.0 (KHTN) & Hệ số 1 (Sở HN)',
-    estimatedTime: '35 phút',
-    isReady: false,
-  },
-  {
-    id: 'tl-3',
-    stage: 4,
-    stageName: 'Phần 4: Tiếng Anh Điều kiện, Chiến thuật Casio & Tài liệu',
-    subject: 'Kho Tài liệu',
-    title: 'Kho link miễn phí: HSGS, ToanMath, Molympiad, Epsilon, TAK12...',
-    difficulty: 'Nền tảng',
-    examWeight: 'Tài nguyên tham khảo chuẩn',
-    estimatedTime: '20 phút',
-    isReady: false,
   },
 ];
 

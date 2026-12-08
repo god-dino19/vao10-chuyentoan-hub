@@ -21,7 +21,7 @@ function projectPointToLine(P, A, B) {
   return [A[0] + t * dx, A[1] + t * dy];
 }
 
-function secondCircleIntersection(P, dirPt, O, R) {
+function secondCircleIntersection(P, dirPt, O) {
   const dx = dirPt[0] - P[0];
   const dy = dirPt[1] - P[1];
   const a = dx * dx + dy * dy;
@@ -73,7 +73,7 @@ function PlaneHN2025() {
     const B = ptOnCircle(155);
     const C = ptOnCircle(25);
     const D = projectPointToLine(A, B, C);
-    const E = secondCircleIntersection(A, D, O, R);
+    const E = secondCircleIntersection(A, D, O);
     const K = projectPointToLine(E, A, B);
     const P = [2 * O[0] - A[0], 2 * O[1] - A[1]];
     const S = lineIntersection(A, O, B, C);
@@ -237,10 +237,10 @@ function PlaneHN2026() {
     const H = [A[0] + 0.36 * (B[0] - A[0]), A[1] + 0.36 * (B[1] - A[1])];
     const D = [H[0], O[1]]; // HD perp BC (BC is horizontal!)
     const E = lineIntersection(H, D, A, C);
-    const F = secondCircleIntersection(C, H, O, R);
+    const F = secondCircleIntersection(C, H, O);
     // AM perp ED (ED is vertical, so AM is horizontal!)
     const M = lineIntersection(A, [A[0] + 100, A[1]], D, F);
-    const K = secondCircleIntersection(B, M, O, R);
+    const K = secondCircleIntersection(B, M, O);
     const M_hc = midPt(H, C);
     const r_hc = dist(H, C) / 2;
     const M_eh = midPt(E, H);

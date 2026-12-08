@@ -52,6 +52,12 @@ function fmtCoord(P) {
   return `(${Number(P[0].toFixed(2))}, ${Number(P[1].toFixed(2))})`;
 }
 
+const DEFAULT_VERTICES = {
+  A: [1, 4],
+  B: [0, 0],
+  C: [5, 0],
+};
+
 export default function GeometryDiagram({ geometry }) {
   const [layers, setLayers] = useState({
     altitudes: true,
@@ -61,11 +67,7 @@ export default function GeometryDiagram({ geometry }) {
   });
   const [copied, setCopied] = useState(false);
 
-  const vertices = geometry?.vertices || {
-    A: [1, 4],
-    B: [0, 0],
-    C: [5, 0],
-  };
+  const vertices = geometry?.vertices || DEFAULT_VERTICES;
 
   const geo = useMemo(() => {
     const A = vertices.A;

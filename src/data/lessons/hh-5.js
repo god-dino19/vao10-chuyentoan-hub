@@ -44,7 +44,7 @@ export default {
       type: 'warning',
       title: 'Lỗi dễ mất điểm oan',
       content: `- **Nhầm chân đường phân giác trong với tiếp điểm $D$ trên $BC$:** Hai điểm này chỉ trùng nhau khi $\\triangle ABC$ cân tại $A$ ($AB = AC$).
-- **Khi trực tâm $H$ rơi ra ngoài tam giác tù ($\widehat{PJD} = 135^\\circ$):** Phải vẽ hình cẩn thận để xác định đúng thứ tự điểm trên đường thẳng (ví dụ $S, J, H$ với $S \\in AD$), tránh cộng nhầm góc trong với góc kề bù.`,
+- **Khi trực tâm $H$ rơi ra ngoài tam giác tù ($\\widehat{PJD} = 135^\\circ$):** Phải vẽ hình cẩn thận để xác định đúng thứ tự điểm trên đường thẳng (ví dụ $S, J, H$ với $S \\in AD$), tránh cộng nhầm góc trong với góc kề bù.`,
     },
   ],
   examples: [

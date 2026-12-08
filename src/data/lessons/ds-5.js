@@ -16,8 +16,8 @@ export default {
     {
       type: 'intuition',
       title: 'Nghĩ đơn giản trước khi vào công thức',
-      content: `- Giả sử bạn cần chứng minh phân số $\\frac{a^3}{a^2 + b^2}$ **lớn hơn hoặc bằng** ($\ge$) một biểu thức đẹp. Nếu bạn dùng thẳng AM-GM cho mẫu $a^2 + b^2 \\ge 2ab$, thì phân số lại bị **nhỏ hơn hoặc bằng** ($\le \\frac{a^3}{2ab}$) — ngược mất chiều cần chứng minh!
-- Mẹo rất hay là **tách ra rồi trừ đi**: $\\frac{a^3}{a^2 + b^2} = a - \\frac{ab^2}{a^2 + b^2}$. Lúc này phân số bị mang dấu **trừ** ở đằng trước, nên khi đánh giá mẫu $a^2 + b^2 \\ge 2ab$, dấu $\le$ bị dấu trừ đảo ngược lại thành dấu $\\ge$ đúng như ý muốn!`,
+      content: `- Giả sử bạn cần chứng minh phân số $\\frac{a^3}{a^2 + b^2}$ **lớn hơn hoặc bằng** ($\\ge$) một biểu thức đẹp. Nếu bạn dùng thẳng AM-GM cho mẫu $a^2 + b^2 \\ge 2ab$, thì phân số lại bị **nhỏ hơn hoặc bằng** ($\\le \\frac{a^3}{2ab}$) — ngược mất chiều cần chứng minh!
+- Mẹo rất hay là **tách ra rồi trừ đi**: $\\frac{a^3}{a^2 + b^2} = a - \\frac{ab^2}{a^2 + b^2}$. Lúc này phân số bị mang dấu **trừ** ở đằng trước, nên khi đánh giá mẫu $a^2 + b^2 \\ge 2ab$, dấu $\\le$ bị dấu trừ đảo ngược lại thành dấu $\\ge$ đúng như ý muốn!`,
     },
     {
       type: 'theorem',

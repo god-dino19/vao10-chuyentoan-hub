@@ -53,7 +53,7 @@ const PART_THEMES = {
     Icon: BookOpen,
   },
   4: {
-    label: 'Tiếng Anh ĐK & Tài liệu',
+    label: 'Chiến thuật & Casio',
     colorHex: '#6D28D9',
     badgeClass:
       'bg-violet-50 text-[#6D28D9] border-violet-200 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800',
