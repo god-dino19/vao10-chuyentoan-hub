@@ -18,7 +18,7 @@ const STAGE_TABS = [
   { id: 1, label: 'Phần 1: KHTN' },
   { id: 2, label: 'Phần 2: Sở HN' },
   { id: 3, label: 'Phần 3: Văn 2018' },
-  { id: 4, label: 'Phần 4: Anh & TL' },
+  { id: 4, label: 'Phần 4: Chiến thuật & Casio' },
 ];
 
 const STATUS_FILTERS = [
@@ -160,7 +160,7 @@ export function Roadmap({ progressMap = {}, notesMap = {}, initialStage = 'all',
               Lộ trình chi tiết <span className="font-mono text-[#065F46] dark:text-emerald-400">{CURRICULUM.length}</span> bài học
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Chọn từng học phần hoặc tìm nhanh chuyên đề Toán Chuyên KHTN, Sở Hà Nội, Ngữ văn 2018 &amp; Tiếng Anh.
+              Chọn từng học phần hoặc tìm nhanh chuyên đề Toán Chuyên KHTN, Sở Hà Nội, Ngữ văn 2018 &amp; Chiến thuật Casio.
             </p>
           </div>
 
