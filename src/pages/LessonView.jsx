@@ -24,6 +24,11 @@ import MathMarkdown from '../components/MathMarkdown';
 import GeometryDiagram from '../components/GeometryDiagram';
 import MindMapViewer from '../components/MindMapViewer';
 import MathVisualWidget from '../components/MathVisualWidget';
+import RhetoricMatrix from '../components/interactive/RhetoricMatrix';
+import TemplateBuilder from '../components/interactive/TemplateBuilder';
+import OutlineStepper from '../components/interactive/OutlineStepper';
+import VisualDiagram from '../components/interactive/VisualDiagram';
+import QuickCalcQuiz from '../components/interactive/QuickCalcQuiz';
 import GeometryStudio from './GeometryStudio';
 
 const STATUS_OPTIONS = [
@@ -418,6 +423,17 @@ export default function LessonView({
 
       {/* Interactive Math Visual (for Số học / Đại số lessons) */}
       {lesson.visual && <MathVisualWidget visual={lesson.visual} />}
+
+      {/* Interactive Visual Diagram (for Toán Sở HN plane/solid/stats/opt) */}
+      {lesson.visualDiagram && <VisualDiagram key={`vd-${lessonId}`} diagram={lesson.visualDiagram} />}
+
+      {/* Interactive Quick Calc Quiz (1-tap reflex check) */}
+      {lesson.quickQuiz && <QuickCalcQuiz key={`qq-${lessonId}`} quiz={lesson.quickQuiz} />}
+
+      {/* Interactive Literature Components (for Ngữ văn 2018 lessons) */}
+      {lesson.rhetoricMatrix && <RhetoricMatrix data={lesson.rhetoricMatrix} />}
+      {lesson.templateBuilder && <TemplateBuilder data={lesson.templateBuilder} />}
+      {lesson.outlineStepper && <OutlineStepper data={lesson.outlineStepper} />}
 
       {/* Geometry Diagram Section (if present) */}
       {lesson.geometry && (

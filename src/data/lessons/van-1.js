@@ -1,97 +1,86 @@
 export default {
   id: 'van-1',
-  title: 'Đọc hiểu 5 thể loại, Tiếng Việt trọng tâm & Công thức tu từ 3 bước',
+  title: 'Bản đồ đề Văn 2018 (Sở HN vs KHTN) & Lọc ngôn ngữ sáo rỗng',
   part: 3,
   subject: 'Ngữ văn 2018',
   level: 'Nền tảng',
-  examWeight: '4.0 điểm (Phần I Đề Văn GDPT 2018)',
-  estimatedTime: '45 phút',
+  examWeight: 'Toàn đề 10.0 điểm (Sở HN & Chuyên KHTN)',
+  estimatedTime: '10 phút',
   isPlaceholder: false,
   callouts: [
     {
-      type: 'theorem',
-      title: 'Ma trận 5 Thể loại Đọc hiểu & Kiến thức Tiếng Việt trọng tâm',
-      content: `Theo chương trình **GDPT 2018**, ngữ liệu Phần Đọc hiểu hoàn toàn **nằm ngoài SGK**, thuộc 1 trong 5 nhóm thể loại:
-1. **Thơ (Thơ tự do, thơ 7–8 chữ, song thất lục bát):** Chú ý thể thơ, vần/nhịp, hình ảnh, nhân vật trữ tình, mạch cảm xúc.
-2. **Truyện ngắn:** Chú ý ngôi kể (ngôi 1 / ngôi 3), điểm nhìn, tình huống truyện, chi tiết đắt giá, lời người kể chuyện & lời nhân vật.
-3. **Kí / Tản văn:** Kết hợp tự sự và trữ tình; chất liệu đời thực giàu cảm xúc cá nhân.
-4. **Văn bản nghị luận:** Luận đề (vấn đề chính), luận điểm, lí lẽ và bằng chứng (dẫn chứng).
-5. **Văn bản thông tin:** Phương tiện phi ngôn ngữ (số liệu, bảng biểu, hình ảnh), sa-pô, cách triển khai thông tin (nguyên nhân – kết quả, phân loại, trình tự thời gian).
+      type: 'intuition',
+      title: 'Tư duy cốt lõi: Giám khảo chấm điều gì ở đề Văn GDPT 2018?',
+      content: `Thực tiễn hai mùa thi **2025 và 2026** cho thấy đề thi Ngữ văn chương trình mới với **100% ngữ liệu ngoài SGK** không chấm khả năng học thuộc văn mẫu. Giám khảo đo trực tiếp **3 năng lực thực chất**:
+1. **Đọc hiểu nhanh văn bản lạ** (bắt đúng thể loại, từ khóa, mạch ý).
+2. **Phân tích tín hiệu nghệ thuật trong dung lượng chặt** (~200 chữ, không lan man).
+3. **Giải quyết vấn đề xã hội có căn cứ** (lập luận trực diện, bằng chứng xác thực, giải pháp khả thi).
 
-**Tiếng Việt trọng tâm hay hỏi:**
-- **Biện pháp tu từ:** So sánh, ẩn dụ, nhân hóa, hoán dụ, điệp ngữ, liệt kê, nói giảm nói tránh, tương phản, câu hỏi tu từ.
-- **Thành phần biệt lập:** Tình thái, cảm thán, gọi – đáp, phụ chú (thường đặt trong ngoặc đơn hoặc giữa hai dấu gạch ngang).
-- **Phép liên kết câu:** Phép lặp, phép thế, phép nối, phép đồng nghĩa / trái nghĩa / liên tưởng.`,
+Học sinh giỏi khối Tự nhiên thực chất có lợi thế rất lớn về tư duy mạch lạc — chỉ cần **không cố bắt chước lối viết bay bổng, sáo mòn kiểu văn mẫu cũ** là bài viết đã sắc nét và thuyết phục hơn hẳn.`,
+    },
+    {
+      type: 'theorem',
+      title: 'Bảng đối chiếu cấu trúc đề: Sở GD&ĐT Hà Nội vs THPT Chuyên KHTN',
+      content: `Ở cả hai kỳ thi, thời gian làm bài đều là **120 phút** với cấu trúc tổng thể **4,0 điểm Đọc hiểu – 6,0 điểm Viết** (2,0đ đoạn NLVH ~200 chữ + 4,0đ bài NLXH). Điểm dị biệt cốt lõi nằm ở Phần I và biên độ dung lượng bài NLXH:
+
+| Tiêu chí đối chiếu | Sở GD&ĐT Hà Nội (Công lập) | THPT Chuyên KHTN – ĐHQGHN (Môn điều kiện) |
+| :--- | :--- | :--- |
+| **Vai trò điểm số** | Tính trực tiếp vào tổng điểm xét tuyển lớp 10 công lập. | Môn điều kiện, không tính vào điểm trúng tuyển chuyên nhưng bắt buộc đạt **≥ 4,0 điểm** và không bị đình chỉ thi. |
+| **Cấu trúc Phần I (4,0đ)** | **5 câu tự luận Đọc hiểu** (0,5 + 0,5 + 1,0 + 1,0 + 1,0). | **4 câu Trắc nghiệm Tiếng Việt** (1,0đ, mỗi câu 0,25đ) + **4 câu tự luận Đọc hiểu** (3,0đ: 0,5 + 0,5 + 1,0 + 1,0). |
+| **Cấu trúc Phần II (6,0đ)** | Câu 1: Đoạn NLVH ~200 chữ (2,0đ). Câu 2: Bài NLXH ~400 chữ (4,0đ). | Câu 1: Đoạn NLVH ~200 chữ (2,0đ). Câu 2: Bài NLXH (4,0đ; phụ lục tháng 3/2026 ghi **1,5–2 trang**, đề thực tế 2026 ghi **~400 chữ**). |
+| **Ngữ liệu thực tế 2025–2026** | **2025:** Thơ *Hạnh phúc* (Giang Nam); NLXH niềm vui tuổi học trò. **2026:** Thơ *Trăng trong rừng và những đứa trẻ* (Thanh Thảo); NLXH giải pháp kết nối. | **2025:** Truyện *Gọi con*; NLXH về sự thấu hiểu. **2026:** Thơ *Khúc dân ca* (Nguyễn Duy); NLXH nuôi dưỡng giá trị tâm hồn. |
+| **Trọng tâm ôn luyện** | Không học tủ thơ vì cấu trúc GDPT 2018 bao phủ cả truyện, kí, nghị luận, thông tin. Tập trung cao cho dạng đề **đề xuất giải pháp thực tế**. | Chắc kiến thức Tiếng Việt THCS để lấy trọn **1,0đ trắc nghiệm**; luyện kỹ năng **co giãn bài NLXH** ở cả hai biên độ (400 chữ ↔ 1,5–2 trang). |`,
     },
     {
       type: 'mindset',
-      title: 'Công thức trả lời Biện pháp tu từ 3 bước (Ăn trọn 1.0 điểm)',
-      content: `Mọi câu hỏi *"Chỉ ra và nêu tác dụng của biện pháp tu từ..."* **bắt buộc** trình bày đủ 3 ý rõ ràng:
-- **Bước 1 (Nhận diện – 0.25đ):** Gọi đúng tên biện pháp tu từ + **trích dẫn chính xác** từ ngữ/hình ảnh chứa biện pháp đó trong ngoặc kép.
-- **Bước 2 (Tác dụng nghệ thuật – 0.25đ):** Giúp câu văn/câu thơ thêm sinh động, giàu hình ảnh, giàu sức biểu cảm, tạo nhịp điệu hài hòa / nhấn mạnh ý...
-- **Bước 3 (Tác dụng nội dung – 0.50đ):** Qua đó làm nổi bật điều gì (vẻ đẹp của đối tượng, chiều sâu tâm trạng) và thể hiện thái độ, tình cảm gì của tác giả (trân trọng, ngợi ca, xót xa, nhắc nhở...).`,
+      title: 'Bộ lọc ngôn ngữ: Loại bỏ cụm từ sáo rỗng, thay bằng diễn đạt trực diện',
+      content: `Học sinh giỏi khối Tự nhiên dễ tự làm giảm sức thuyết phục của bài văn nếu lắp các cụm từ mòn sáo vào bài. Hãy thay ngay bằng cách gọi đúng bản chất:
+
+| Cụm từ sáo rỗng cần loại bỏ | Lý do nên bỏ | Cách diễn đạt trực diện, sắc nét thay thế |
+| :--- | :--- | :--- |
+| *"Bức tranh muôn màu"*, *"thanh âm trong trẻo"*, *"khúc ca tuyệt đẹp"* | Mòn sáo, lắp vào đề nào cũng được nên không thể hiện năng lực đọc riêng của thí sinh. | Gọi đúng sắc thái của văn bản: *"không gian làng quê chật vật mà ấm tình"*, *"giọng thơ trầm lắng, day dứt"*. |
+| *"Hành trang bước vào đời"*, *"ngọn hải đăng soi sáng"*, *"chìa khóa vàng"* | Ẩn dụ mòn, dễ tạo cảm giác viết theo mẫu AI hoặc học vẹt. | Nêu đúng cơ chế tác động: *"nền tảng giúp người trẻ tự chủ"*, *"điểm tựa tinh thần khi đối mặt áp lực"*. |
+| *"Chạm đến trái tim người đọc"*, *"lắng đọng mãi theo dòng chảy thời gian"* | Tán dương chung chung, không chứng minh được giá trị cụ thể của tác phẩm. | Chỉ rõ dư âm thực chất: *"khiến người đọc tự nhìn lại cách ứng xử với cha mẹ"*, *"đặt ra câu hỏi khó né tránh về lòng tự trọng"*. |
+| *"Trong xã hội hiện đại ngày nay, khi cuộc sống ngày càng phát triển..."* | Rào đón dài dòng, lãng phí dung lượng quý giá trong bài 400 chữ. | Mở thẳng bằng một **nghịch lý** hoặc **quan sát cụ thể** trong chính đời sống học sinh. |`,
     },
     {
       type: 'warning',
-      title: 'Cảnh báo lỗi sai mất điểm oan Phần Đọc hiểu',
-      content: `- **Lỗi thiếu trích dẫn:** Nêu *"tác giả sử dụng phép ẩn dụ"* mà không trích từ ngữ nào $\\implies$ mất ngay 0.25 điểm.
-- **Lỗi trả lời chung chung:** Viết *"tạo sự sinh động, hấp dẫn"* mà không gắn với nội dung cụ thể của đoạn văn $\\implies$ mất 0.5 điểm Bước 3.
-- **Lỗi viết quá dài ở câu Nhận biết (0.5đ):** Câu hỏi *Xác định thể thơ / Ngôi kể / Thành phần biệt lập* chỉ cần trả lời **1–2 dòng** trực diện, không phân tích lan man gây thiếu giờ cho phần Viết.`,
+      title: 'Cảnh báo định hướng ôn sai lệch',
+      content: `- **Không học tủ thể loại Thơ:** Dù 2 năm 2025–2026 Sở HN ra thơ, cấu trúc GDPT 2018 bao phủ đủ 5 thể loại (Thơ, Truyện, Kí, Nghị luận, Thông tin). Thực tế Chuyên KHTN 2025 đã ra Truyện (*Gọi con*).
+- **Không coi nhẹ môn điều kiện KHTN:** Dù chỉ cần ≥ 4,0 điểm, chỉ cần chủ quan sai 2–3 câu trắc nghiệm Tiếng Việt + lệch dung lượng/hình thức là rất dễ rơi vào vùng nguy hiểm.`,
     },
   ],
   examples: [
     {
       id: 'van1-ex1',
-      title: 'Ví dụ 1 (Đọc hiểu Thơ — Áp dụng Công thức Tu từ 3 bước)',
-      statement: `Đọc đoạn thơ sau:
-> *"Những ngôi sao thức ngoài kia*
-> *Chẳng bằng mẹ đã thức vì chúng con*
-> *Đêm nay con ngủ giấc tròn*
-> *Mẹ là ngọn gió của con suốt đời."*
-> *(Trích "Mẹ" — Trần Quốc Minh)*
+      title: 'Thực hành lọc câu văn sáo rỗng thành câu văn sắc nét',
+      statement: `Cho hai câu văn mở bài và kết đoạn mắc lỗi sáo rỗng:
+1. *(Mở bài NLXH):* "Trong xã hội hiện đại ngày nay, khi cuộc sống ngày càng phát triển, tinh thần tự học đóng vai trò như một chiếc chìa khóa vàng và là hành trang bước vào đời không thể thiếu của mỗi bạn trẻ."
+2. *(Kết đoạn NLVH):* "Khép lại bài thơ, khúc ca tuyệt đẹp về người mẹ ấy đã chạm đến trái tim người đọc và lắng đọng mãi theo dòng chảy thời gian."
 
-**Câu hỏi:** Chỉ ra và phân tích tác dụng của **02 biện pháp tu từ** được sử dụng trong đoạn thơ trên.`,
-      hint: `Quan sát hình ảnh *"ngôi sao thức"* (gắn hành động của người cho vật), phép so sánh *"chẳng bằng"* ở hai câu đầu, và phép so sánh *"Mẹ là ngọn gió"* ở câu cuối.`,
-      solution: `**1. Biện pháp tu từ Nhân hóa & So sánh (hoặc So sánh kép):**
-- **Bước 1 (Nhận diện):**
-  - **Nhân hóa:** *"ngôi sao thức"* (gán hành động thức của con người cho ngôi sao).
-  - **So sánh:** *"Những ngôi sao thức ngoài kia / Chẳng bằng mẹ đã thức vì chúng con"* (so sánh không ngang bằng) và *"Mẹ là ngọn gió của con suốt đời"* (so sánh ngang bằng: *Mẹ* – *ngọn gió*).
-- **Bước 2 (Tác dụng nghệ thuật):**
-  - Giúp lời thơ trở nên sinh động, giàu hình ảnh, gợi cảm và ấm áp, tạo nhịp điệu dịu dàng như lời ru.
-- **Bước 3 (Tác dụng nội dung):**
-  - Làm nổi bật sự hy sinh thầm lặng, bền bỉ không gì sánh bằng của người mẹ suốt những đêm dài thức trông giấc ngủ của con; ví mẹ như ngọn gió mát lành nâng đỡ, chở che cho cuộc đời con.
-  - Qua đó thể hiện tình yêu thương sâu sắc và lòng biết ơn vô hạn của người con dành cho mẹ.`,
-    },
-    {
-      id: 'van1-ex2',
-      title: 'Ví dụ 2 (Đọc hiểu Văn bản Nghị luận — Nhận diện Luận điểm & Tiếng Việt)',
-      statement: `Đọc đoạn văn sau:
-> *"Thất bại – nói một cách công bằng – không phải là dấu chấm hết cho mọi nỗ lực. Trái lại, nó là người thầy nghiêm khắc nhất giúp ta nhận ra giới hạn của bản thân, rèn luyện bản lĩnh và điều chỉnh hướng đi đúng đắn hơn."*
+**Yêu cầu:** Hãy viết lại hai câu trên theo lối **trực diện, sắc nét**, gọi đúng sắc thái và cơ chế tác động thực tế.`,
+      hint: `Câu 1: Bỏ "Trong xã hội hiện đại...", "chìa khóa vàng", "hành trang bước vào đời"; thay bằng một quan sát cụ thể trong đời sống học sinh (ví dụ thói quen lệ thuộc AI/lời giải sẵn) và nêu rõ cơ chế tác động của tự học.
+Câu 2: Bỏ "khúc ca tuyệt đẹp", "chạm đến trái tim", "dòng chảy thời gian"; chỉ rõ dư âm cụ thể khiến người đọc phải suy ngẫm hoặc hành động gì với mẹ.`,
+      solution: `**Gợi ý viết lại sắc nét:**
+1. *(Mở bài NLXH trực diện):*
+> "Bàn học của nhiều học sinh hôm nay tồn tại một nghịch lý: chưa bao giờ tìm lời giải dễ đến thế, nhưng cũng hiếm khi ta đủ kiên nhẫn tự suy nghĩ đến cùng. Thực trạng ấy cho thấy **tinh thần tự học** chính là **nền tảng giúp người trẻ tự chủ tư duy** thay vì bị động trước công nghệ."
 
-**Câu hỏi:**
-1. Xác định **thành phần biệt lập** có trong đoạn văn trên và nêu tác dụng.
-2. Nêu nội dung chính (luận điểm) của đoạn văn.`,
-      hint: `Tìm cụm từ nằm giữa hai dấu gạch ngang ở câu đầu tiên để xác định thành phần biệt lập.`,
-      solution: `**1. Thành phần biệt lập:**
-- **Cụm từ:** *"nói một cách công bằng"* (đặt giữa hai dấu gạch ngang).
-- **Loại:** Thành phần **phụ chú** (có thể kết hợp sắc thái tình thái).
-- **Tác dụng:** Bổ sung góc nhìn khách quan, làm rõ thái độ đánh giá công tâm của người viết đối với khái niệm "thất bại".
-
-**2. Nội dung chính (Luận điểm):**
-Khẳng định vai trò tích cực của thất bại: thất bại không phải là kết thúc mà là bài học quý giá giúp con người hoàn thiện bản thân, rèn bản lĩnh và tìm ra hướng đi đúng.`,
+2. *(Kết đoạn NLVH có dư âm thực chất):*
+> "Khép lại bài thơ, giọng thơ trầm lắng và những chi tiết mộc mạc không chỉ khắc sâu sự hy sinh thầm lặng của người mẹ mà còn **khiến người đọc tự nhìn lại cách mình quan tâm, chăm lo thiết thực hơn cho cha mẹ** giữa nhịp sống vội vã."`,
     },
   ],
   mindMap: {
     nodes: [
-      { id: 'root', label: 'Ngữ văn 2018: Đọc hiểu (4.0đ)', level: 0, x: 290, y: 20 },
-      { id: 'n1', label: '5 Thể loại ngoài SGK', level: 1, x: 40, y: 145 },
-      { id: 'n2', label: 'Công thức Tu từ 3 bước', level: 1, x: 300, y: 145 },
-      { id: 'n3', label: 'Tiếng Việt trọng tâm', level: 1, x: 560, y: 145 },
-      { id: 'n1-1', label: 'Thơ | Truyện | Kí-Tản văn', level: 2, x: 10, y: 265 },
-      { id: 'n1-2', label: 'Nghị luận | VB Thông tin', level: 2, x: 175, y: 265 },
-      { id: 'n2-1', label: 'B1: Tên + Trích dẫn (0.25đ)', level: 2, x: 315, y: 265 },
-      { id: 'n2-2', label: 'B2: Nghệ thuật | B3: Nội dung', level: 2, x: 480, y: 265 },
-      { id: 'n3-1', label: 'Biệt lập & Phép liên kết', level: 2, x: 650, y: 265 },
+      { id: 'root', label: 'Đề Văn GDPT 2018 (120 phút)', level: 0, x: 270, y: 20 },
+      { id: 'n1', label: 'Sở GD&ĐT Hà Nội', level: 1, x: 30, y: 140 },
+      { id: 'n2', label: 'Chuyên KHTN (ĐK ≥ 4,0)', level: 1, x: 280, y: 140 },
+      { id: 'n3', label: 'Bộ lọc ngôn ngữ sắc nét', level: 1, x: 540, y: 140 },
+      { id: 'n1-1', label: '5 tự luận ĐH (4đ) + Viết (6đ)', level: 2, x: 10, y: 260 },
+      { id: 'n1-2', label: 'NLXH ~400 chữ (Giải pháp)', level: 2, x: 10, y: 330 },
+      { id: 'n2-1', label: '4 TN Tiếng Việt (1đ) + 4 ĐH (3đ)', level: 2, x: 260, y: 260 },
+      { id: 'n2-2', label: 'NLXH co giãn: 400 chữ ↔ 1,5–2 trang', level: 2, x: 260, y: 330 },
+      { id: 'n3-1', label: 'Bỏ ẩn dụ mòn & rào đón dài', level: 2, x: 520, y: 260 },
+      { id: 'n3-2', label: 'Mở thẳng nghịch lý, gọi đúng sắc thái', level: 2, x: 520, y: 330 },
     ],
     edges: [
       { id: 'e1', source: 'root', target: 'n1' },
@@ -102,6 +91,7 @@ Khẳng định vai trò tích cực của thất bại: thất bại không ph�
       { id: 'e6', source: 'n2', target: 'n2-1' },
       { id: 'e7', source: 'n2', target: 'n2-2' },
       { id: 'e8', source: 'n3', target: 'n3-1' },
+      { id: 'e9', source: 'n3', target: 'n3-2' },
     ],
   },
 };

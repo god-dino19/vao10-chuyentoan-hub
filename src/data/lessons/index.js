@@ -30,6 +30,19 @@ import th4 from './th-4';
 import th5 from './th-5';
 import th6 from './th-6';
 import van1 from './van-1';
+import van2 from './van-2';
+import van3 from './van-3';
+import van4 from './van-4';
+import van5 from './van-5';
+import van6 from './van-6';
+import van7 from './van-7';
+import van8 from './van-8';
+import van9 from './van-9';
+import van10 from './van-10';
+import van11 from './van-11';
+import van12 from './van-12';
+import van13 from './van-13';
+import van14 from './van-14';
 
 const READY_LESSONS = {
   'sh-1': sh1,
@@ -63,6 +76,19 @@ const READY_LESSONS = {
   'th-5': th5,
   'th-6': th6,
   'van-1': van1,
+  'van-2': van2,
+  'van-3': van3,
+  'van-4': van4,
+  'van-5': van5,
+  'van-6': van6,
+  'van-7': van7,
+  'van-8': van8,
+  'van-9': van9,
+  'van-10': van10,
+  'van-11': van11,
+  'van-12': van12,
+  'van-13': van13,
+  'van-14': van14,
 };
 
 function createPlaceholderLesson(meta) {
