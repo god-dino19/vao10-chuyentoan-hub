@@ -1,11 +1,67 @@
 import { CURRICULUM } from '../curriculum';
 import sh1 from './sh-1';
+import sh2 from './sh-2';
+import sh3 from './sh-3';
+import sh4 from './sh-4';
+import sh5 from './sh-5';
+import sh6 from './sh-6';
+import sh7 from './sh-7';
+import sh8 from './sh-8';
+import ds1 from './ds-1';
+import ds2 from './ds-2';
+import ds3 from './ds-3';
+import ds4 from './ds-4';
+import ds5 from './ds-5';
+import ds6 from './ds-6';
+import ds7 from './ds-7';
+import ds8 from './ds-8';
 import hh1 from './hh-1';
+import hh2 from './hh-2';
+import hh3 from './hh-3';
+import hh4 from './hh-4';
+import hh5 from './hh-5';
+import hh6 from './hh-6';
+import hh7 from './hh-7';
+import hh8 from './hh-8';
+import th1 from './th-1';
+import th2 from './th-2';
+import th3 from './th-3';
+import th4 from './th-4';
+import th5 from './th-5';
+import th6 from './th-6';
 import van1 from './van-1';
 
 const READY_LESSONS = {
   'sh-1': sh1,
+  'sh-2': sh2,
+  'sh-3': sh3,
+  'sh-4': sh4,
+  'sh-5': sh5,
+  'sh-6': sh6,
+  'sh-7': sh7,
+  'sh-8': sh8,
+  'ds-1': ds1,
+  'ds-2': ds2,
+  'ds-3': ds3,
+  'ds-4': ds4,
+  'ds-5': ds5,
+  'ds-6': ds6,
+  'ds-7': ds7,
+  'ds-8': ds8,
   'hh-1': hh1,
+  'hh-2': hh2,
+  'hh-3': hh3,
+  'hh-4': hh4,
+  'hh-5': hh5,
+  'hh-6': hh6,
+  'hh-7': hh7,
+  'hh-8': hh8,
+  'th-1': th1,
+  'th-2': th2,
+  'th-3': th3,
+  'th-4': th4,
+  'th-5': th5,
+  'th-6': th6,
   'van-1': van1,
 };
 

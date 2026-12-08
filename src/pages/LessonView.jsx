@@ -23,6 +23,8 @@ import { getLessonById } from '../data/lessons';
 import MathMarkdown from '../components/MathMarkdown';
 import GeometryDiagram from '../components/GeometryDiagram';
 import MindMapViewer from '../components/MindMapViewer';
+import MathVisualWidget from '../components/MathVisualWidget';
+import GeometryStudio from './GeometryStudio';
 
 const STATUS_OPTIONS = [
   {
@@ -52,6 +54,13 @@ const LEVEL_BADGE_STYLES = {
 };
 
 const CALLOUT_STYLES = {
+  intuition: {
+    wrapper:
+      'border border-l-4 border-slate-200 border-l-[#0284C7] bg-sky-50/60 dark:border-[#1E322C] dark:border-l-sky-400 dark:bg-sky-950/25',
+    badge: 'bg-[#0284C7] text-white dark:bg-sky-500 dark:text-slate-950',
+    label: 'Hình dung đơn giản',
+    Icon: Sparkles,
+  },
   theorem: {
     wrapper:
       'border border-l-4 border-slate-200 border-l-[#065F46] bg-emerald-50/55 dark:border-[#1E322C] dark:border-l-emerald-400 dark:bg-emerald-950/25',
@@ -146,9 +155,71 @@ function ExampleCard({ example, index }) {
       {showSolution && example.solution && (
         <div className="rounded-xl border border-l-4 border-emerald-200 border-l-[#065F46] bg-emerald-50/50 dark:bg-emerald-950/25 dark:border-emerald-900/60 p-4 space-y-1.5">
           <div className="text-xs font-extrabold uppercase tracking-wider text-[#065F46] dark:text-emerald-300">
-            Lời giải chi tiết chuẩn mực
+            Lời giải trình bày chuẩn phòng thi
           </div>
           <MathMarkdown content={example.solution} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ExerciseCard({ exercise, index }) {
+  const [showAnswer, setShowAnswer] = useState(false);
+
+  return (
+    <div className="card-hub p-5 space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-800 dark:bg-slate-700 text-white text-xs font-extrabold">
+          <NotebookPen className="w-3.5 h-3.5 text-emerald-300" />
+          <span>{exercise.title || `Bài ${index + 1}`}</span>
+        </span>
+        {exercise.source && (
+          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            {exercise.source}
+          </span>
+        )}
+      </div>
+
+      <div className="rounded-xl bg-[#F6F7F4] dark:bg-[#0B1311] border border-slate-200 dark:border-[#1E322C] p-4">
+        <MathMarkdown content={exercise.statement} />
+      </div>
+
+      {(exercise.hint || exercise.answer) && (
+        <div className="space-y-3">
+          <button
+            type="button"
+            onClick={() => setShowAnswer((v) => !v)}
+            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+              showAnswer
+                ? 'bg-[#D97706] text-white border-[#D97706] shadow-xs'
+                : 'bg-amber-50 dark:bg-amber-950/40 text-[#D97706] dark:text-amber-300 border-amber-200 dark:border-amber-800 hover:bg-amber-100'
+            }`}
+          >
+            {showAnswer ? <EyeOff className="w-4 h-4" /> : <Lightbulb className="w-4 h-4" />}
+            <span>{showAnswer ? 'Ẩn gợi ý & đáp số' : 'Xem gợi ý & đáp số'}</span>
+          </button>
+
+          {showAnswer && (
+            <div className="rounded-xl border border-l-4 border-amber-200 border-l-[#D97706] bg-amber-50/70 dark:bg-amber-950/25 dark:border-amber-900/60 p-4 space-y-2">
+              {exercise.hint && (
+                <div className="space-y-1">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-[#D97706] dark:text-amber-300">
+                    Gợi ý hướng giải
+                  </div>
+                  <MathMarkdown content={exercise.hint} />
+                </div>
+              )}
+              {exercise.answer && (
+                <div className="space-y-1 pt-1 border-t border-amber-200/70 dark:border-amber-800/50">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-[#065F46] dark:text-emerald-300">
+                    Đáp số
+                  </div>
+                  <MathMarkdown content={exercise.answer} />
+                </div>
+              )}
+            </div>
+          )}
         </div>
       )}
     </div>
@@ -189,9 +260,11 @@ export default function LessonView({
   const [mistakeCause, setMistakeCause] = useState(MISTAKE_CATEGORIES[0]);
   const [mistakeKey, setMistakeKey] = useState('');
   const [mistakeAddedFeedback, setMistakeAddedFeedback] = useState(false);
+  const [showInlineStudio, setShowInlineStudio] = useState(false);
 
   useEffect(() => {
     setDraftNote(note || '');
+    setShowInlineStudio(false);
   }, [note, lessonId]);
 
   const handleSaveNoteClick = () => {
@@ -343,6 +416,9 @@ export default function LessonView({
         </section>
       )}
 
+      {/* Interactive Math Visual (for Số học / Đại số lessons) */}
+      {lesson.visual && <MathVisualWidget visual={lesson.visual} />}
+
       {/* Geometry Diagram Section (if present) */}
       {lesson.geometry && (
         <section className="card-hub p-5 sm:p-6 space-y-4">
@@ -360,10 +436,10 @@ export default function LessonView({
                 </p>
               </div>
             </div>
-            {/^hh-[1-5]$/.test(lessonId) && onOpenGeometryStudio && (
+            {/^hh-\d+$/.test(lessonId) && onOpenGeometryStudio && (
               <button
                 type="button"
-                onClick={() => onOpenGeometryStudio(lessonId)}
+                onClick={() => onOpenGeometryStudio(lesson.geometryPresetId || 'hh-1')}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors cursor-pointer"
               >
                 <Compass className="w-4 h-4" />
@@ -375,30 +451,69 @@ export default function LessonView({
         </section>
       )}
 
-      {/* Quick Geometry Studio Launch Card for hh-2..hh-5 (when static SVG isn't attached yet) */}
-      {!lesson.geometry && /^hh-[1-5]$/.test(lessonId) && onOpenGeometryStudio && (
-        <section className="card-hub-elevated math-grid-bg p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#065F46] text-white flex items-center justify-center shadow-xs shrink-0">
-              <Compass className="w-5 h-5" />
+      {/* Interactive Geometry Studio Section for all hh-* lessons */}
+      {/^hh-\d+$/.test(lessonId) && (
+        <section className="card-hub-elevated math-grid-bg p-5 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#065F46] text-white flex items-center justify-center shadow-xs shrink-0">
+                <Compass className="w-5 h-5" />
+              </div>
+              <div>
+                <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                  Khung vẽ hình tương tác (GeometryStudio)
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                  Kéo thả điểm trực tiếp, đo góc/độ dài và vẽ thêm đường phụ ngay trong bài học{' '}
+                  <span className="font-mono font-bold">{lessonId}</span>.
+                </p>
+              </div>
             </div>
-            <div>
-              <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
-                Thực hành tương tác trên Xưởng Hình học
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                Kéo thả điểm trực tiếp, bật/tắt lớp dựng hình và kiểm chứng các hệ thức của mô hình <span className="font-mono font-bold">{lessonId}</span>.
-              </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setShowInlineStudio((v) => !v)}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border transition-colors cursor-pointer ${
+                  showInlineStudio
+                    ? 'bg-slate-900 text-white border-slate-900'
+                    : 'bg-white dark:bg-[#0B1311] text-[#065F46] dark:text-emerald-300 border-[#065F46]/40 hover:bg-emerald-50'
+                }`}
+              >
+                <Compass className="w-4 h-4" />
+                <span>{showInlineStudio ? 'Thu gọn khung vẽ hình' : 'Vẽ hình tương tác ngay tại đây'}</span>
+              </button>
+              {onOpenGeometryStudio && (
+                <button
+                  type="button"
+                  onClick={() => onOpenGeometryStudio(lesson.geometryPresetId || 'hh-1')}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white text-xs sm:text-sm font-extrabold shadow-sm transition-colors cursor-pointer"
+                >
+                  <Compass className="w-4 h-4" />
+                  <span>Mở toàn màn hình →</span>
+                </button>
+              )}
             </div>
           </div>
-          <button
-            type="button"
-            onClick={() => onOpenGeometryStudio(lessonId)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white text-xs sm:text-sm font-extrabold shadow-sm transition-colors cursor-pointer"
-          >
-            <Compass className="w-4 h-4" />
-            <span>Mở mô hình này trong Xưởng Hình học →</span>
-          </button>
+
+          {Array.isArray(lesson.geogebraCommands) && lesson.geogebraCommands.length > 0 && (
+            <div className="rounded-xl bg-white/90 dark:bg-[#0B1311]/80 border border-slate-200 dark:border-[#1E322C] p-3.5 space-y-1.5">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                Bộ lệnh dựng hình GeoGebra chuẩn tọa độ của mô hình
+              </div>
+              <pre className="text-xs font-mono text-slate-700 dark:text-slate-300 overflow-x-auto whitespace-pre-wrap leading-relaxed">
+                {lesson.geogebraCommands.join('\n')}
+              </pre>
+            </div>
+          )}
+
+          {showInlineStudio && (
+            <div className="rounded-2xl border-2 border-slate-200 dark:border-[#1E322C] bg-white dark:bg-[#0B1311] p-3 sm:p-4 overflow-hidden">
+              <GeometryStudio
+                key={`inline-${lessonId}-${lesson.geometryPresetId || 'hh-1'}`}
+                initialPresetId={lesson.geometryPresetId || 'hh-1'}
+              />
+            </div>
+          )}
         </section>
       )}
 
@@ -433,6 +548,31 @@ export default function LessonView({
           mindMap={lesson.mindMap}
           title={`Sơ đồ tư duy: ${meta.id.toUpperCase()} — ${meta.subject}`}
         />
+      )}
+
+      {/* Exercises / Practice Section */}
+      {Array.isArray(lesson.exercises) && lesson.exercises.length > 0 && (
+        <section className="space-y-4">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-[#065F46] dark:text-emerald-400 flex items-center justify-center">
+              <NotebookPen className="w-4 h-4" />
+            </div>
+            <div>
+              <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                Bài tập tự luyện
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Tự giải ra nháp trước khi mở gợi ý &amp; đối chiếu đáp số
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            {lesson.exercises.map((ex, idx) => (
+              <ExerciseCard key={ex.id || idx} exercise={ex} index={idx} />
+            ))}
+          </div>
+        </section>
       )}
 
       {/* Personal Note + Quick Mistake Log */}
