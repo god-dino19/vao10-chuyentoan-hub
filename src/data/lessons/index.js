@@ -29,6 +29,23 @@ import th3 from './th-3';
 import th4 from './th-4';
 import th5 from './th-5';
 import th6 from './th-6';
+import so1 from './so-1';
+import so2 from './so-2';
+import so3 from './so-3';
+import so4 from './so-4';
+import so5 from './so-5';
+import so6 from './so-6';
+import so7 from './so-7';
+import so8 from './so-8';
+import so9 from './so-9';
+import so10 from './so-10';
+import so11 from './so-11';
+import so12 from './so-12';
+import so13 from './so-13';
+import so14 from './so-14';
+import so15 from './so-15';
+import so16 from './so-16';
+import so17 from './so-17';
 import van1 from './van-1';
 import van2 from './van-2';
 import van3 from './van-3';
@@ -43,6 +60,8 @@ import van11 from './van-11';
 import van12 from './van-12';
 import van13 from './van-13';
 import van14 from './van-14';
+import tl1 from './tl-1';
+import tl2 from './tl-2';
 
 const READY_LESSONS = {
   'sh-1': sh1,
@@ -75,6 +94,23 @@ const READY_LESSONS = {
   'th-4': th4,
   'th-5': th5,
   'th-6': th6,
+  'so-1': so1,
+  'so-2': so2,
+  'so-3': so3,
+  'so-4': so4,
+  'so-5': so5,
+  'so-6': so6,
+  'so-7': so7,
+  'so-8': so8,
+  'so-9': so9,
+  'so-10': so10,
+  'so-11': so11,
+  'so-12': so12,
+  'so-13': so13,
+  'so-14': so14,
+  'so-15': so15,
+  'so-16': so16,
+  'so-17': so17,
   'van-1': van1,
   'van-2': van2,
   'van-3': van3,
@@ -89,6 +125,8 @@ const READY_LESSONS = {
   'van-12': van12,
   'van-13': van13,
   'van-14': van14,
+  'tl-1': tl1,
+  'tl-2': tl2,
 };
 
 function createPlaceholderLesson(meta) {

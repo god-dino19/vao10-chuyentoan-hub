@@ -18,9 +18,9 @@ Tất cả key lưu trữ trên trình duyệt **bắt buộc** dùng tiền t�
 ## 3. Cấu trúc lộ trình (`src/data/curriculum.js`)
 Tổ chức cây bài học thành **4 Học phần lớn**:
 1. **Phần 1 (`part: 1`): Toán Chuyên KHTN** — Số học (`sh-1..8`), Đại số & BĐT (`ds-1..8`), Hình học phẳng (`hh-1..8`), Tổ hợp (`th-1..6`).
-2. **Phần 2 (`part: 2`): Toán Công lập Sở Hà Nội (GDPT 2018)** — `so-1..3`.
+2. **Phần 2 (`part: 2`): Toán Công lập Sở Hà Nội (GDPT 2018)** — `so-1..17` (17 bài vi mô tích hợp 2 component tương tác `VisualDiagram`, `QuickCalcQuiz` trong `src/components/interactive/`).
 3. **Phần 3 (`part: 3`): Ngữ văn GDPT 2018 (Ngữ liệu ngoài SGK)** — `van-1..14` (tích hợp 3 component tương tác `RhetoricMatrix`, `TemplateBuilder`, `OutlineStepper` trong `src/components/interactive/`).
-4. **Phần 4 (`part: 4`): Tiếng Anh Điều kiện & Kho Tài liệu Miễn phí** — `anh-1`, `tl-1`.
+4. **Phần 4 (`part: 4`): Tiếng Anh Điều kiện, Chiến thuật Casio & Kho Tài liệu Miễn phí** — `tl-1`, `tl-2`, `anh-1`, `tl-3`.
 
 ## 4. Cấu trúc file bài học (`src/data/lessons/<id>.js`)
 Mỗi bài học là một module JS riêng tại `src/data/lessons/<id>.js` và được đăng ký tập trung trong `src/data/lessons/index.js`.
