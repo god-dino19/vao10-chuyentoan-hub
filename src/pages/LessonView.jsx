@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -266,11 +266,6 @@ export default function LessonView({
   const [mistakeKey, setMistakeKey] = useState('');
   const [mistakeAddedFeedback, setMistakeAddedFeedback] = useState(false);
   const [showInlineStudio, setShowInlineStudio] = useState(false);
-
-  useEffect(() => {
-    setDraftNote(note || '');
-    setShowInlineStudio(false);
-  }, [note, lessonId]);
 
   const handleSaveNoteClick = () => {
     onSaveNote?.(lessonId, draftNote);

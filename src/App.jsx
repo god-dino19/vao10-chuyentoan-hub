@@ -305,6 +305,7 @@ export default function App() {
       >
         {activeLessonId ? (
           <LessonView
+            key={activeLessonId}
             lessonId={activeLessonId}
             onBack={handleBackFromLesson}
             onSelectLesson={handleOpenLesson}
