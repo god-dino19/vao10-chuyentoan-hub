@@ -206,7 +206,7 @@ export default function App() {
             {/* Ở giữa: Active Underline / Soft Tint Pill (Desktop) */}
             <nav
               aria-label="Điều hướng chính"
-              className="hidden md:flex items-center gap-1"
+              className="hidden lg:flex items-center gap-1"
             >
               {NAV_TABS.map((tab) => {
                 const NavIcon = tab.Icon;
@@ -216,7 +216,7 @@ export default function App() {
                     key={tab.id}
                     type="button"
                     onClick={() => handleSelectTab(tab.id)}
-                    className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border-b-2 ${
+                    className={`relative inline-flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2 rounded-t-xl text-xs xl:text-sm font-bold whitespace-nowrap shrink-0 transition-all cursor-pointer border-b-2 ${
                       isCurrent
                         ? 'bg-emerald-50/80 dark:bg-emerald-950/50 text-[#065F46] dark:text-emerald-300 border-[#065F46] dark:border-emerald-400'
                         : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-[#065F46] dark:hover:text-emerald-300 hover:bg-slate-100/70 dark:hover:bg-white/5 rounded-xl'
@@ -267,10 +267,10 @@ export default function App() {
             </div>
           </div>
 
-          {/* Thanh Tab trên màn hình nhỏ (Mobile) */}
+          {/* Thanh Tab trên màn hình nhỏ & nửa màn hình (Mobile / Tablet) */}
           <nav
             aria-label="Điều hướng di động"
-            className="md:hidden flex items-center gap-1 overflow-x-auto pb-2.5 pt-0.5"
+            className="lg:hidden flex items-center gap-1 overflow-x-auto pb-2.5 pt-0.5"
           >
             {NAV_TABS.map((tab) => {
               const NavIcon = tab.Icon;
