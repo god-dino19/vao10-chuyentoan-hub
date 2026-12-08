@@ -79,7 +79,7 @@ $$7^y + 1 = (7 + 1)(7^{y-1} - 7^{y-2} + \\dots - 7 + 1) = 8M$$
       source: 'Đề kiểm tra KHTN 2023 Vòng 2 – Đợt 3',
       statement: `Tìm tất cả các cặp số nguyên dương $(x; y)$ thỏa mãn:
 $$9^x - 7^x = 2^y$$`,
-      hint: `Xét $\\pmod{3}$ suy ra $y$ lẻ. Nếu $x$ chẵn ($x = 2k$), phân tích $(3^k - 7^k)$... khoan: $9^x - 7^x$ nếu $x = 2k$ thì $9^{2k} - 7^{2k} = (9^k - 7^k)(9^k + 7^k) = 2^y$ (hoặc dùng $(3^x)^2 - 7^x$: chú ý khi $x$ chẵn đặt $x = 2k$ thì $9^{2k} - 7^{2k} = (9^k - 7^k)(9^k + 7^k)$ và $\\gcd$ bằng $2$); nếu $x$ lẻ thì $v_2(9^x - 7^x) = v_2(9 - 7) = 1 \\implies y = 1$.`,
+      hint: `Xét $\\pmod{3}$ suy ra $y$ lẻ. Nếu $x$ chẵn ($x = 2k$), phân tích $9^{2k} - 7^{2k} = (9^k - 7^k)(9^k + 7^k) = 2^y$ và chú ý $\\gcd(9^k - 7^k, 9^k + 7^k) = 2$; nếu $x$ lẻ thì $v_2(9^x - 7^x) = v_2(9 - 7) = 1 \\implies y = 1$.`,
       answer: `$(1; 1)$ và $(2; 5)$.`,
     },
   ],

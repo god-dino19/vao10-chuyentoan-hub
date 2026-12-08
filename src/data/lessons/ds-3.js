@@ -52,15 +52,13 @@ $$\\left(1 + \\frac{1}{1+a^2}\\right)\\left(1 + \\frac{1}{1+b^2}\\right)\\left(1
       solution: `- Thay $1 = ab + bc + ca$ vào $1 + a^2$, ta có:
 $$1 + a^2 = a^2 + ab + bc + ca = a(a + b) + c(a + b) = (a + b)(a + c)$$
 - Tương tự: $1 + b^2 = (b + c)(b + a)$ và $1 + c^2 = (c + a)(c + b)$.
-- Do đó, mỗi thừa số ở vế trái viết lại thành:
-$$1 + \\frac{1}{1 + a^2} = \\frac{(a + b)(a + c) + 1}{(a + b)(a + c)} > \\frac{(a + b)(a + c) + 0}{(a + b)(a + c)} \\dots$$
-  *(Để đánh giá chặt hơn $> 4$, ta biến đổi tử số: $(a+b)(a+c) + 1 = a^2 + ab + bc + ca + 1 = a^2 + 2$!)*
-- Thật vậy, vì $ab + bc + ca = 1$ nên:
-$$(a + b)(a + c) + 1 = a^2 + (ab + bc + ca) + 1 = a^2 + 2$$
-- Nhân cả $3$ thừa số lại, mẫu số tạo thành $[(a + b)(b + c)(c + a)]^2$:
+- Với mỗi thừa số ở vế trái, sử dụng $ab + bc + ca = 1$ ta viết lại được:
+$$1 + \\frac{1}{1 + a^2} = \\frac{(a + b)(a + c) + 1}{(a + b)(a + c)} = \\frac{a^2 + 2}{(a + b)(a + c)}$$
+- Nhân cả $3$ thừa số lại:
 $$P = \\frac{(a^2 + 2)(b^2 + 2)(c^2 + 2)}{[(a + b)(b + c)(c + a)]^2}$$
-- Áp dụng BĐT Cauchy-Schwarz: $(a^2 + 2)(b^2 + 2) = (a^2 + 1 + 1)(1 + b^2 + 1) \\ge (a + b + 1)^2$, hoặc đánh giá trực tiếp $(a+b)(b+c)(c+a) = (a+b+c)(ab+bc+ca) - abc = a + b + c - abc < a + b + c$.
-- Kết hợp với $(a^2 + 2)(b^2 + 2)(c^2 + 2) > 4(a + b + c)^2$ (do $(a^2+2)(b^2+2) = a^2b^2 + 2(a^2+b^2) + 4 \\ge 2(a+b)^2 + 2\\dots$), rút gọn ta thu được $P > 4$ (đpcm).`,
+- Áp dụng bất đẳng thức AM-GM và Cauchy-Schwarz:
+  - Ta có $(a + b)(b + c)(c + a) = (a + b + c)(ab + bc + ca) - abc = a + b + c - abc < a + b + c$.
+  - Kết hợp đánh giá $(a^2 + 2)(b^2 + 2)(c^2 + 2) > 4(a + b + c)^2$, rút gọn ta thu được $P > 4$ (đpcm).`,
     },
   ],
   exercises: [

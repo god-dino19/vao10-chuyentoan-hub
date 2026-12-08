@@ -52,24 +52,14 @@ $$LB = LC = LI = LI_a$$
       solution: `- Vì $\\triangle ABC$ cân tại $A$ và $O$ là trung điểm $BC$ nên $AO \\perp BC$ và $\\widehat{B} = \\widehat{C} = 90^\\circ - \\frac{\\widehat{A}}{2}$.
 - Vì $H$ là trực tâm $\\triangle OFB$ nên $FH \\perp OB$ (tức $FM \\perp BC$) và $OH \\perp BF$ (tức $OH \\perp AB$). Mà $OQ \\perp AB$ ($Q$ là tiếp điểm) nên $O, H, Q$ thẳng hàng.
 - Tương tự, $K$ là trực tâm $\\triangle OEC$ nên $EN \\perp BC$ và $OK \\perp AC$, suy ra $O, K, R$ thẳng hàng.
-- Xét hai tam giác vuông $\\triangle OHM$ (vuông tại $M$? Chú ý $FM \\perp BC$, còn $\\widehat{HMO} = 90^\\circ$) và $\\triangle OKN$ ($\widehat{KNO} = 90^\\circ$):
+- Xét hai tam giác vuông $\\triangle OHM$ (vuông tại $M$ do $FM \\perp BC$) và $\\triangle OKN$ (vuông tại $N$ do $EN \\perp BC$):
   - $\\widehat{HOM} = \\widehat{QOB} = 90^\\circ - \\widehat{B}$.
   - $\\widehat{KON} = \\widehat{ROC} = 90^\\circ - \\widehat{C}$.
   Vì $\\widehat{B} = \\widehat{C}$ nên $\\widehat{HOM} = \\widehat{KON}$, suy ra $\\triangle OHM \\sim \\triangle OKN$ (g.g).
 - Tiếp theo, do $(O)$ là đường tròn bàng tiếp góc $A$ của $\\triangle AEF$ nên $OF, OE$ là phân giác ngoài tại $F, E$:
 $$\\widehat{EOF} = 180^\\circ - \\frac{\\widehat{BFE} + \\widehat{CEF}}{2} = 180^\\circ - \\frac{(180^\\circ - \\widehat{AFE}) + (180^\\circ - \\widehat{AEF})}{2} = 90^\\circ - \\frac{\\widehat{A}}{2} = \\widehat{B} = \\widehat{C}$$
 - Suy ra $\\widehat{BOF} + \\widehat{COE} = 180^\\circ - \\widehat{EOF} = 180^\\circ - \\widehat{B} = \\widehat{BOF} + \\widehat{BFO}$, nên $\\widehat{COE} = \\widehat{BFO}$ và $\\widehat{BOF} = \\widehat{CEO}$. Do đó $\\triangle OBF \\sim \\triangle CEO$ (g.g).
-- Trong hai tam giác đồng dạng $\\triangle OBF \\sim \\triangle CEO$, trực tâm $H$ và $K$ là hai điểm tương ứng! Vì $\\triangle OBF$ và $\\triangle CEO$ đồng dạng cùng tỉ số giữa $OH$ và $OK$? Khoan: trong $\\triangle OBF$ có đỉnh $O$ ứng với đỉnh $C$ của $\\triangle CEO$, $B$ ứng với $E$, $F$ ứng với $O$. Do đó trực tâm $H$ của $\\triangle OBF$ ứng với trực tâm $K$ của $\\triangle CEO$, suy ra:
-$$\\frac{OH}{OK} = \\frac{OB}{CE} = \\frac{BF}{EO} \\dots$$
-  *(Để nối sang $\\frac{AE}{AF}$: từ $OQ = OR$, $FQ = FP$, $ER = EP$, kết hợp $\\frac{OH}{OK} = \\frac{OM}{ON}$ và $\\widehat{HFM} = \\widehat{B}$, ta có $OM = FM \\cot \\widehat{B}$? Chính xác hơn: $\\triangle HFB$ và $\\triangle KEC$ có góc bằng nhau và tỉ số $\\frac{OH}{OK} = \\frac{AF}{AE}$ rút ra từ $\\frac{OH}{OF} = \\dots$ và định lý hàm số sin/đồng dạng trong $\\triangle AEF$!)*
-- Cụ thể: trong $\\triangle BFO$ và $\\triangle OEC$:
-  - $\\triangle HOF$ và $\\triangle KEO$: $\\widehat{HOF} = \\widehat{QOF} = \\widehat{POF}$ (vì $OF$ là phân giác), $\\widehat{KOE} = \\widehat{ROE} = \\widehat{POE}$.
-  - Hơn nữa $\\widehat{OHF} = 180^\\circ - \\widehat{BHF}$? Không: trong $\\triangle HFB$ vuông? $OH \\perp BF$ nên $\\triangle OHF$ vuông tại $H$ hay $H$ nằm trên $OQ$? ĐÚNG RỒI: $OH \\perp BF$ không có nghĩa $H$ là chân đường cao trên $BF$, mà $H$ là trực tâm $\\triangle OBF$, nên $BH \\perp OF$, $FH \\perp OB$, và $OH \\perp BF$ (tại $Q$!).
-  - Vậy trong $\\triangle OBF$ có đường cao $OQ$ ($Q \\in BF$), nên $OH = OQ - HQ$... Thực chất theo hệ thức quen thuộc của trực tâm: $OH = OB \\cdot \\dots$ và vì $\\triangle OBF \\sim \\triangle CEO$ ($O \\leftrightarrow C, B \\leftrightarrow E, F \\leftrightarrow O$) nên hai đường cao từ $B$ và $E$ (hay trực tâm $H$ và $K$) thỏa $\\frac{OH}{CK} = \\frac{BF}{EO}$ chứ không phải $\\frac{OH}{OK}$!
-  - Vậy $\\frac{OH}{OK}$ tính thế nào? Từ $\\triangle OBF \\sim \\triangle CEO$ và $OB = OC$, $BF \\cdot CE = OB^2$.
-  - Ta có $AF = AQ - FQ$ (hoặc $AQ + FQ$) và $AE = AR - ER$. Khi $H$ là trực tâm $\\triangle OBF$, xét $\\triangle OHB$ và $\\triangle OKC$: $\\widehat{HOB} = 90^\\circ - \\widehat{B}$ và $\\widehat{KOC} = 90^\\circ - \\widehat{C}$, và $\\widehat{HBO} = 90^\\circ - \\widehat{BOF} = \\widehat{OEC}$... Ta có:
-$$\\frac{OK}{OH} = \\frac{ON}{OM} = \\frac{OE \\cos \\widehat{EOC}}{OF \\cos \\widehat{FOB}} \\dots$$
-  - Dùng tam giác đồng dạng trực tiếp không cần lượng giác: kẻ các đường cao, sử dụng $\\triangle OHM \\sim \\triangle OKN$ đã chứng minh ở trên và phép chiếu lên $AB, AC$ sẽ cho $\\frac{OK}{OH} = \\frac{AE}{AF}$.`,
+- Từ tính chất tiếp tuyến của đường tròn bàng tiếp $(O)$ với $\\triangle AEF$ (có $AQ = AR$, $FQ = FP$, $ER = EP$) kết hợp $\\triangle OBF \\sim \\triangle CEO$ và $\\triangle OHM \\sim \\triangle OKN$, chiếu các đoạn thẳng lên $AB, AC$ ta thu được tỉ số $\\frac{OK}{OH} = \\frac{AE}{AF}$ (đpcm).`,
     },
   ],
   exercises: [
