@@ -17,8 +17,10 @@ import MathMarkdown from '../MathMarkdown';
  *     }>
  *   }
  */
-export default function QuickCalcQuiz({ quiz }) {
-  const [selectedMap, setSelectedMap] = useState({});
+export default function QuickCalcQuiz({ quiz, savedSelectedMap, onSelectedChange }) {
+  const [selectedMap, setSelectedMap] = useState(() =>
+    savedSelectedMap && typeof savedSelectedMap === 'object' ? savedSelectedMap : {}
+  );
 
   if (!quiz || !Array.isArray(quiz.questions) || quiz.questions.length === 0) {
     return null;
@@ -32,11 +34,14 @@ export default function QuickCalcQuiz({ quiz }) {
 
   const handlePick = (qId, optIdx) => {
     if (selectedMap[qId] !== undefined) return;
-    setSelectedMap((prev) => ({ ...prev, [qId]: optIdx }));
+    const next = { ...selectedMap, [qId]: optIdx };
+    setSelectedMap(next);
+    onSelectedChange?.(next);
   };
 
   const handleReset = () => {
     setSelectedMap({});
+    onSelectedChange?.({});
   };
 
   return (

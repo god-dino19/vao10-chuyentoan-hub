@@ -240,6 +240,8 @@ export default function LessonView({
   onChangeStatus,
   note = '',
   onSaveNote,
+  savedQuiz,
+  onSaveQuiz,
   onAddMistake,
 }) {
   const meta = useMemo(
@@ -423,7 +425,23 @@ export default function LessonView({
       {lesson.visualDiagram && <VisualDiagram key={`vd-${lessonId}`} diagram={lesson.visualDiagram} />}
 
       {/* Interactive Quick Calc Quiz (1-tap reflex check) */}
-      {lesson.quickQuiz && <QuickCalcQuiz key={`qq-${lessonId}`} quiz={lesson.quickQuiz} />}
+      {lesson.quickQuiz && (
+        <QuickCalcQuiz
+          key={`qq-${lessonId}`}
+          quiz={lesson.quickQuiz}
+          savedSelectedMap={savedQuiz}
+          onSelectedChange={(nextAns) => {
+            onSaveQuiz?.(nextAns);
+            const totalQ = (lesson.quickQuiz.questions || []).length;
+            const answeredQ = Object.keys(nextAns || {}).length;
+            if (totalQ > 0 && answeredQ >= totalQ && status !== 'completed') {
+              onChangeStatus?.(lessonId, 'completed');
+            } else if (answeredQ > 0 && status === 'not_started') {
+              onChangeStatus?.(lessonId, 'in_progress');
+            }
+          }}
+        />
+      )}
 
       {/* Interactive Literature Components (for Ngữ văn 2018 lessons) */}
       {lesson.rhetoricMatrix && <RhetoricMatrix data={lesson.rhetoricMatrix} />}

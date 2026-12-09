@@ -46,6 +46,7 @@ export default function App() {
   const {
     progressMap,
     notesMap,
+    quizMap,
     mistakes,
     studyDates,
     lastLessonId,
@@ -54,6 +55,7 @@ export default function App() {
     todayCount,
     setStatus,
     saveNote,
+    saveQuizAnswers,
     addMistake,
     deleteMistake,
     setLastLessonId,
@@ -142,10 +144,13 @@ export default function App() {
     (lessonId) => {
       if (!lessonId) return;
       setLastLessonId(lessonId);
+      if (!progressMap[lessonId] || progressMap[lessonId] === 'not_started') {
+        setStatus(lessonId, 'in_progress');
+      }
       setActiveLessonId(lessonId);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
-    [setLastLessonId]
+    [progressMap, setLastLessonId, setStatus]
   );
 
   const handleBackFromLesson = useCallback(() => {
@@ -314,6 +319,8 @@ export default function App() {
             onChangeStatus={handleLessonStatusChange}
             note={notesMap[activeLessonId] || ''}
             onSaveNote={handleLessonSaveNote}
+            savedQuiz={quizMap[activeLessonId]}
+            onSaveQuiz={(ans) => saveQuizAnswers(activeLessonId, ans)}
             onAddMistake={addMistake}
           />
         ) : activeTab === 'dashboard' ? (

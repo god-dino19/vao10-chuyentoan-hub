@@ -29,6 +29,7 @@ function isPlainObject(val) {
 const DEFAULT_STATE = {
   progressMap: {},
   notesMap: {},
+  quizMap: {},
   mistakes: [],
   studyDates: [],
   completedDatesMap: {},
@@ -55,6 +56,15 @@ function sanitizeState(raw) {
     for (const [lessonId, note] of Object.entries(raw.notesMap)) {
       if (typeof lessonId === 'string' && typeof note === 'string') {
         notesMap[lessonId] = note;
+      }
+    }
+  }
+
+  const quizMap = {};
+  if (isPlainObject(raw.quizMap)) {
+    for (const [lessonId, qAns] of Object.entries(raw.quizMap)) {
+      if (typeof lessonId === 'string' && isPlainObject(qAns)) {
+        quizMap[lessonId] = qAns;
       }
     }
   }
@@ -134,6 +144,7 @@ function sanitizeState(raw) {
   return {
     progressMap,
     notesMap,
+    quizMap,
     mistakes,
     studyDates,
     completedDatesMap,
@@ -248,9 +259,12 @@ export function useProgress() {
         }
         nextStudyDatesSet.add(today);
       } else {
+        if (status === 'in_progress') {
+          nextStudyDatesSet.add(today);
+        }
         const wasCompletedToday = nextCompletedDatesMap[lessonId] === today;
         delete nextCompletedDatesMap[lessonId];
-        if (wasCompletedToday) {
+        if (wasCompletedToday && status === 'not_started') {
           const stillHasTodayCompletion = Object.values(nextCompletedDatesMap).some(
             (d) => d === today
           );
@@ -268,6 +282,20 @@ export function useProgress() {
         lastLessonId: VALID_LESSON_IDS.has(lessonId) ? lessonId : prev.lastLessonId,
       };
     });
+  }, []);
+
+  const saveQuizAnswers = useCallback((lessonId, answers) => {
+    if (!lessonId) return;
+    const today = getLocalDateString();
+    setState((prev) => ({
+      ...prev,
+      quizMap: {
+        ...prev.quizMap,
+        [lessonId]: isPlainObject(answers) ? answers : {},
+      },
+      studyDates: Array.from(new Set([...prev.studyDates, today])).sort(),
+      lastLessonId: VALID_LESSON_IDS.has(lessonId) ? lessonId : prev.lastLessonId,
+    }));
   }, []);
 
   const saveNote = useCallback((lessonId, text) => {
@@ -438,6 +466,7 @@ export function useProgress() {
   return {
     progressMap: state.progressMap,
     notesMap: state.notesMap,
+    quizMap: state.quizMap,
     mistakes: state.mistakes,
     studyDates: state.studyDates,
     lastLessonId: state.lastLessonId,
@@ -446,6 +475,7 @@ export function useProgress() {
     todayCount,
     setStatus,
     saveNote,
+    saveQuizAnswers,
     addMistake,
     deleteMistake,
     setLastLessonId,
