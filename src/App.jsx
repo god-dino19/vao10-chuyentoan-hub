@@ -184,8 +184,8 @@ export default function App() {
     <div className="min-h-screen bg-[#F6F7F4] dark:bg-[#0B1311] text-slate-800 dark:text-slate-100 font-sans flex flex-col transition-colors duration-200">
       {/* Thanh Header cố định */}
       <header className="sticky top-0 z-40 bg-white/90 dark:bg-[#111C19]/92 backdrop-blur-md border-b border-slate-200/90 dark:border-[#1E322C]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="h-16 flex items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="h-16 flex items-center justify-between gap-2">
             {/* Góc trái: Logo Vào 10 Chuyên Toán Hub */}
             <button
               type="button"
@@ -211,7 +211,7 @@ export default function App() {
             {/* Ở giữa: Active Underline / Soft Tint Pill (Desktop) */}
             <nav
               aria-label="Điều hướng chính"
-              className="hidden lg:flex items-center gap-1"
+              className="hidden lg:flex items-center gap-0.5 min-w-0 overflow-x-auto"
             >
               {NAV_TABS.map((tab) => {
                 const NavIcon = tab.Icon;
@@ -221,7 +221,7 @@ export default function App() {
                     key={tab.id}
                     type="button"
                     onClick={() => handleSelectTab(tab.id)}
-                    className={`relative inline-flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2 rounded-t-xl text-xs xl:text-sm font-bold whitespace-nowrap shrink-0 transition-all cursor-pointer border-b-2 ${
+                    className={`relative inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-t-xl text-xs xl:text-[13px] font-bold whitespace-nowrap shrink-0 transition-all cursor-pointer border-b-2 ${
                       isCurrent
                         ? 'bg-emerald-50/80 dark:bg-emerald-950/50 text-[#065F46] dark:text-emerald-300 border-[#065F46] dark:border-emerald-400'
                         : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-[#065F46] dark:hover:text-emerald-300 hover:bg-slate-100/70 dark:hover:bg-white/5 rounded-xl'
