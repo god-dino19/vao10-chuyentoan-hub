@@ -183,22 +183,22 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#F6F7F4] dark:bg-[#0B1311] text-slate-800 dark:text-slate-100 font-sans flex flex-col transition-colors duration-200">
       {/* Thanh Header cố định */}
-      <header className="sticky top-0 z-40 bg-white/90 dark:bg-[#111C19]/92 backdrop-blur-md border-b border-slate-200/90 dark:border-[#1E322C]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="h-16 flex items-center justify-between gap-2">
+      <header className="sticky top-0 z-40 bg-white/85 dark:bg-[#111C19]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-[#1E322C]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="h-16 flex items-center justify-between gap-4">
             {/* Góc trái: Logo Vào 10 Chuyên Toán Hub */}
             <button
               type="button"
               onClick={() => handleSelectTab('dashboard')}
-              className="flex items-center gap-2.5 text-left group cursor-pointer shrink-0"
+              className="flex items-center gap-3 text-left group cursor-pointer shrink-0"
             >
               <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#065F46] to-[#0F766E] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
                 <GraduationCap className="w-5 h-5" />
               </div>
               <div className="leading-tight">
-                <div className="text-base font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
+                <div className="text-[15px] font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
                   <span>Vào 10 Chuyên Toán</span>
-                  <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/70 text-[#065F46] dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                  <span className="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/70 text-[#065F46] dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800">
                     Hub
                   </span>
                 </div>
@@ -208,10 +208,10 @@ export default function App() {
               </div>
             </button>
 
-            {/* Ở giữa: Active Underline / Soft Tint Pill (Desktop) */}
+            {/* Ở giữa: Clean Academic Nav Tabs (Desktop) */}
             <nav
               aria-label="Điều hướng chính"
-              className="hidden lg:flex items-center gap-0.5 min-w-0 overflow-x-auto"
+              className="hidden lg:flex items-center gap-1 min-w-0 overflow-x-auto"
             >
               {NAV_TABS.map((tab) => {
                 const NavIcon = tab.Icon;
@@ -221,17 +221,17 @@ export default function App() {
                     key={tab.id}
                     type="button"
                     onClick={() => handleSelectTab(tab.id)}
-                    className={`relative inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-t-xl text-xs xl:text-[13px] font-bold whitespace-nowrap shrink-0 transition-all cursor-pointer border-b-2 ${
+                    className={`relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-[13px] whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                       isCurrent
-                        ? 'bg-emerald-50/80 dark:bg-emerald-950/50 text-[#065F46] dark:text-emerald-300 border-[#065F46] dark:border-emerald-400'
-                        : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-[#065F46] dark:hover:text-emerald-300 hover:bg-slate-100/70 dark:hover:bg-white/5 rounded-xl'
+                        ? 'bg-emerald-50/90 dark:bg-emerald-950/60 text-[#065F46] dark:text-emerald-300 font-semibold ring-1 ring-inset ring-emerald-200/80 dark:ring-emerald-800/70'
+                        : 'font-medium text-slate-600 dark:text-slate-400 hover:text-[#065F46] dark:hover:text-emerald-300 hover:bg-slate-100/80 dark:hover:bg-white/5'
                     }`}
                   >
                     <NavIcon className="w-4 h-4 shrink-0" />
                     <span>{tab.label}</span>
                     {tab.id === 'mistakes' && mistakes.length > 0 && (
                       <span
-                        className={`font-mono text-[11px] px-1.5 py-0.2 rounded-full ${
+                        className={`font-mono text-[11px] px-1.5 py-0.2 rounded-full tabular-nums ${
                           isCurrent
                             ? 'bg-[#065F46] text-white dark:bg-emerald-500 dark:text-slate-950'
                             : 'bg-amber-100 dark:bg-amber-950/60 text-[#D97706] dark:text-amber-300'
@@ -246,23 +246,23 @@ export default function App() {
             </nav>
 
             {/* Góc phải: Theme Toggle + Streak */}
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={toggleTheme}
                 title={theme === 'dark' ? 'Chuyển sang Chế độ Sáng' : 'Chuyển sang Chế độ Tối'}
                 aria-label="Chuyển đổi giao diện Sáng / Tối"
-                className="w-9 h-9 rounded-xl border border-slate-200 dark:border-[#1E322C] bg-slate-50 dark:bg-[#0B1311] text-slate-600 dark:text-amber-300 hover:border-emerald-300 dark:hover:border-emerald-700 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-xl border border-slate-200/90 dark:border-[#1E322C] bg-white dark:bg-[#0B1311] text-slate-600 dark:text-amber-300 hover:border-slate-300 hover:bg-slate-50 dark:hover:border-emerald-700 flex items-center justify-center transition-colors cursor-pointer"
               >
                 {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               </button>
 
               <div
                 title={`Chuỗi ngày học liên tiếp: ${streak} ngày`}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 px-3 py-1.5"
+                className="inline-flex items-center gap-1.5 rounded-full bg-amber-50/90 dark:bg-amber-950/40 border border-amber-200/90 dark:border-amber-800/70 px-3 py-1.5"
               >
                 <Flame className="w-4 h-4 text-[#D97706] dark:text-amber-400 fill-amber-400/25" />
-                <span className="font-mono text-sm font-extrabold text-[#D97706] dark:text-amber-300">
+                <span className="font-mono tabular-nums text-xs sm:text-sm font-bold text-[#D97706] dark:text-amber-300">
                   {streak}
                 </span>
                 <span className="hidden sm:inline text-xs font-semibold text-amber-900/80 dark:text-amber-200/80">
@@ -275,7 +275,7 @@ export default function App() {
           {/* Thanh Tab trên màn hình nhỏ & nửa màn hình (Mobile / Tablet) */}
           <nav
             aria-label="Điều hướng di động"
-            className="lg:hidden flex items-center gap-1 overflow-x-auto pb-2.5 pt-0.5"
+            className="lg:hidden flex items-center gap-1.5 overflow-x-auto pb-2.5 pt-0.5"
           >
             {NAV_TABS.map((tab) => {
               const NavIcon = tab.Icon;
@@ -285,10 +285,10 @@ export default function App() {
                   key={tab.id}
                   type="button"
                   onClick={() => handleSelectTab(tab.id)}
-                  className={`flex-1 min-w-fit inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border-b-2 ${
+                  className={`flex-1 min-w-fit inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer ${
                     isCurrent
-                      ? 'bg-emerald-50 dark:bg-emerald-950/60 text-[#065F46] dark:text-emerald-300 border-[#065F46] dark:border-emerald-400'
-                      : 'border-transparent bg-slate-100/80 dark:bg-[#0B1311] text-slate-600 dark:text-slate-400'
+                      ? 'bg-emerald-50 dark:bg-emerald-950/60 text-[#065F46] dark:text-emerald-300 font-semibold ring-1 ring-inset ring-emerald-200 dark:ring-emerald-800'
+                      : 'font-medium bg-slate-100/80 dark:bg-[#0B1311] text-slate-600 dark:text-slate-400'
                   }`}
                 >
                   <NavIcon className="w-3.5 h-3.5 shrink-0" />
@@ -305,7 +305,7 @@ export default function App() {
         className={`flex-1 w-full mx-auto ${
           !activeLessonId && activeTab === 'geometry-studio'
             ? 'max-w-[1600px] px-2 sm:px-4 pt-3'
-            : 'max-w-6xl px-4 sm:px-6 pt-6'
+            : 'max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8'
         }`}
       >
         {activeLessonId ? (
