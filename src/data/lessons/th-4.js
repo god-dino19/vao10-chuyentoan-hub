@@ -59,8 +59,12 @@ $$6 \\times 28 = 168 \\text{ (cặp)}$$
   - Để không có miền nào chứa $2$ điểm khác màu, mỗi cung trong $198$ cung này bắt buộc phải bị ít nhất một đường thẳng cắt qua.
   - Mặt khác, mỗi đường thẳng cắt đường tròn $(C)$ tại tối đa $2$ điểm, nên chỉ cắt được tối đa $2$ cung trong $198$ cung nói trên.
   - Suy ra số đường thẳng cần vẽ ít nhất phải là $\\frac{198}{2} = 99$, tức là $k \\ge 99$.
-- **Bước 2 (Hướng dựng $99$ đường thẳng cho mọi cấu hình):**
-  - Ta chứng minh với $99$ điểm đỏ và $100$ điểm xanh ở vị trí tổng quát (không $3$ điểm nào thẳng hàng), luôn tồn tại cách vẽ $99$ đường thẳng thỏa mãn bằng cách quy nạp/tách dần: sử dụng tính chất bao lồi kết hợp chia cặp điểm đỏ hoặc cắt góc nhọn tách từng miền chỉ chứa điểm cùng màu sao cho mỗi bước giảm số điểm đỏ (hoặc cặp miền) tương ứng, bảo đảm tổng số đường thẳng không vượt quá $99$.
+- **Bước 2 (Chứng minh $k = 99$ luôn thực hiện được với mọi cách sắp xếp):**
+  - Gọi $\\mathcal{H}$ là bao lồi của $199$ điểm (đa giác lồi nhỏ nhất chứa toàn bộ $199$ điểm). Vì không có $3$ điểm nào thẳng hàng, trên phần trong mỗi cạnh của $\\mathcal{H}$ không có điểm nào trong $199$ điểm.
+  - *Trường hợp 1 ($\\mathcal{H}$ có ít nhất một đỉnh đỏ $R$):* Gọi $U, V$ là hai đỉnh kề $R$ trên $\\mathcal{H}$. Kẻ đường thẳng $d$ qua $R$ vuông góc với tia phân giác trong $\\widehat{URV}$; khi đó $198$ điểm còn lại nằm hẳn về cùng một nửa mặt phẳng mở bờ $d$. Đặt $d_{\\min} = \\min_{X \\neq R} d(X, d) > 0$. Vẽ đường thẳng $\\ell_1$ song song với $d$, về phía $198$ điểm và cách $d$ khoảng $\\frac{d_{\\min}}{2}$. Khi đó $\\ell_1$ tách riêng điểm đỏ $R$, còn lại tập $S$ gồm $98$ điểm đỏ và $100$ điểm xanh ở nửa mặt phẳng đối diện.
+  - *Trường hợp 2 (Tất cả đỉnh của $\\mathcal{H}$ đều màu xanh):* Chọn một cạnh bất kỳ $B_1B_2$ của $\\mathcal{H}$. Toàn bộ $197$ điểm còn lại nằm hẳn về cùng một nửa mặt phẳng mở bờ $B_1B_2$. Đặt $d_{\\min} = \\min_{X \\neq B_1, B_2} d(X, B_1B_2) > 0$ và vẽ $\\ell_1$ song song $B_1B_2$, cách $B_1B_2$ khoảng $\\frac{d_{\\min}}{2}$ về phía $197$ điểm. Khi đó $\\ell_1$ tách riêng $2$ điểm xanh $B_1, B_2$, còn lại tập $S$ gồm $98$ điểm xanh và $99$ điểm đỏ.
+  - *Tách tập $S$ bằng $98$ đường thẳng còn lại:* Trong cả hai trường hợp, tập $S$ gồm đúng $98$ điểm cùng màu. Chia tùy ý $S$ thành $49$ cặp điểm rời nhau $\\{P_i, Q_i\\}$. Với mỗi $i$, trên đường thẳng $P_iQ_i$ không có điểm nào trong $197$ điểm còn lại, đặt $\\delta_i = \\min_{X \\notin \\{P_i, Q_i\\}} d(X, P_iQ_i) > 0$. Vẽ $2$ đường thẳng song song với $P_iQ_i$ về hai phía, cách $P_iQ_i$ các khoảng phân biệt trong $\\left(0; \\frac{\\delta_i}{2}\\right)$. Khi đó mỗi cặp $\\{P_i, Q_i\\}$ nằm trọn trong một dải song song mở không chứa bất kỳ điểm nào khác màu.
+  - Tổng cộng vẽ $1 + 49 \\times 2 = 99$ đường thẳng thỏa mãn yêu cầu đề bài.
 - Vậy giá trị nhỏ nhất của $k$ là $99$.`,
     },
   ],

@@ -3,7 +3,9 @@ import {
   LayoutDashboard,
   Map,
   BookMarked,
+  BookOpenCheck,
   FlaskConical,
+  FileCheck2,
   Compass,
   Settings as SettingsIcon,
   Flame,
@@ -18,6 +20,8 @@ import MistakeLog from './pages/MistakeLog';
 import LabTools from './pages/LabTools';
 import GeometryStudio from './pages/GeometryStudio';
 import Settings from './pages/Settings';
+import CheatSheetHub from './pages/CheatSheetHub';
+import MockExamRoom from './pages/MockExamRoom';
 import LessonView from './pages/LessonView';
 
 const THEME_STORAGE_KEY = 'vao10_theme';
@@ -25,8 +29,10 @@ const THEME_STORAGE_KEY = 'vao10_theme';
 const NAV_TABS = [
   { id: 'dashboard', label: 'Tổng quan', Icon: LayoutDashboard },
   { id: 'roadmap', label: 'Lộ trình', Icon: Map },
+  { id: 'cheatsheets', label: 'Tra cứu nhanh', Icon: BookOpenCheck },
   { id: 'mistakes', label: 'Sổ tay lỗi sai', Icon: BookMarked },
   { id: 'lab', label: 'Phòng Luyện Thi', Icon: FlaskConical },
+  { id: 'mock-exams', label: 'Phòng Luyện Đề', Icon: FileCheck2 },
   { id: 'geometry-studio', label: 'Xưởng Hình học', Icon: Compass },
   { id: 'settings', label: 'Cài đặt', Icon: SettingsIcon },
 ];
@@ -343,6 +349,8 @@ export default function App() {
             initialStage={roadmapStageFilter}
             onOpenLesson={handleOpenLesson}
           />
+        ) : activeTab === 'cheatsheets' ? (
+          <CheatSheetHub />
         ) : activeTab === 'mistakes' ? (
           <MistakeLog
             mistakes={mistakes}
@@ -355,6 +363,8 @@ export default function App() {
             onAddMistake={addMistake}
             onDeleteMistake={deleteMistake}
           />
+        ) : activeTab === 'mock-exams' ? (
+          <MockExamRoom />
         ) : activeTab === 'geometry-studio' ? (
           <GeometryStudio key={studioPresetId} initialPresetId={studioPresetId} />
         ) : (

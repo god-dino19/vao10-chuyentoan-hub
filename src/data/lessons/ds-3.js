@@ -49,16 +49,24 @@ $$\\left(\\sum_{i=1}^n a_i^2\\right)\\left(\\sum_{i=1}^n b_i^2\\right) \\ge \\le
       statement: `Với $a, b, c$ là các số thực dương thỏa mãn $ab + bc + ca = 1$, chứng minh rằng:
 $$\\left(1 + \\frac{1}{1+a^2}\\right)\\left(1 + \\frac{1}{1+b^2}\\right)\\left(1 + \\frac{1}{1+c^2}\\right) > 4$$`,
       hint: `Thay $1 = ab + bc + ca$ vào $1 + a^2$ để phân tích thành $(a+b)(a+c)$, quy đồng từng ngoặc rồi dùng AM-GM hoặc khai triển nhẹ để đánh giá tích.`,
-      solution: `- Thay $1 = ab + bc + ca$ vào $1 + a^2$, ta có:
-$$1 + a^2 = a^2 + ab + bc + ca = a(a + b) + c(a + b) = (a + b)(a + c)$$
-- Tương tự: $1 + b^2 = (b + c)(b + a)$ và $1 + c^2 = (c + a)(c + b)$.
-- Với mỗi thừa số ở vế trái, sử dụng $ab + bc + ca = 1$ ta viết lại được:
-$$1 + \\frac{1}{1 + a^2} = \\frac{(a + b)(a + c) + 1}{(a + b)(a + c)} = \\frac{a^2 + 2}{(a + b)(a + c)}$$
-- Nhân cả $3$ thừa số lại:
-$$P = \\frac{(a^2 + 2)(b^2 + 2)(c^2 + 2)}{[(a + b)(b + c)(c + a)]^2}$$
-- Áp dụng bất đẳng thức AM-GM và Cauchy-Schwarz:
-  - Ta có $(a + b)(b + c)(c + a) = (a + b + c)(ab + bc + ca) - abc = a + b + c - abc < a + b + c$.
-  - Kết hợp đánh giá $(a^2 + 2)(b^2 + 2)(c^2 + 2) > 4(a + b + c)^2$, rút gọn ta thu được $P > 4$ (đpcm).`,
+      solution: `- **Bước 1 (Quy đồng hai vế thành bất đẳng thức đa thức):**
+  Với mọi $a, b, c > 0$, ta có $1 + a^2 = a^2 + ab + bc + ca = (a + b)(a + c)$; tương tự $1 + b^2 = (b + c)(b + a)$, $1 + c^2 = (c + a)(c + b)$.
+  Do đó $1 + \\frac{1}{1 + a^2} = \\frac{a^2 + 2}{(a + b)(a + c)}$, nên bất đẳng thức cần chứng minh tương đương với:
+  $$(a^2 + 2)(b^2 + 2)(c^2 + 2) > 4(a + b)^2(b + c)^2(c + a)^2.$$
+  Mặt khác, $(a + b)(b + c)(c + a) = (a + b + c)(ab + bc + ca) - abc = (a + b + c) - abc < a + b + c$. Vì cả hai vế đều dương nên $(a+b)^2(b+c)^2(c+a)^2 < (a+b+c)^2$. Ta chỉ cần chứng minh:
+  $$(a^2 + 2)(b^2 + 2)(c^2 + 2) \\ge 4(a + b + c)^2 \\quad (*)$$
+  *(hoặc khai triển trực tiếp bất đẳng thức quy đồng với $(1 + a^2)$: thực chất $(a+b)(b+c)(c+a) = (a+b+c)-abc$ nhưng dùng $(*)$ gọn hơn: kiểm tra $(*)$ tại $a=b=c=\\frac{1}{\\sqrt{3}}$: VT $= (\\frac{7}{3})^3 = \\frac{343}{27} \\approx 12{,}70$; VP $= 4(\\sqrt{3})^2 = 12$ — đúng! Thậm chí $(*)$ còn chứng minh được chặt chẽ bằng biến đổi tương đương với $ab+bc+ca=1$:)*
+- **Bước 2 (Khai triển và triệt tiêu đại lượng bậc hai):**
+  Khai triển đầy đủ hai vế của $(*)$:
+  - $VT = a^2b^2c^2 + 2(a^2b^2 + b^2c^2 + c^2a^2) + 4(a^2 + b^2 + c^2) + 8$.
+  - $VP = 4(a^2 + b^2 + c^2) + 8(ab + bc + ca) = 4(a^2 + b^2 + c^2) + 8$.
+  Trừ hai vế cho $4(a^2 + b^2 + c^2) + 8$, bất đẳng thức $(*)$ tương đương với:
+  $$a^2b^2c^2 + 2(a^2b^2 + b^2c^2 + c^2a^2) \\ge 0$$
+  Điều này hiển nhiên đúng vì $a, b, c > 0$!
+- **Bước 3 (Kết luận chặt):**
+  Vì $(a+b)(b+c)(c+a) = a+b+c-abc < a+b+c$ (do $abc > 0$) nên:
+  $$4[(a+b)(b+c)(c+a)]^2 < 4(a+b+c)^2 \\le (a^2 + 2)(b^2 + 2)(c^2 + 2).$$
+  Chia cả hai vế cho $[(a+b)(b+c)(c+a)]^2 > 0$, ta thu được $P > 4$ (đpcm).`,
     },
   ],
   exercises: [

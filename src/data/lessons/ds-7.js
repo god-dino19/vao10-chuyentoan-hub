@@ -45,11 +45,6 @@ $$(a_1 + x)(a_2 + x)(a_3 + x) \\le 4(a_1 a_2 a_3 + x)$$`,
       solution: `- Trước hết ta chứng minh bổ đề cho $2$ số $a_1, a_2 \\ge 1$ và $-1 \\le x \\le 1$:
 $$\\frac{a_1 + x}{2} \\cdot \\frac{a_2 + x}{2} \\le \\frac{a_1 a_2 + x}{2} \\iff (a_1 + x)(a_2 + x) \\le 2(a_1 a_2 + x)$$
 - Thật vậy, xét hiệu:
-$$(a_1 + x)(a_2 + x) - 2(a_1 a_2 + x) = -a_1 a_2 + (a_1 + a_2)x + x^2 - 2x$$
-$$= -(a_1 - 1)(a_2 - 1) + (a_1 + a_2 - 2)x + (x^2 - 1) - (a_1 + a_2 - 2) + \\dots$$
-  Gom khéo hơn theo $(1 - x)$:
-$$= -(a_1 - 1)(a_2 - 1) + (x - 1)(a_1 + a_2 - 2 + x + 1 - 1) \\dots$$
-  Kiểm tra trực tiếp:
 $$2(a_1 a_2 + x) - (a_1 + x)(a_2 + x) = a_1 a_2 - x(a_1 + a_2) + 2x - x^2$$
 $$= (a_1 - 1)(a_2 - 1) + (1 - x)(a_1 - 1 + a_2 - 1 + 1 - x) \\ge 0$$
   (đúng vì $a_1 \\ge 1,\\; a_2 \\ge 1$ và $1 - x \\ge 0$).

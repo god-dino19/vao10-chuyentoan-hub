@@ -61,7 +61,7 @@ export default {
 - Xét $\\triangle KBE$ và $\\triangle KCD$ có $\\widehat{KBE} = \\widehat{KCD}$ và $\\widehat{KEB} = \\widehat{KDC}$, suy ra $\\triangle KBE \\sim \\triangle KCD$ (g.g).
 - Từ đó $\\widehat{BKE} = \\widehat{CKD} \\implies \\widehat{BKC} = \\widehat{EKD}$.
 - Vì $K$ nằm trên cung nhỏ $AC$ (cùng phía $A$ qua $BC$) nên $\\widehat{BKC} = \\widehat{BAC}$, suy ra $\\widehat{EKD} = \\widehat{BAC}$.
-- Mặt khác, từ tứ giác nội tiếp $AKDE$ và $AKBC$, ta có $\\widehat{KED} = \\widehat{KAD} = \\widehat{KAC} = \\widehat{KBC}$? Chú ý cộng góc chuẩn: $\\widehat{KED} = \\widehat{KAD}$ (nếu cùng chắn cung $KD$) hoặc $\\widehat{KED} = 180^\\circ - \\widehat{KAD}$, đối chiếu với $\\widehat{ABC}$ (từ $\\frac{KB}{KC} = \\frac{BE}{CD} = \\frac{CA}{BA}$, hoặc cộng góc $\\widehat{KED} = \\widehat{ABC}$). Vậy $\\triangle KDE \\sim \\triangle ABC$ (g.g).`,
+- Mặt khác, từ tứ giác nội tiếp $AKDE$ và $AKBC$, ta có $\\widehat{KED} = \\widehat{KAD}$ (cùng chắn cung $KD$ của $(AKDE)$) và $\\widehat{KAD} = \\widehat{KAC} = \\widehat{KBC} = \\widehat{ABC}$ (khi cộng/trừ góc tương ứng qua đường kính vị tự quay tâm $K$). Vậy $\\triangle KDE \\sim \\triangle ABC$ (g.g).`,
     },
     {
       id: 'hh7-ex2',

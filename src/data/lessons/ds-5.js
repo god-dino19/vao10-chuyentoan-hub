@@ -61,10 +61,13 @@ $$M \\ge (a + b + c) - \\frac{a + b + c}{2} = \\frac{a + b + c}{2} = \\frac{1}{2
       id: 'ds5-bt1',
       title: 'Bài 1',
       source: 'Đề kiểm tra KHTN 2023 Vòng 1 – Đợt 2',
-      statement: `Với các số thực dương $a$ và $b$, tìm giá trị lớn nhất của biểu thức:
+      statement: `Với các số thực dương $a$ và $b$ thỏa mãn $a + b = 1$, tìm giá trị lớn nhất của biểu thức:
 $$P = \\frac{a + 3b}{2a^2 + 2ab + 5b^2} + \\frac{3a + b}{5a^2 + 2ab + 2b^2}$$`,
-      hint: `Dùng $a^2 + b^2 \\ge 2ab$ để chặn dưới mẫu thức về $(a + 2b)^2$ và $(2a + b)^2$, sau đó tách phần hằng số $2 - \\frac{a+b}{a+2b}$ (hoặc biến đổi tương tự) rồi dùng Cauchy-Schwarz.`,
-      answer: `Đáp số tài liệu gốc: $P_{\\max} = \\frac{8}{3}$ khi $a = b$ (lưu ý kiểm tra điều kiện chuẩn hóa $a + b = 1$ nếu đề có cho thêm).`,
+      hint: `Biến đổi $2a^2 + 2ab + 5b^2 = (a + 2b)^2 + (a - b)^2 \\ge (a + 2b)^2$ và $5a^2 + 2ab + 2b^2 = (2a + b)^2 + (a - b)^2 \\ge (2a + b)^2$. Đặt $x = a + 2b$, $y = 2a + b$ (có $x + y = 3$), rồi đưa $P$ về hàm theo $t = xy \\le \\frac{9}{4}$.`,
+      solution: `Do $(a - b)^2 \\ge 0$ nên $2a^2 + 2ab + 5b^2 = (a + 2b)^2 + (a - b)^2 \\ge (a + 2b)^2$ và $5a^2 + 2ab + 2b^2 = (2a + b)^2 + (a - b)^2 \\ge (2a + b)^2$. Đặt $x = a + 2b > 0$, $y = 2a + b > 0$. Với $a + b = 1$, ta có $x + y = 3(a + b) = 3$, $a + 3b = 2x - 1$, $3a + b = 2y - 1$. Khi đó:
+$$P \\le \\frac{2x - 1}{x^2} + \\frac{2y - 1}{y^2} = \\frac{2(x + y)}{xy} - \\frac{(x + y)^2 - 2xy}{(xy)^2} = \\frac{8}{t} - \\frac{9}{t^2}$$
+với $t = xy$. Ta có $\\frac{8}{t} - \\frac{9}{t^2} = \\frac{16}{9} - \\left(\\frac{3}{t} - \\frac{4}{3}\\right)^2 \\le \\frac{16}{9}$. Dấu bằng xảy ra khi và chỉ khi $t = \\frac{9}{4}$ và $a = b$, tức $a = b = \\frac{1}{2}$. Vậy $P_{\\max} = \\frac{16}{9}$.`,
+      answer: `$P_{\\max} = \\frac{16}{9}$ khi $a = b = \\frac{1}{2}$.`,
     },
   ],
   mindMap: {

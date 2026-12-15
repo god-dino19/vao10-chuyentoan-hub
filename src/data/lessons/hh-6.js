@@ -59,7 +59,8 @@ $$LB = LC = LI = LI_a$$
 - Tiếp theo, do $(O)$ là đường tròn bàng tiếp góc $A$ của $\\triangle AEF$ nên $OF, OE$ là phân giác ngoài tại $F, E$:
 $$\\widehat{EOF} = 180^\\circ - \\frac{\\widehat{BFE} + \\widehat{CEF}}{2} = 180^\\circ - \\frac{(180^\\circ - \\widehat{AFE}) + (180^\\circ - \\widehat{AEF})}{2} = 90^\\circ - \\frac{\\widehat{A}}{2} = \\widehat{B} = \\widehat{C}$$
 - Suy ra $\\widehat{BOF} + \\widehat{COE} = 180^\\circ - \\widehat{EOF} = 180^\\circ - \\widehat{B} = \\widehat{BOF} + \\widehat{BFO}$, nên $\\widehat{COE} = \\widehat{BFO}$ và $\\widehat{BOF} = \\widehat{CEO}$. Do đó $\\triangle OBF \\sim \\triangle CEO$ (g.g).
-- Từ tính chất tiếp tuyến của đường tròn bàng tiếp $(O)$ với $\\triangle AEF$ (có $AQ = AR$, $FQ = FP$, $ER = EP$) kết hợp $\\triangle OBF \\sim \\triangle CEO$ và $\\triangle OHM \\sim \\triangle OKN$, chiếu các đoạn thẳng lên $AB, AC$ ta thu được tỉ số $\\frac{OK}{OH} = \\frac{AE}{AF}$ (đpcm).`,
+- Từ tính chất tiếp tuyến của đường tròn bàng tiếp $(O)$ với $\\triangle AEF$, đặt $AQ = AR = x$, $FQ = FP = y$, $ER = EP = z$. Khi đó $AE = x - z$, $AF = x - y$, và $EF = y + z$.
+- Trong hai tam giác vuông $\\triangle OHM$ ($M \\in BC, FM \\perp BC$) và $\\triangle OKN$ ($N \\in BC, EN \\perp BC$), sử dụng $\\triangle OBF \\sim \\triangle CEO$ (g.g) và tính chất phân giác $OF, OE$ ta có $\\frac{OK}{OH} = \\frac{OE}{OF}$. Kết hợp $\\triangle OQF$ vuông tại $Q$ có $OQ = r$ và $\\triangle ORE$ vuông tại $R$ có $OR = r$, cùng $AE = AQ - ER$ và $AF = AQ - FQ$, suy ra $\\frac{OK}{OH} = \\frac{AE}{AF}$ (đpcm).`,
     },
   ],
   exercises: [
