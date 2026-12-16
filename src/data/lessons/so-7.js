@@ -1,12 +1,52 @@
 export default {
   id: 'so-7',
   title: 'Bài toán Chuyển động & Năng suất – Làm chung, làm riêng',
-  part: 2,
+  part: 1,
   subject: 'Toán Sở HN',
   level: 'Nền tảng',
   examWeight: '1.0 – 2.0 điểm (Câu III.1 & III.2 Đề Sở Hà Nội)',
   estimatedTime: '15 phút',
   isPlaceholder: false,
+  summary30s: {
+    targetQuestion: 'Câu III.1 & III.2 (Đề Toán Sở GD&ĐT Hà Nội)',
+    points: '1,0 – 1,5 điểm',
+    coreIdea: 'Kẻ bảng 3 cột $S = v \\cdot t$ (hoặc $A = N \\cdot t$), luôn quy đổi phút ra giờ, đặt điều kiện chặt ($v > v_{\\text{nước}}$ hoặc $x, y > T_{\\text{chung}}$).',
+  },
+  symbolGlossary: [
+    {
+      symbol: '$v_{\\text{xuôi}},\\; v_{\\text{ngược}}$',
+      meaning: 'Vận tốc thực của ca nô khi đi xuôi dòng ($v_{\\text{riêng}} + v_{\\text{nước}}$) và ngược dòng ($v_{\\text{riêng}} - v_{\\text{nước}}$).',
+      tinyExample: 'Ca nô $20\\text{ km/h}$, nước $4\\text{ km/h} \\implies v_{\\text{xuôi}} = 24$, $v_{\\text{ngược}} = 16$.',
+    },
+    {
+      symbol: '$\\frac{1}{x} + \\frac{1}{y} = \\frac{1}{T}$',
+      meaning: 'Năng suất làm chung trong 1 đơn vị thời gian bằng tổng năng suất riêng của từng đội ($x, y > T$).',
+      tinyExample: 'Hai đội làm chung $24$ ngày xong $\\implies$ 1 ngày cả hai làm $\\frac{1}{24}$ công việc.',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1 — Đổi phút & lập phương trình)',
+    statement: 'Một xe máy đi quãng đường $60\\text{ km}$ với vận tốc $x\\text{ km/h}$ ($x > 0$). Nếu tăng vận tốc thêm $10\\text{ km/h}$ thì thời gian đi giảm đi $30$ phút. Lập phương trình tìm $x$.',
+    steps: [
+      'Bước 1: Đổi đơn vị thời gian: $30\\text{ phút} = \\frac{1}{2}\\text{ giờ}$.',
+      'Bước 2: Thời gian dự định là $\\frac{60}{x}$ (giờ); thời gian thực tế là $\\frac{60}{x+10}$ (giờ).',
+      'Bước 3: Vì thực tế ít hơn dự định $\\frac{1}{2}$ giờ nên: $\\frac{60}{x} - \\frac{60}{x+10} = \\frac{1}{2} \\implies x^2 + 10x - 1200 = 0 \\implies x = 30\\text{ km/h}$.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Đổi $1\\text{ giờ } 20\\text{ phút} = 1,2\\text{ giờ}$ hoặc lấy $1,33\\text{ giờ}$.',
+      right: 'Đổi chính xác sang phân số: $1\\text{ giờ } 20\\text{ phút} = 1 + \\frac{20}{60} = \\frac{4}{3}\\text{ giờ}$.',
+    },
+    {
+      wrong: 'Đặt điều kiện thời gian làm riêng là $x > 0$ khi hai đội làm chung $24$ ngày xong.',
+      right: 'Thời gian làm riêng luôn lâu hơn làm chung: phải đặt $x, y > 24$.',
+    },
+    {
+      wrong: 'Quên điều kiện $v_{\\text{ca nô}} > v_{\\text{nước}}$ dẫn đến nhận nghiệm âm hoặc đứng yên.',
+      right: 'Ghi rõ $x > 4$ (với $v_{\\text{nước}} = 4\\text{ km/h}$) và đối chiếu nghiệm sau khi giải.',
+    },
+  ],
   quickQuiz: {
     title: 'Phản xạ nhanh 1-chạm: Chuyển động & Năng suất',
     subtitle: 'Kiểm tra điều kiện đặt ẩn và cách lập phương trình không sai đơn vị',
@@ -24,6 +64,13 @@ export default {
         options: ['$x > 0$', '$x \\ge 3$', '$x > 3$', '$x \\in \\mathbb{N}^*$'],
         correctIndex: 2,
         explanation: 'Để ca nô đi được ngược dòng thì vận tốc ngược dòng $x - 3$ phải dương, tức $x > 3$.',
+      },
+      {
+        id: 'so7-q3',
+        prompt: 'Đổi $40$ phút sang giờ để đưa vào phương trình chuyển động, giá trị nào chuẩn xác nhất?',
+        options: ['$0,4\\text{ giờ}$', '$0,67\\text{ giờ}$', '$\\frac{2}{3}\\text{ giờ}$', '$\\frac{4}{10}\\text{ giờ}$'],
+        correctIndex: 2,
+        explanation: 'Luôn lấy số phút chia $60$ rồi rút gọn phân số: $\\frac{40}{60} = \\frac{2}{3}\\text{ giờ}$, tuyệt đối không làm tròn $0,67$.',
       },
     ],
   },
@@ -108,6 +155,12 @@ $$\\begin{cases} u + v = \\frac{1}{24} \\\\ 10u + 15v = \\frac{1}{2} \\end{cases
 - Vì sau $10$ ngày tổ may được $335$ chiếc áo nên ta có phương trình:
 $$3x + 7(x + 5) = 335 \\iff 10x + 35 = 335 \\iff 10x = 300 \\iff x = 30 \\text{ (thỏa mãn)}.$$
 - **Kết luận:** Theo kế hoạch, mỗi ngày tổ sản xuất may $30$ chiếc áo.`,
+      whyBox: [
+        {
+          step: 'Tại sao bài năm 2026 lại dễ nhầm thành $10(x+5) = 335$?',
+          reason: 'Vì đề chia làm **2 chặng rõ rệt**: $3$ ngày đầu vẫn may đúng kế hoạch ($3x$), chỉ $7$ ngày sau mới tăng năng suất ($7(x+5)$). Cộng cả 2 chặng mới bằng $335$. Bấm Casio kiểm tra: $3 \\cdot 30 + 7 \\cdot 35 = 90 + 245 = 335$!',
+        },
+      ],
     },
   ],
   exercises: [
@@ -116,8 +169,28 @@ $$3x + 7(x + 5) = 335 \\iff 10x + 35 = 335 \\iff 10x = 300 \\iff x = 30 \\text{ 
       title: 'Bài 1',
       source: 'Ôn thi Sở Hà Nội – Chuyển động dòng nước',
       statement: `Một ca nô chạy xuôi dòng từ $A$ đến $B$ cách nhau $48\\text{ km}$, rồi chạy ngược dòng từ $B$ về $A$. Biết vận tốc dòng nước là $4\\text{ km/h}$ và thời gian ngược dòng nhiều hơn thời gian xuôi dòng là $1$ giờ. Tính vận tốc riêng của ca nô.`,
-      hint: `Gọi vận tốc riêng của ca nô là $x$ (km/h; $x > 4$). Lập phương trình $\\frac{48}{x-4} - \\frac{48}{x+4} = 1$.`,
-      answer: `$x^2 - 16 = 384 \\iff x^2 = 400 \\implies x = 20\\text{ km/h}$ (nhận).`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Gọi vận tốc riêng của ca nô là $x$ (km/h; $x > 4$). Khi đó $v_{\\text{xuôi}} = x + 4$, $v_{\\text{ngược}} = x - 4$.',
+        'Gợi ý 2 (Nút thắt): Thời gian ngược nhiều hơn xuôi $1$ giờ $\\implies \\frac{48}{x-4} - \\frac{48}{x+4} = 1$. Quy đồng khử mẫu đưa về $x^2 - 16 = 384$.',
+      ],
+      solution: `- Gọi vận tốc riêng của ca nô là $x$ (km/h; $x > 4$).
+- Thời gian xuôi dòng là $\\frac{48}{x+4}$ (giờ), thời gian ngược dòng là $\\frac{48}{x-4}$ (giờ).
+- Theo đề bài: $\\frac{48}{x-4} - \\frac{48}{x+4} = 1 \\iff 48(x+4) - 48(x-4) = x^2 - 16 \\iff 384 = x^2 - 16 \\iff x^2 = 400$.
+- Vì $x > 4$ nên $x = 20$ (TMĐK). Vậy vận tốc riêng của ca nô là $20\\text{ km/h}$.`,
+    },
+    {
+      id: 'so7-bt2',
+      title: 'Bài 2',
+      source: 'Ôn thi Sở Hà Nội – Làm chung, làm riêng',
+      statement: `Hai vòi nước cùng chảy vào một bể không có nước thì sau $6$ giờ đầy bể. Nếu mở vòi I chảy một mình trong $2$ giờ rồi khóa lại, mở tiếp vòi II chảy một mình trong $3$ giờ thì được $\\frac{2}{5}$ bể. Hỏi mỗi vòi chảy một mình thì sau bao lâu đầy bể?`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Gọi thời gian mỗi vòi chảy một mình đầy bể là $x, y$ (giờ; $x, y > 6$).',
+        'Gợi ý 2 (Nút thắt): Đặt $u = \\frac{1}{x}, v = \\frac{1}{y}$ lập hệ $\\begin{cases} u + v = \\frac{1}{6} \\\\ 2u + 3v = \\frac{2}{5} \\end{cases}$.',
+      ],
+      solution: `- Gọi thời gian vòi I, II chảy một mình đầy bể lần lượt là $x, y$ (giờ; $x, y > 6$).
+- Đặt $u = \\frac{1}{x}, v = \\frac{1}{y}$ ($u, v > 0$), ta có hệ:
+$$\\begin{cases} u + v = \\frac{1}{6} \\\\ 2u + 3v = \\frac{2}{5} \\end{cases} \\iff \\begin{cases} 2u + 2v = \\frac{1}{3} \\\\ 2u + 3v = \\frac{2}{5} \\end{cases} \\iff \\begin{cases} v = \\frac{1}{15} \\\\ u = \\frac{1}{10} \\end{cases}$$
+- Suy ra $x = 10$ và $y = 15$ (TMĐK). Vậy vòi I chảy $10$ giờ, vòi II chảy $15$ giờ.`,
     },
   ],
   mindMap: {

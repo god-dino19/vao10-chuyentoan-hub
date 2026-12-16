@@ -17,7 +17,7 @@ import { useProgress } from './hooks/useProgress';
 import Dashboard from './pages/Dashboard';
 import Roadmap from './pages/Roadmap';
 import MistakeLog from './pages/MistakeLog';
-import LabTools from './pages/LabTools';
+import LabHub from './pages/LabHub';
 import GeometryStudio from './pages/GeometryStudio';
 import Settings from './pages/Settings';
 import CheatSheetHub from './pages/CheatSheetHub';
@@ -27,14 +27,11 @@ import LessonView from './pages/LessonView';
 const THEME_STORAGE_KEY = 'vao10_theme';
 
 const NAV_TABS = [
-  { id: 'dashboard', label: 'Tổng quan', Icon: LayoutDashboard },
-  { id: 'roadmap', label: 'Lộ trình', Icon: Map },
-  { id: 'cheatsheets', label: 'Tra cứu nhanh', Icon: BookOpenCheck },
-  { id: 'mistakes', label: 'Sổ tay lỗi sai', Icon: BookMarked },
-  { id: 'lab', label: 'Phòng Luyện Thi', Icon: FlaskConical },
+  { id: 'dashboard', label: 'Bảng điều khiển', Icon: LayoutDashboard },
+  { id: 'roadmap', label: 'Lộ trình Bài học', Icon: Map },
+  { id: 'lab-hub', label: 'Xưởng Lab & Trực quan', Icon: FlaskConical },
+  { id: 'cheatsheets', label: 'Sổ tay Tra cứu', Icon: BookOpenCheck },
   { id: 'mock-exams', label: 'Phòng Luyện Đề', Icon: FileCheck2 },
-  { id: 'geometry-studio', label: 'Xưởng Hình học', Icon: Compass },
-  { id: 'settings', label: 'Cài đặt', Icon: SettingsIcon },
 ];
 
 function getInitialTheme() {
@@ -51,6 +48,8 @@ function getInitialTheme() {
 export default function App() {
   const {
     progressMap,
+    masteryMap,
+    targetMode,
     notesMap,
     quizMap,
     mistakes,
@@ -60,6 +59,8 @@ export default function App() {
     streak,
     todayCount,
     setStatus,
+    setMastery,
+    setTargetMode,
     saveNote,
     saveQuizAnswers,
     addMistake,
@@ -251,8 +252,41 @@ export default function App() {
               })}
             </nav>
 
-            {/* Góc phải: Theme Toggle + Streak */}
-            <div className="flex items-center gap-2.5 shrink-0">
+            {/* Góc phải: Sổ tay lỗi sai + Cài đặt + Theme Toggle + Streak */}
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => handleSelectTab('mistakes')}
+                title="Sổ tay lỗi sai"
+                aria-label="Mở Sổ tay lỗi sai"
+                className={`relative w-9 h-9 rounded-xl border flex items-center justify-center transition-colors cursor-pointer ${
+                  !activeLessonId && activeTab === 'mistakes'
+                    ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 text-[#D97706]'
+                    : 'border-slate-200/90 dark:border-[#1E322C] bg-white dark:bg-[#0B1311] text-slate-600 dark:text-slate-300 hover:border-slate-300'
+                }`}
+              >
+                <BookMarked className="w-4 h-4" />
+                {mistakes.length > 0 && (
+                  <span className="absolute -top-1 -right-1 font-mono text-[10px] font-bold px-1 rounded-full bg-rose-600 text-white leading-tight">
+                    {mistakes.length}
+                  </span>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleSelectTab('settings')}
+                title="Cài đặt & Sao lưu"
+                aria-label="Mở Cài đặt"
+                className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors cursor-pointer ${
+                  !activeLessonId && activeTab === 'settings'
+                    ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 text-[#065F46]'
+                    : 'border-slate-200/90 dark:border-[#1E322C] bg-white dark:bg-[#0B1311] text-slate-600 dark:text-slate-300 hover:border-slate-300'
+                }`}
+              >
+                <SettingsIcon className="w-4 h-4" />
+              </button>
+
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -323,6 +357,8 @@ export default function App() {
             onOpenGeometryStudio={handleOpenGeometryStudio}
             status={progressMap[activeLessonId] || 'not_started'}
             onChangeStatus={handleLessonStatusChange}
+            mastery={masteryMap[activeLessonId] || null}
+            onChangeMastery={(level) => setMastery(activeLessonId, level)}
             note={notesMap[activeLessonId] || ''}
             onSaveNote={handleLessonSaveNote}
             savedQuiz={quizMap[activeLessonId]}
@@ -332,6 +368,9 @@ export default function App() {
         ) : activeTab === 'dashboard' ? (
           <Dashboard
             progressMap={progressMap}
+            masteryMap={masteryMap}
+            targetMode={targetMode}
+            onChangeTargetMode={setTargetMode}
             mistakes={mistakes}
             studyDates={studyDates}
             streak={streak}
@@ -345,6 +384,8 @@ export default function App() {
         ) : activeTab === 'roadmap' ? (
           <Roadmap
             progressMap={progressMap}
+            masteryMap={masteryMap}
+            targetMode={targetMode}
             notesMap={notesMap}
             initialStage={roadmapStageFilter}
             onOpenLesson={handleOpenLesson}
@@ -357,14 +398,16 @@ export default function App() {
             onAddMistake={addMistake}
             onDeleteMistake={deleteMistake}
           />
-        ) : activeTab === 'lab' ? (
-          <LabTools
+        ) : activeTab === 'lab-hub' || activeTab === 'lab' ? (
+          <LabHub
             mistakes={mistakes}
             onAddMistake={addMistake}
             onDeleteMistake={deleteMistake}
+            onOpenLesson={handleOpenLesson}
+            onOpenGeometryStudio={handleOpenGeometryStudio}
           />
         ) : activeTab === 'mock-exams' ? (
-          <MockExamRoom />
+          <MockExamRoom onOpenLesson={handleOpenLesson} />
         ) : activeTab === 'geometry-studio' ? (
           <GeometryStudio key={studioPresetId} initialPresetId={studioPresetId} />
         ) : (

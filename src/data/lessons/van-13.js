@@ -7,6 +7,41 @@ export default {
   examWeight: '0.75 – 1.0 điểm (Bằng chứng trong bài NLXH)',
   estimatedTime: '15 phút',
   isPlaceholder: false,
+  summary30s: {
+    examTarget: 'Phần II Câu 2 (0,75–1,0đ Bằng chứng trong bài NLXH)',
+    coreIdea: 'Thay dẫn chứng cũ mòn (Edison, Nick Vujicic...) bằng 12 dẫn chứng xác thực giai đoạn 2023–2026 theo đúng công thức 3 câu: Nhân vật/Sự kiện → Việc làm/Số liệu biết nói → Bình luận nối thẳng vào luận điểm.',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Công thức dẫn chứng 3 câu',
+      meaning: 'Cấu trúc viết gọn 1 dẫn chứng trong ~65 chữ: Câu 1 (Ai/Ở đâu) → Câu 2 (Làm gì + 1–2 con số) → Câu 3 (Chứng minh điều gì cho đề bài).',
+      example: 'Lê Kiến Thành (C1) → HCV IOI 2025, vô địch Code Tour 2026 vượt 50 đối thủ không dùng AI (C2) → Khẳng định tư duy tự thân (C3).',
+    },
+    {
+      symbol: 'Xoay trục bình luận',
+      meaning: 'Giữ nguyên Câu 1 & Câu 2 (sự thật), chỉ thay đổi Câu 3 để 1 dẫn chứng dùng được cho nhiều đề NLXH khác nhau.',
+      example: 'Nhóm Skyline (12.000 ảnh liệt sĩ) xoay được cho cả đề *Lòng biết ơn*, *Người trẻ dùng công nghệ* và *Kết nối cộng đồng*.',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Nén tiểu sử dài thành đúng 3 câu',
+    statement: 'Hãy rút gọn thông tin về **Striped Project ("Lượm Đây 2026")** thành đúng 3 câu cho đề *"Hành động bảo vệ môi trường của học sinh"*.',
+    steps: [
+      'Câu 1 (Nhân vật): Dự án **Striped Project** do hơn 180 học sinh THPT Hà Nội điều hành là minh chứng sống động cho ý thức xanh của thế hệ trẻ.',
+      'Câu 2 (Số liệu): Trong hai đợt sự kiện *"Lượm Đây 2026"*, nhóm đã thu gom 10,7 tấn giấy và 5,5 tấn quần áo cũ để tái chế và tặng trẻ em vùng cao.',
+      'Câu 3 (Bình luận): Con số ấy cho thấy học sinh hoàn toàn có thể bảo vệ môi trường từ những việc làm thiết thực ngay trên ghế nhà trường.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Kể lể tiểu sử nhân vật dài 10 dòng (sinh năm nào, quê ở đâu, học trường gì...) như bài tiểu sử.',
+      right: 'Viết gọn đúng 3 câu (~65 chữ), đưa 1–2 con số biết nói rồi chốt thẳng bình luận vào luận điểm.',
+    },
+    {
+      wrong: 'Lạm dụng dẫn chứng sáo mòn hoặc bịa số liệu ("hàng triệu người tham gia", "theo thống kê có 99%...").',
+      right: 'Dùng đúng dữ kiện, số liệu xác thực 2023–2026 (IOI 2025, PISA 2025, Skyline 12.000 ảnh, Hà Nội Xanh 1.000 tấn rác...).',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -84,6 +119,70 @@ export default {
       solution: `1. **Lòng biết ơn & Trách nhiệm với quá khứ:** Chọn **Nhóm Skyline ("Tô màu ký ức" – 12.000 ảnh liệt sĩ)** và **Dự án "Xin chào Việt Nam"**. Xoay Câu 3 vào ý *"dùng kỹ năng thời đại mới để gìn giữ ký ức và làm sống lại di sản"*.
 2. **Làm chủ công nghệ AI để phụng sự con người:** Chọn **Nhóm sinh viên Your Voice (Giải Toàn cầu Intel AI 2025, phiên dịch VSL cho 2,5 triệu người khiếm thính)** kết hợp đối sánh với **số liệu cảnh báo PISA 2025 (69% dùng AI nhưng 59% chưa đạt đọc hiểu cơ bản)**.
 3. **Không tự mãn & vượt qua giới hạn bản thân:** Chọn **Trần Minh Hoàng (HCB IMO 2024 → HCV IMO 2025)** và **Lực sĩ Lê Văn Công (tuổi 40, chấn thương vai vẫn nâng 171 kg giành HCĐ Paralympic Paris 2024)**.`,
+      whyBox:
+        'Tại sao kỹ năng "xoay trục Câu 3" lại cực kỳ hữu ích trong phòng thi? Bạn chỉ cần thuộc chắc **4–5 dẫn chứng đa năng** (Mùa A Thi, Skyline, Lê Kiến Thành, Hà Nội Xanh, PISA 2025), vào phòng thi gặp bất kỳ đề NLXH nào cũng giữ nguyên dữ kiện Câu 1–2 và xoay Câu 3 bám sát từ khóa đề bài!',
+    },
+  ],
+  quickQuiz: {
+    title: 'Phản xạ nhanh: Ngân hàng Dẫn chứng 2023–2026',
+    questions: [
+      {
+        id: 'van13-q1',
+        prompt: 'Trong công thức dẫn chứng **3 câu**, câu nào là nơi phải xoay trục linh hoạt để bám sát từ khóa đề bài?',
+        options: [
+          'Câu 1 (Nêu tên nhân vật)',
+          'Câu 2 (Nêu số liệu thực tế)',
+          'Câu 3 (Câu bình luận nối thẳng vào luận điểm của đề)',
+          'Cả 3 câu đều viết giống hệt nhau mọi đề',
+        ],
+        correctIndex: 2,
+        explanation: 'Câu 1–2 giữ nguyên dữ kiện xác thực; Câu 3 xoay thẳng vào từ khóa của đề bài.',
+      },
+      {
+        id: 'van13-q2',
+        prompt: 'Dẫn chứng nào trong ngân hàng 2023–2026 phù hợp nhất để làm **bằng chứng cảnh báo** cho đề *"Mặt trái của lạm dụng AI trong học tập"*?',
+        options: [
+          'Ngày hội Việt phục Bách Hoa Bộ Hành',
+          'Khảo sát PISA 2025: 69% học sinh Việt Nam từng dùng chatbot AI nhưng 59% chưa đạt mức đọc hiểu cơ bản',
+          'Nhóm Skyline phục dựng 12.000 ảnh liệt sĩ',
+          'Lực sĩ Lê Văn Công tại Paralympic Paris 2024',
+        ],
+        correctIndex: 1,
+        explanation: 'Số liệu PISA 2025 cho thấy mối tương quan trực tiếp giữa dùng AI (soạn/tóm tắt) và suy giảm năng lực đọc hiểu.',
+      },
+      {
+        id: 'van13-q3',
+        prompt: 'Độ dài tối ưu cho 1 dẫn chứng viết theo công thức 3 câu trong bài NLXH ~400 chữ là khoảng:',
+        options: ['15 chữ', '55 – 75 chữ (3 câu)', '200 chữ', '350 chữ'],
+        correctIndex: 1,
+        explanation: 'Khoảng 55–75 chữ đủ rõ nhân vật, số liệu và bình luận mà không chiếm mất dung lượng lập luận.',
+      },
+    ],
+  },
+  exercises: [
+    {
+      id: 'van13-bt1',
+      title: 'Bài 1 (Viết dẫn chứng 3 câu cho đề "Trách nhiệm cộng đồng")',
+      source: 'Thực hành công thức 3 câu',
+      statement: `Sử dụng dữ kiện về **Trưởng bản Mùa A Thi (Điện Biên, 2025)** để viết đoạn dẫn chứng đúng **3 câu** cho đề: *"Trách nhiệm của người trẻ trước những tình huống nguy cấp của cộng đồng."*`,
+      hints: [
+        'Gợi ý 1 (C1 & C2): C1: Anh Mùa A Thi (Trưởng bản Háng Pu Xi, Gương mặt trẻ VN tiêu biểu 2025). C2: Rạng sáng 1/8/2025 băng qua suối sơ tán 90 người dân 40 phút trước lũ quét.',
+        'Gợi ý 2 (C3): Xoay vào từ khóa "trách nhiệm" và "sự tỉnh táo, quả cảm đúng lúc".',
+      ],
+      solution: `**Đoạn dẫn chứng 3 câu mẫu:**
+Anh Mùa A Thi (sinh năm 1999) — Trưởng bản Háng Pu Xi (Điện Biên), Gương mặt trẻ Việt Nam tiêu biểu 2025 — là tấm gương sáng về tinh thần trách nhiệm với cộng đồng. Rạng sáng ngày 1/8/2025, khi phát hiện dấu hiệu sạt lở giữa mưa lớn, anh lập tức băng qua suối đập cửa từng nhà, kịp thời sơ tán 21 hộ với 90 người dân chỉ 40 phút trước khi lũ quét vùi lấp 17 ngôi nhà. Hành động ấy chứng minh trách nhiệm công dân nằm ở sự tỉnh táo và dấn thân kịp lúc vì an toàn của đồng bào.`,
+    },
+    {
+      id: 'van13-bt2',
+      title: 'Bài 2 (Xoay trục dẫn chứng "Your Voice" cho đề Lòng nhân ái)',
+      source: 'Thực hành xoay trục Câu 3',
+      statement: `Viết lại **Câu 3** cho dẫn chứng nhóm sinh viên dự án **Your Voice** (ứng dụng AI phiên dịch Ngôn ngữ Ký hiệu Việt Nam cho 2,5 triệu người khiếm thính, Giải Toàn cầu Intel AI 2025) để phục vụ đề bài: *"Sức mạnh của lòng thấu cảm"*.`,
+      hints: [
+        'Gợi ý 1: Nhấn mạnh động lực xuất phát từ việc lắng nghe khó khăn của người khiếm thính.',
+        'Gợi ý 2: Chốt "lòng thấu cảm biến tri thức thành hành động nhân văn thiết thực".',
+      ],
+      solution: `**Câu 3 xoay trục mẫu:**
+*"Thành công của Your Voice cho thấy **lòng thấu cảm** chính là động lực biến tri thức công nghệ khô khan thành chiếc cầu nối nhân văn, giúp những người yếu thế được lắng nghe và hòa nhập bình đẳng."*`,
     },
   ],
   mindMap: {

@@ -1,13 +1,59 @@
 export default {
   id: 'hh-2',
   title: 'Đường tròn 9 điểm Euler & Đường thẳng Euler',
-  part: 1,
+  part: 3,
   subject: 'Hình học phẳng',
   level: 'Nền tảng',
   examWeight: '1.5 – 2.0 điểm (Câu 3a–3b Vòng 1 & Vòng 2)',
   estimatedTime: '20 phút',
   isPlaceholder: false,
+  labId: 'hh-1',
   geometryPresetId: 'hh-1',
+  labPrompt: 'Bật lớp Đường tròn 9 điểm Euler ($N_9$) và Đường thẳng Euler để thấy 9 điểm đặc biệt cùng nằm trên $(N_9; R/2)$ và $O, G, N_9, H$ thẳng hàng.',
+  summary30s: {
+    examTarget: 'Câu 3a–3b Vòng 1 hoặc Vòng 2 Chuyên KHTN (1.5 – 2.0 điểm)',
+    coreIdea: 'Đường tròn 9 điểm có tâm $N_9$ là trung điểm $OH$, bán kính $\\frac{R}{2}$, đi qua $3$ chân đường cao, $3$ trung điểm cạnh và $3$ trung điểm $HA, HB, HC$; đồng thời $O, G, N_9, H$ thẳng hàng với $HG = 2GO$.',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Đường tròn 9 điểm Euler $(N_9)$',
+      meaning: 'Đường tròn đi qua 9 điểm: 3 chân đường cao ($D, E, F$), 3 trung điểm cạnh ($M_a, M_b, M_c$) và 3 trung điểm $HA, HB, HC$ ($K_a, K_b, K_c$).',
+      example: 'Trong $\\triangle ABC$ có bán kính ngoại tiếp $R = 6$, bán kính đường tròn Euler là $R_9 = \\frac{6}{2} = 3$.',
+    },
+    {
+      symbol: 'Đường thẳng Euler',
+      meaning: 'Đường thẳng đi qua trực tâm $H$, trọng tâm $G$, tâm Euler $N_9$ và tâm ngoại tiếp $O$ (với $HG = 2GO$).',
+      example: 'Nếu $OG = 2\\text{ cm}$ thì $HG = 4\\text{ cm}$ và $OH = 6\\text{ cm}$.',
+    },
+  ],
+  drawingRules: [
+    'Vẽ $\\triangle ABC$ nhọn lệch hẳn ($AB < AC$) để đường thẳng Euler $O-G-N_9-H$ hiện rõ độ dài khác nhau, không bị trùng vào đường cao $AD$.',
+    'Khi vẽ đường tròn Euler, lấy trung điểm $N_9$ của $OH$ làm tâm rồi quay bán kính $N_9D$ (hoặc $N_9M_a$) để kiểm tra đi qua đủ 9 điểm.',
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Chứng minh $O, G, H$ thẳng hàng và $HG = 2GO$',
+    statement: 'Cho $\\triangle ABC$ nhọn có trực tâm $H$, trọng tâm $G$, tâm ngoại tiếp $O$, trung điểm $M_a$ của $BC$. Chứng minh $O, G, H$ thẳng hàng và $HG = 2GO$.',
+    steps: [
+      'Từ bài `hh-1`, ta có $AH = 2 \\cdot OM_a$ và $AH \\parallel OM_a$ (cùng vuông góc $BC$).',
+      'Xét $\\triangle AHG$ và $\\triangle M_aOG$ (với $G$ là giao của $AM_a$ và $OH$? Gọi $G\' = AM_a \\cap OH$):',
+      'Do $AH \\parallel OM_a$ nên $\\triangle AG\'H \\sim \\triangle M_aG\'O$ (g.g), suy ra $\\frac{G\'A}{G\'M_a} = \\frac{G\'H}{G\'O} = \\frac{AH}{OM_a} = 2$.',
+      'Vì $G\'$ nằm trên trung tuyến $AM_a$ thỏa $G\'A = 2G\'M_a$ nên $G\' \\equiv G$, vậy $O, G, H$ thẳng hàng và $HG = 2GO$.',
+    ],
+  },
+  mustProveBox: [
+    'Trong bài thi KHTN, không được mặc nhiên gọi tên "Định lý đường tròn 9 điểm Euler" để kết luận 6 hoặc 9 điểm đồng viên; hãy chứng minh $M_a K_a$ là đường kính của $(D E F)$ bằng tam giác vuông $\\widehat{M_a D K_a} = 90^\\circ$ và $N_9$ là trung điểm $M_a K_a$.',
+    'Nếu cần dùng $O, G, H$ thẳng hàng, chứng minh nhanh trong 4 dòng như Ví dụ Khởi động.',
+  ],
+  mistakeCompare: [
+    {
+      wrong: 'Viết "Theo đường tròn Euler, 4 điểm $D, E, M_a, K_a$ cùng thuộc một đường tròn" mà không chứng minh.',
+      right: 'Chứng minh đường trung bình $M_a M_b \\parallel AB$ và $M_b K_a \\parallel CH \\perp AB \\implies \\widehat{M_a M_b K_a} = 90^\\circ$ để chỉ rõ $M_a K_a$ là đường kính.',
+    },
+    {
+      wrong: 'Quên chứng minh $M, N$ nằm về hai phía của đoạn $EF$ khi lấy giao điểm $CM \\perp CA$ với $EF$.',
+      right: 'Chỉ rõ $\\widehat{AEF} < 90^\\circ$ (tam giác $AEF$ cân tại $A$) nên góc kề bù $> 90^\\circ$, suy ra vị trí $E$ nằm giữa $M, F$.',
+    },
+  ],
   geogebraCommands: [
     'A = (1, 4), B = (0, 0), C = (5, 0), t1 = Polygon(A, B, C)',
     'O = TriangleCenter(A, B, C, 3), H = TriangleCenter(A, B, C, 4)',
@@ -58,16 +104,84 @@ export default {
 $$\\widehat{CME} = 90^\\circ - \\widehat{CEM} = 90^\\circ - \\widehat{AEF}, \\qquad \\widehat{BNF} = 90^\\circ - \\widehat{BFN} = 90^\\circ - \\widehat{AFE}$$
 - Vì $\\widehat{AEF} = \\widehat{AFE}$ nên $\\widehat{CME} = \\widehat{BNF}$, hay $\\widehat{KMN} = \\widehat{KNM}$.
 - Do đó $\\triangle KMN$ cân tại $K$, suy ra $KM = KN$.`,
+      whyBox:
+        'Tư duy suy ngược từ kết luận:\n- Muốn chứng minh $KM = KN$ trong $\\triangle KMN$, ta cần $\\widehat{KMN} = \\widehat{KNM}$.\n- Hai góc này lần lượt là góc nhọn trong hai tam giác vuông $\\triangle CEM$ (tại $C$) và $\\triangle BFN$ (tại $B$), nên chúng phụ với $\\widehat{CEM} = \\widehat{AEF}$ và $\\widehat{BFN} = \\widehat{AFE}$.\n- Mà $\\triangle AEF$ cân tại $A$ ($AE = AF$) nên $\\widehat{AEF} = \\widehat{AFE}$ — bài toán tự khớp!',
     },
   ],
+  quickQuiz: {
+    title: 'Phản xạ nhanh: Đường tròn 9 điểm & Đường thẳng Euler',
+    questions: [
+      {
+        id: 'hh2-q1',
+        prompt: 'Tâm $N_9$ của đường tròn 9 điểm Euler nằm ở vị trí nào trên đường thẳng Euler?',
+        options: [
+          'Trùng với trọng tâm $G$',
+          'Trung điểm của đoạn thẳng $OH$',
+          'Trung điểm của đoạn thẳng $OG$',
+          'Trung điểm của đoạn thẳng $GH$',
+        ],
+        correctIndex: 1,
+        explanation: 'Tâm đường tròn 9 điểm $N_9$ là trung điểm của $OH$, bán kính $R_9 = \\frac{R}{2}$.',
+      },
+      {
+        id: 'hh2-q2',
+        prompt: 'Nếu biết $OH = 12\\text{ cm}$, độ dài đoạn thẳng $HG$ (từ trực tâm đến trọng tâm) bằng:',
+        options: ['$4\\text{ cm}$', '$6\\text{ cm}$', '$8\\text{ cm}$', '$9\\text{ cm}$'],
+        correctIndex: 2,
+        explanation: 'Vì $HG = 2GO$ và $G$ nằm giữa $O, H$ nên $HG = \\frac{2}{3}OH = 8\\text{ cm}$.',
+      },
+      {
+        id: 'hh2-q3',
+        prompt: 'Nhóm điểm nào sau đây KHÔNG thuộc đường tròn 9 điểm Euler của $\\triangle ABC$?',
+        options: [
+          '3 chân đường cao $D, E, F$',
+          '3 trung điểm cạnh $M_a, M_b, M_c$',
+          '3 trung điểm các đoạn $HA, HB, HC$',
+          '3 chân đường phân giác trong',
+        ],
+        correctIndex: 3,
+        explanation: 'Đường tròn 9 điểm đi qua 3 chân đường cao, 3 trung điểm cạnh và 3 trung điểm $HA, HB, HC$ (không đi qua chân phân giác nói chung).',
+      },
+    ],
+  },
   exercises: [
     {
       id: 'hh2-bt1',
-      title: 'Bài 1',
+      title: 'Bài 1 (KHTN 2021 Vòng 2 – Câu III.1)',
       source: 'Đề thi Chuyên KHTN 2021 Vòng 2 – Câu III.1',
       statement: `Cho hình thoi $ABCD$ ($\\widehat{BAD} < 90^\\circ$) có đường tròn nội tiếp $(O)$. Các điểm $M \\in CB, N \\in CD$ sao cho $MN$ tiếp xúc $(O)$ tại $P$, $\\triangle CMN$ nhọn, không cân. $MN$ cắt $AB, AD$ tại $E, F$. Gọi $K, L$ là trực tâm $\\triangle BME, \\triangle DNF$. Chứng minh $OP$ đi qua trung điểm $I$ của $KL$.`,
-      hint: `Vì $OP \\perp EF$, $BK \\perp EF$ và $DL \\perp EF$ nên $BK \\parallel OP \\parallel DL$. Sử dụng tính chất hình bình hành/hình thang vuông để chứng minh $P$ là trung điểm hình chiếu của $K, L$ lên $EF$.`,
-      answer: `Từ $BK \\parallel OP \\parallel DL$ suy ra $OP$ là đường trung bình của hình thang $BKLD$ (hay đi qua trung điểm $I$ của $KL$).`,
+      hints: [
+        'Vì $OP \\perp EF$, $BK \\perp EF$ và $DL \\perp EF$ nên $BK \\parallel OP \\parallel DL$.',
+        'Chứng minh $O$ là trung điểm $BD$ (tâm hình thoi), nên hình chiếu của $K, O, L$ lên một đường thẳng hoặc theo định lý Thalès cho hình thang $BKLD$, đường thẳng qua $O$ song song $BK, DL$ đi qua trung điểm $I$ của $KL$.',
+      ],
+      solution: `**Bước 1:** Vì $(O)$ nội tiếp hình thoi $ABCD$ nên $O$ là giao điểm hai đường chéo $AC$ và $BD$, suy ra $O$ là trung điểm của $BD$.
+
+**Bước 2:** Do $MN$ (tức $EF$) tiếp xúc với $(O)$ tại $P$ nên $OP \\perp EF$.
+Mặt khác, $K$ là trực tâm $\\triangle BME$ nên $BK \\perp ME$ (tức $BK \\perp EF$); $L$ là trực tâm $\\triangle DNF$ nên $DL \\perp NF$ (tức $DL \\perp EF$).
+Suy ra ba đường thẳng $BK, OP, DL$ cùng vuông góc với $EF$, nên $BK \\parallel OP \\parallel DL$.
+
+**Bước 3:** Nếu $K \\equiv L$ thì hiển nhiên. Xét $BKLD$ là hình thang (hoặc tứ giác có $BK \\parallel DL$, kể cả trường hợp $B, K, L, D$ thẳng hàng thì $O$ trùng hình chiếu). Đường thẳng qua trung điểm $O$ của cạnh bên $BD$ và song song với hai đáy $BK, DL$ chính là đường trung bình của hình thang $BKLD$, do đó $OP$ đi qua trung điểm $I$ của cạnh bên còn lại $KL$.`,
+    },
+    {
+      id: 'hh2-bt2',
+      title: 'Bài 2 (Chứng minh 6 điểm thuộc đường tròn Euler)',
+      source: 'Bài tập chuẩn nền tảng KHTN',
+      statement: `Cho $\\triangle ABC$ nhọn ($AB < AC$), các đường cao $AD, BE, CF$ cắt nhau tại $H$. Gọi $M_a, M_b, M_c$ là trung điểm $BC, CA, AB$ và $K_a$ là trung điểm $HA$. Chứng minh $M_a, M_b, M_c, K_a, D$ cùng nằm trên một đường tròn.`,
+      hints: [
+        'Chứng minh $M_a M_b K_a M_c$ là hình chữ nhật nhờ các đường trung bình của $\\triangle ABC$ và $\\triangle HAB, \\triangle HAC$.',
+        'Chỉ ra $M_a K_a$ là đường kính và $\\widehat{M_a D K_a} = 90^\\circ$ để kết luận $D$ cùng thuộc đường tròn đường kính $M_a K_a$.',
+      ],
+      solution: `**Bước 1:** Trong $\\triangle ABC$, $M_c M_b$ là đường trung bình nên $M_c M_b \\parallel BC$.
+Trong $\\triangle ABH$, $M_c K_a$ là đường trung bình nên $M_c K_a \\parallel BH$, mà $BH \\perp AC$ và $M_a M_b \\parallel AB$...
+Cụ thể hơn:
+- $M_c M_a$ là đường trung bình $\\triangle ABC \\implies M_c M_a \\parallel AC$.
+- $M_c K_a$ là đường trung bình $\\triangle ABH \\implies M_c K_a \\parallel BH$.
+Vì $BH \\perp AC$ nên $M_c K_a \\perp M_c M_a$, tức $\\widehat{K_a M_c M_a} = 90^\\circ$.
+
+**Bước 2:** Chứng minh hoàn toàn tương tự với $\\triangle ACH$: $M_b M_a \\parallel AB$ và $M_b K_a \\parallel CH \\perp AB \\implies \\widehat{K_a M_b M_a} = 90^\\circ$.
+Suy ra $M_b, M_c$ cùng thuộc đường tròn đường kính $M_a K_a$.
+
+**Bước 3:** Vì $AD \\perp BC$ nên $\\widehat{K_a D M_a} = 90^\\circ$, suy ra $D$ cũng nằm trên đường tròn đường kính $M_a K_a$. Vậy $5$ điểm $M_a, M_b, M_c, K_a, D$ cùng thuộc một đường tròn.`,
     },
   ],
   mindMap: {

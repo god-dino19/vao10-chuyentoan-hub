@@ -1,7 +1,7 @@
 export default {
   id: 'sh-7',
   title: 'Bổ đề nâng số mũ (LTE) & Đếm bậc v₂',
-  part: 1,
+  part: 3,
   subject: 'Số học',
   level: 'Phân loại 8–10',
   examWeight: '1.5 – 2.0 điểm (Câu phân loại Vòng 2)',
@@ -12,6 +12,47 @@ export default {
     title: 'Kiểm chứng bậc v₂(7^y + 1) với y lẻ',
     subtitle: 'Trượt số mũ lẻ y để thấy bậc của 2 luôn bị khóa cứng ở 3',
   },
+  summary30s: {
+    targetQuestion: 'Câu phân loại Vòng 2 Toán Chuyên KHTN',
+    points: '1,5 – 2,0 điểm',
+    coreIdea: '$v_p(N)$ là số mũ của $p$ trong phân tích thừa số nguyên tố của $N$; luôn kiểm tra điều kiện $p \\mid (x-y)$ và $p \\nmid x, y$ trước khi dùng LTE; trong phòng thi nên viết thẳng khai triển $(7+1)(\\dots)$ cho $p=2, n$ lẻ.',
+  },
+  symbolGlossary: [
+    {
+      symbol: '$v_p(N)$ (Bậc của $p$ trong $N$)',
+      meaning: 'Số lần tối đa mà số nguyên dương $N$ chia hết cho số nguyên tố $p$ (tức là số mũ của $p$ khi phân tích $N$ ra thừa số nguyên tố).',
+      tinyExample: '$24 = 2^3 \\cdot 3^1 \\implies v_2(24) = 3,\\; v_3(24) = 1,\\; v_5(24) = 0$.',
+    },
+    {
+      symbol: 'Điều kiện LTE: $p \\mid (x-y)$ và $p \\nmid x, y$',
+      meaning: 'Trước khi áp dụng $v_p(x^n - y^n) = v_p(x-y) + v_p(n)$, BẮT BUỘC kiểm tra $x - y$ chia hết cho $p$, còn bản thân $x$ và $y$ không chia hết cho $p$.',
+      tinyExample: 'Với $5^9 - 2^9$ và $p = 3$: $3 \\mid (5-2) = 3$ và $3 \\nmid 5, 2 \\implies$ dùng được LTE!',
+    },
+  ],
+  labPrompt: 'Trượt số mũ lẻ $y$ trên mô hình $v_2(7^y + 1)$ để thấy dù $y$ tăng tới đâu thì bậc của $2$ vẫn luôn bị khóa cứng ở $3$.',
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1 — Tính tay $v_2(24)$ và $v_3(5^9 - 2^9)$)',
+    statement: 'Tính $v_2(24)$ và $v_3(5^9 - 2^9)$.',
+    steps: [
+      'a) Phân tích $24 = 8 \\cdot 3 = 2^3 \\cdot 3^1 \\implies$ số mũ của $2$ là $3$, nên $v_2(24) = 3$.',
+      'b) Xét $5^9 - 2^9$ với $p = 3$: kiểm tra $3 \\mid (5 - 2) = 3$ và $3 \\nmid 5,\\; 3 \\nmid 2$ (đủ điều kiện LTE cho $p = 3$ lẻ).',
+      'Áp dụng LTE: $v_3(5^9 - 2^9) = v_3(5 - 2) + v_3(9) = v_3(3) + v_3(3^2) = 1 + 2 = 3$.',
+    ],
+  },
+  mustProveBox: [
+    '**Kỹ thuật phòng thi KHTN không cần trích tên LTE:** Khi đếm $v_2(7^y + 1)$ với $y$ lẻ, viết thẳng khai triển lớp 8: $7^y + 1 = (7+1)(7^{y-1} - 7^{y-2} + \\dots - 7 + 1) = 8M$. Vì $M$ là tổng đại số của $y$ (lẻ) số lẻ nên $M$ là số lẻ $\\implies v_2(7^y + 1) = 3$. Trình bày kiểu này đạt trọn điểm tuyệt đối!',
+    '**Với $p$ lẻ nếu muốn chứng minh phụ LTE nhanh:** Chứng minh quy nạp theo $v_p(n)$ từ hằng đẳng thức $a^p - b^p = (a-b)(a^{p-1} + a^{p-2}b + \\dots + b^{p-1})$ với phần ngoặc sau chia $p^2$ dư $p \\cdot a^{p-1} \\not\\equiv 0 \\pmod{p^2}$ khi $p \\mid a-b$.',
+  ],
+  mistakeCompare: [
+    {
+      wrong: 'Áp dụng công thức $v_2(x^n - y^n) = v_2(x-y) + v_2(x+y) + v_2(n) - 1$ cả khi $n$ là số lẻ!',
+      right: 'Công thức cộng $v_2(x+y)$ CHỈ đúng khi $n$ **chẵn**! Khi $n$ lẻ thì $v_2(x^n \\pm y^n) = v_2(x \\pm y)$.',
+    },
+    {
+      wrong: 'Dùng LTE cho $v_3(6^5 - 3^5)$ mà quên kiểm tra $3 \\nmid x, y$.',
+      right: 'Ở đây $3 \\mid 6$ và $3 \\mid 3$ nên KHÔNG dùng được LTE (thực tế $6^5 - 3^5 = 3^5(2^5 - 1)$ có bậc là $5$).',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -70,17 +111,78 @@ $$\\begin{cases} 2^x - 1 = 7^y \\\\ 3^y + 7^y + 1 - 2^x = 3^y \\end{cases} \\imp
 $$7^y + 1 = (7 + 1)(7^{y-1} - 7^{y-2} + \\dots - 7 + 1) = 8M$$
       Trong ngoặc có $y$ (lẻ) số lẻ cộng trừ nhau nên $M$ là số lẻ, suy ra $v_2(7^y + 1) = 3 \\implies x = 3 \\implies y = 1$ (trái với $y \\ge 2$).
 - Vậy nghiệm nguyên dương là $(x; y) \\in \\{(2; 1),\\; (3; 1)\\}$.`,
+      whyBox: [
+        {
+          step: 'Tại sao Trường hợp 1 ($x$ chẵn) dùng $\\pmod{8}$ còn Trường hợp 2 ($x$ lẻ) phải dùng $v_2(7^y + 1)$?',
+          reason: 'Ở TH1, $3^y + 1$ chỉ có thể chia $8$ dư $2$ hoặc $4$, nên $\\pmod 8$ đủ loại ngay $x \\ge 4$. Nhưng ở TH2, $7^y + 1$ với $y$ lẻ LUÔN chia hết cho $8$ ($7 \\equiv -1 \\pmod 8 \\implies (-1)^y + 1 = 0$), nên $\\pmod 8$ không loại được nữa — bắt buộc phải đếm xem nó chia hết cho $2$ tối đa bao nhiêu lần ($v_2 = 3$)!',
+        },
+      ],
     },
   ],
+  quickQuiz: {
+    title: 'Phản xạ nhanh 1-chạm: Bổ đề LTE & Đếm bậc v_p',
+    subtitle: 'Kiểm tra điều kiện LTE và phân biệt trường hợp p = 2',
+    questions: [
+      {
+        id: 'sh7-q1',
+        prompt: 'Giá trị của $v_2(48)$ và $v_3(48)$ lần lượt là bao nhiêu?',
+        options: ['$3$ và $1$', '$4$ và $1$', '$4$ và $2$', '$2$ và $3$'],
+        correctIndex: 1,
+        explanation: '$48 = 16 \\cdot 3 = 2^4 \\cdot 3^1 \\implies v_2(48) = 4$ và $v_3(48) = 1$.',
+      },
+      {
+        id: 'sh7-q2',
+        prompt: 'Với $y$ là số nguyên dương **lẻ**, giá trị của $v_2(7^y + 1)$ luôn bằng bao nhiêu?',
+        options: ['$1$', '$2$', '$3$', '$v_2(y) + 3$'],
+        correctIndex: 2,
+        explanation: '$7^y + 1 = (7+1)(7^{y-1} - \\dots + 1) = 8M$, trong đó $M$ là tổng đại số của $y$ (lẻ) số lẻ nên $M$ lẻ $\\implies v_2(7^y + 1) = 3$.',
+      },
+      {
+        id: 'sh7-q3',
+        prompt: 'Áp dụng LTE cho $v_5(11^{15} - 6^{15})$, kết quả đúng là:',
+        options: [
+          '$v_5(11 - 6) + v_5(15) = 1 + 1 = 2$',
+          '$v_5(11 - 6) = 1$',
+          '$v_5(11 + 6) + v_5(15) = 1$',
+          'Không dùng được LTE',
+        ],
+        correctIndex: 0,
+        explanation: 'Kiểm tra: $5 \\mid (11 - 6) = 5$ và $5 \\nmid 11,\\; 5 \\nmid 6$ nên đủ điều kiện LTE với $p = 5$ lẻ: $1 + 1 = 2$.',
+      },
+    ],
+  },
   exercises: [
     {
       id: 'sh7-bt1',
-      title: 'Bài 1',
+      title: 'Bài 1 (Đếm bậc v₂)',
       source: 'Đề kiểm tra KHTN 2023 Vòng 2 – Đợt 3',
       statement: `Tìm tất cả các cặp số nguyên dương $(x; y)$ thỏa mãn:
 $$9^x - 7^x = 2^y$$`,
-      hint: `Xét $\\pmod{3}$ suy ra $y$ lẻ. Nếu $x$ chẵn ($x = 2k$), phân tích $9^{2k} - 7^{2k} = (9^k - 7^k)(9^k + 7^k) = 2^y$ và chú ý $\\gcd(9^k - 7^k, 9^k + 7^k) = 2$; nếu $x$ lẻ thì $v_2(9^x - 7^x) = v_2(9 - 7) = 1 \\implies y = 1$.`,
-      answer: `$(1; 1)$ và $(2; 5)$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Xét $\\pmod{3}$ để chứng minh $y$ phải là số lẻ (vì $9^x - 7^x \\equiv -1 \\equiv 2 \\pmod 3$, còn $2^y$ chẵn mũ mới dư $1$).',
+        'Gợi ý 2 (Nút thắt): Nếu $x$ lẻ thì $9^x - 7^x = (9-7)(9^{x-1} + \\dots + 7^{x-1}) = 2M$ với $M$ lẻ $\\implies y = 1$; nếu $x = 2k$ chẵn thì phân tích $(9^k - 7^k)(9^k + 7^k) = 2^y$ và chú ý $\\gcd(9^k - 7^k, 9^k + 7^k) = 2$.',
+      ],
+      solution: `- Xét $\\pmod{3}$: $9^x - 7^x \\equiv 0 - 1 = -1 \\equiv 2 \\pmod{3}$, nên $2^y \\equiv 2 \\pmod{3} \\implies y$ lẻ.
+- **TH1 ($x$ lẻ):** $9^x - 7^x = (9 - 7)(9^{x-1} + \\dots + 7^{x-1}) = 2M$ (với $M$ là tổng $x$ số lẻ nên $M$ lẻ). Suy ra $2^y = 2M \\implies y = 1 \\implies 9^x - 7^x = 2 \\implies x = 1$.
+- **TH2 ($x = 2k$ chẵn, $k \\ge 1$):** $(9^k - 7^k)(9^k + 7^k) = 2^y$.
+  - Vì $\\gcd(9^k - 7^k,\\; 9^k + 7^k) \\mid 2 \\cdot 9^k$ và cả hai đều chẵn nhưng không chia hết cho $3$, lại có $9^k + 7^k \\equiv 1 + (-1)^k \\pmod{4}$.
+  - Nếu $k$ chẵn thì $9^k - 7^k \\equiv 0 \\pmod 4$, $9^k + 7^k \\equiv 2 \\pmod 4 \\implies 9^k + 7^k = 2$ (vô lý).
+  - Nếu $k$ lẻ thì $9^k - 7^k \\equiv 2 \\pmod 4 \\implies 9^k - 7^k = 2 \\implies k = 1 \\implies x = 2, y = 5$.
+- Vậy $(x; y) \\in \\{(1; 1),\\; (2; 5)\\}$.`,
+    },
+    {
+      id: 'sh7-bt2',
+      title: 'Bài 2 (LTE cho p lẻ)',
+      source: 'Ôn thi Số học KHTN',
+      statement: `Tìm tất cả các số nguyên dương $n$ sao cho $3^n - 1$ chia hết cho $2^n$ (hoặc tìm $n$ nguyên dương để $4^n + 1$ chia hết cho $3$? Tốt hơn: tìm $v_3(10^n - 1)$ theo $n$). Tính $v_3(10^{27} - 1)$ và tìm số nguyên dương $k$ lớn nhất sao cho $3^k \\mid (10^{27} - 1)$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Kiểm tra điều kiện LTE cho $p = 3$ với $x = 10, y = 1$.',
+        'Gợi ý 2 (Nút thắt): Vì $3 \\mid (10 - 1) = 9$ và $3 \\nmid 10, 1$, áp dụng $v_3(10^{27} - 1^{27}) = v_3(9) + v_3(27)$.',
+      ],
+      solution: `- Xét $p = 3$ (nguyên tố lẻ), $x = 10, y = 1$. Ta có $3 \\mid (10 - 1) = 9$ và $3 \\nmid 10,\\; 3 \\nmid 1$.
+- Áp dụng bổ đề LTE:
+$$v_3(10^{27} - 1) = v_3(10 - 1) + v_3(27) = v_3(3^2) + v_3(3^3) = 2 + 3 = 5.$$
+- Vậy số nguyên dương $k$ lớn nhất để $3^k \\mid (10^{27} - 1)$ là $k = 5$.`,
     },
   ],
   mindMap: {

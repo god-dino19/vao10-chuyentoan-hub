@@ -7,6 +7,40 @@ export default {
   examWeight: '4.0 điểm (Phần I Đọc hiểu — Thể loại Thơ)',
   estimatedTime: '15 phút',
   isPlaceholder: false,
+  summary30s: {
+    examTarget: 'Phần I Đọc hiểu (4,0đ) — Thể loại Thơ ngoài SGK',
+    coreIdea: 'Đọc thơ lạ bằng tín hiệu kỹ thuật: đếm tiếng từng dòng trong 15 giây để chốt 5 thể thơ (0,5đ), sau đó bóc tách 6 lớp Vần – Nhịp – Nhân vật trữ tình – Mạch cảm xúc – Cảm hứng chủ đạo – Biểu tượng 2 tầng.',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Nhân vật trữ tình',
+      meaning: 'Người trực tiếp bộc lộ cảm xúc trong bài thơ (có thể xưng *tôi, con, em* hoặc ẩn mình); KHÔNG đồng nhất máy móc với tên nhà thơ.',
+      example: 'Trong *"Khói bếp chiều ba mươi"*, nhân vật trữ tình là người con đi xa đang nhớ mẹ và quê.',
+    },
+    {
+      symbol: 'Hình ảnh biểu tượng',
+      meaning: 'Sự vật thực trong đời sống được lặp lại nhiều lần để chuyên chở thêm lớp nghĩa tinh thần rộng lớn.',
+      example: '*"Khói bếp"* vừa là khói nấu bánh chưng thật (nghĩa 1), vừa là biểu tượng cho mái ấm, tình mẫu tử và cội nguồn (nghĩa 2).',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Nhận diện thể thơ & dấu hiệu trong 15 giây',
+    statement: 'Đếm tiếng hai dòng thơ: *"Quê hương và dáng mẹ / Khói bếp, chiều ba mươi..."* (trong bài thơ có các dòng 4–9 tiếng). Nêu tên thể thơ và dấu hiệu nhận biết.',
+    steps: [
+      'Đếm số tiếng: dòng 1 có 5 tiếng, dòng 2 có 5 tiếng, nhưng các dòng khác trong bài dài 6, 7, 8, 9 tiếng không cố định.',
+      'Chốt câu trả lời chuẩn barem (0,5đ): **Thể thơ tự do**, dấu hiệu là số tiếng mỗi dòng không đều nhau (dao động 4–9 tiếng) và số dòng mỗi khổ không cố định.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Nêu dấu hiệu thể thơ tự do là: "Vì bài thơ không theo quy luật nào cả."',
+      right: 'Nêu định lượng rõ: "Số tiếng trong các dòng thơ không đều nhau (từ 4 đến 9 tiếng), số dòng mỗi khổ linh hoạt, ngắt nhịp tự do."',
+    },
+    {
+      wrong: 'Phân tích hình ảnh biểu tượng chỉ kể nghĩa đen ("khói bếp là khói tỏa ra khi nấu cơm").',
+      right: 'Tách đủ 2 lớp: Nghĩa thực (cảnh sinh hoạt ngày Tết) + Nghĩa biểu tượng (mái ấm đoàn viên, tình mẫu tử, nguồn cội).',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -116,6 +150,77 @@ export default {
   - Nêu đủ hai lớp ý hợp lý, cụ thể:
     - **Nhận thức (0,5đ):** Gia đình và cha mẹ là điểm tựa tinh thần không gì thay thế, nhưng quỹ thời gian bên người thân là hữu hạn.
     - **Hành động cụ thể (0,5đ):** Chủ động sắp xếp thời gian ăn cơm, trò chuyện cùng bố mẹ; khi học tập hoặc làm việc xa nhà, duy trì thói quen gọi điện hỏi thăm và trở về vào những dịp sum họp để không phải ân hận.`,
+      whyBox:
+        'Tại sao đáp án mẫu ăn trọn 4,0 điểm?\n- **Câu 1 (0,5đ):** Đếm đúng số tiếng (4–9 tiếng) + số dòng/khổ thay vì nói chung chung.\n- **Câu 2 (0,5đ):** Trích nguyên văn 3 cụm hình ảnh có trong khổ 1.\n- **Câu 3 (1,0đ):** Đủ 3 hộp điểm BPTT (gọi tên + trích *"Ba mươi này", "Khói bếp"* → nhịp điệu/liên kết → nỗi nhớ mẹ, nhớ quê).\n- **Câu 4 (1,0đ):** Bóc đủ 2 lớp nghĩa biểu tượng (mái nhà sum họp + tình mẫu tử/cội nguồn).\n- **Câu 5 (1,0đ):** Đủ 2 tầng Nhận thức + Hành động.',
+    },
+  ],
+  quickQuiz: {
+    title: 'Phản xạ nhanh: Đọc hiểu Thơ ngoài SGK',
+    questions: [
+      {
+        id: 'van2-q1',
+        prompt: 'Một bài thơ có khổ 4 dòng theo đúng quy luật số tiếng **7 – 7 – 6 – 8** thuộc thể thơ nào?',
+        options: ['Lục bát', 'Song thất lục bát', 'Thất ngôn tứ tuyệt', 'Thơ tự do'],
+        correctIndex: 1,
+        explanation: 'Hai dòng bảy chữ mở đầu đi liền một cặp lục bát (6–8) là đặc trưng nhận diện của thể Song thất lục bát.',
+      },
+      {
+        id: 'van2-q2',
+        prompt: 'Khi đề hỏi dấu hiệu nhận biết của thể **Thơ tự do**, cách trả lời nào đạt trọn điểm barem?',
+        options: [
+          'Vì bài thơ rất hay và tự do',
+          'Số tiếng mỗi dòng không đều nhau (nêu khoảng min–max), số dòng mỗi khổ không cố định, gieo vần và ngắt nhịp linh hoạt',
+          'Vì không có vần',
+          'Vì có 4 dòng mỗi khổ',
+        ],
+        correctIndex: 1,
+        explanation: 'Phải chỉ rõ dấu hiệu hình thức định lượng (số tiếng không đều, số dòng/khổ linh hoạt).',
+      },
+      {
+        id: 'van2-q3',
+        prompt: 'Phân tích **hình ảnh biểu tượng** (như *ngọn đèn*, *khói bếp*, *con đường*) bắt buộc phải triển khai đủ mấy lớp nghĩa?',
+        options: [
+          'Chỉ 1 lớp nghĩa đen',
+          '2 lớp: Nghĩa thực nơi đời sống + Lớp nghĩa biểu tượng tinh thần (phẩm chất, tình cảm, khát vọng)',
+          'Chỉ kể tên tác giả',
+          'Chỉ nêu số chữ trong dòng thơ',
+        ],
+        correctIndex: 1,
+        explanation: 'Nếu thiếu lớp nghĩa biểu tượng tinh thần sẽ mất nửa số điểm câu Thông hiểu.',
+      },
+    ],
+  },
+  exercises: [
+    {
+      id: 'van2-bt1',
+      title: 'Bài 1 (Nhận diện thể thơ & Ngắt nhịp)',
+      source: 'Thực hành Đọc hiểu Thơ GDPT 2018',
+      statement: `Đọc khổ thơ:
+*"Bão bùng thân bọc lấy thân*
+*Tay ôm tay níu tre gần nhau thêm*
+*Thương nhau tre chẳng ở riêng*
+*Lũy thành từ đó mà nên hỡi người"* (Nguyễn Duy)
+1) Xác định thể thơ và nêu dấu hiệu nhận biết.
+2) Nêu ý nghĩa biểu tượng của hình ảnh *"lũy tre"* trong đoạn thơ.`,
+      hints: [
+        'Gợi ý 1 (Từ khóa): Đếm số tiếng các dòng (6–8–6–8) $\\implies$ Lục bát; nghĩa biểu tượng: tinh thần đoàn kết, đùm bọc.',
+        'Gợi ý 2 (Dàn ý): Nêu tên thể thơ + quy luật 6–8 + vần tiếng thứ 6; tách 2 lớp nghĩa thực (cây tre gắn kết) và biểu tượng (sức mạnh đoàn kết dân tộc).',
+      ],
+      solution: `1) **Thể thơ:** Lục bát. **Dấu hiệu nhận biết:** Các cặp dòng 6 tiếng và 8 tiếng luân phiên nhau; tiếng thứ 6 câu lục (*thân*, *riêng*) hiệp vần với tiếng thứ 6 câu bát (*gần*, *nên*).
+2) **Ý nghĩa biểu tượng:**
+- **Nghĩa thực:** Khóm tre quấn quýt, đan cài thân cành vào nhau tạo thành lũy vững chãi chống chọi bão giông.
+- **Nghĩa biểu tượng:** Tượng trưng cho **tinh thần đoàn kết, đùm bọc, gắn bó keo sơn** của con người Việt Nam giúp tạo nên sức mạnh vượt qua mọi thử thách.`,
+    },
+    {
+      id: 'van2-bt2',
+      title: 'Bài 2 (Phân tích Mạch cảm xúc)',
+      source: 'Thực hành Đọc hiểu Thơ',
+      statement: `Trong bài *"Khói bếp chiều ba mươi"* (Ngữ liệu ở Ví dụ trên), hãy tóm tắt **mạch cảm xúc** của nhân vật trữ tình từ khổ 1 đến khổ cuối (khoảng 3–4 dòng).`,
+      hints: [
+        'Gợi ý 1 (Từ khóa): Hồi tưởng (khổ 1) → Xót xa, canh cánh hướng về mẹ (khổ 2–3) → Lắng đọng, thiêng liêng (khổ 4–5).',
+        'Gợi ý 2 (Dàn ý): Đi theo trình tự thời gian và tâm trạng từ quá khứ sum họp đến hiện tại xa quê.',
+      ],
+      solution: `**Mạch cảm xúc** của người con vận động qua 3 chặng rõ nét: mở đầu là **niềm bồi hồi nhớ lại** không khí sum họp ấm áp bên nồi bánh chưng chiều ba mươi; tiếp đến là **nỗi khắc khoải, canh cánh** thương mẹ già vào ra trông ngóng và nuối tiếc thuở ấu thơ đã qua; khép lại là **sự lắng đọng thiêng liêng** khi hình ảnh dáng mẹ và khói bếp hòa quyện thành biểu tượng vĩnh cửu của quê hương.`,
     },
   ],
   mindMap: {

@@ -1,12 +1,52 @@
 export default {
   id: 'ds-12',
   title: 'Đa thức hệ số nguyên & Phương trình nghiệm nguyên chứa đa thức',
-  part: 1,
+  part: 3,
   subject: 'Đại số & BĐT',
   level: 'Phân loại 8–10',
   examWeight: '1.5 – 2.0 điểm (Câu phân loại Vòng 2 KHTN)',
   estimatedTime: '20 phút',
   isPlaceholder: false,
+  summary30s: {
+    examTarget: 'Câu phân loại Vòng 2 Chuyên KHTN (1.5 – 2.0 điểm)',
+    coreIdea: 'Hai vũ khí tối thượng của đa thức hệ số nguyên $\\mathbb{Z}[x]$: (1) $(a - b) \\mid (P(a) - P(b))$ giúp chặn ước khi không biết bậc; (2) Định lý Bézout giúp tách $(x - a_i)$ ra ngoài khi biết các điểm trùng.',
+  },
+  symbolGlossary: [
+    {
+      symbol: '$P(x) \\in \\mathbb{Z}[x]$',
+      meaning: 'Đa thức $P(x) = c_n x^n + \\dots + c_1 x + c_0$ có tất cả các hệ số $c_i$ đều là số nguyên.',
+      example: '$P(x) = 2x^2 - 3x + 5 \\in \\mathbb{Z}[x]$, còn $\\frac{1}{2}x^2 + 1 \\notin \\mathbb{Z}[x]$.',
+    },
+    {
+      symbol: 'Đa thức monic',
+      meaning: 'Đa thức có hệ số của số hạng bậc cao nhất bằng $1$.',
+      example: '$x - a$ hay $x^2 - 3x + 2$ là đa thức monic; chia cho đa thức monic hệ số nguyên luôn cho thương hệ số nguyên.',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Tại sao $a - b \\mid P(a) - P(b)$?',
+    statement: 'Cho đa thức bậc hai $P(x) = 2x^2 + 3x + 1$. Giải thích trực giác vì sao $P(a) - P(b)$ luôn chia hết cho $a - b$ với mọi số nguyên $a \\neq b$.',
+    steps: [
+      'Tính trực tiếp hiệu: $P(a) - P(b) = (2a^2 + 3a + 1) - (2b^2 + 3b + 1) = 2(a^2 - b^2) + 3(a - b)$.',
+      'Đặt nhân tử chung $(a - b)$ ra ngoài: $P(a) - P(b) = (a - b)[2(a + b) + 3]$.',
+      'Vì $a, b \\in \\mathbb{Z}$ nên $2(a + b) + 3$ là một số nguyên, suy ra ngay $a - b \\mid P(a) - P(b)$.',
+      'Tổng quát với bậc $k$ bất kỳ: $a^k - b^k = (a - b)(a^{k-1} + a^{k-2}b + \\dots + b^{k-1})$ luôn chia hết cho $a - b$.',
+    ],
+  },
+  mustProveBox: [
+    'Khi dùng Định lý Bézout cho $P(x) \\in \\mathbb{Z}[x]$: viết $P(x) = (x - a)Q(x)$ chỉ được kết luận $Q(x) \\in \\mathbb{Z}[x]$ vì $(x - a)$ là đa thức hệ số nguyên có hệ số bậc cao nhất bằng $1$ (monic) — cần nêu rõ điều này trong bài làm.',
+    'Khi từ $a - b \\mid P(a) - P(b)$ suy ra $|a - b| \\le |P(a) - P(b)|$, bắt buộc phải kiểm tra $P(a) - P(b) \\neq 0$ trước (vì $0$ chia hết cho mọi số nguyên khác $0$).',
+  ],
+  mistakeCompare: [
+    {
+      wrong: 'Có $P(\\frac{1}{2}) = 0$ với $P(x) \\in \\mathbb{Z}[x]$ rồi viết $P(x) = (2x - 1)Q(x)$ và mặc định $Q(x) \\in \\mathbb{Z}[x]$? (Thực ra $2x-1$ không monic, cần chứng minh lại hoặc xét riêng từng hệ số).',
+      right: 'Với nghiệm nguyên $a \\in \\mathbb{Z}$, chia cho $(x - a)$ (hệ số cao nhất là $1$) mới suy ra trực tiếp thương $Q(x) \\in \\mathbb{Z}[x]$.',
+    },
+    {
+      wrong: 'Thấy $a - b \\mid P(a) - P(b)$ liền suy ngay ra $|a - b| \\le |P(a) - P(b)|$ mà quên xét trường hợp $P(a) = P(b)$.',
+      right: 'Xét riêng trường hợp $P(a) - P(b) = 0$ trước, chỉ khi $P(a) - P(b) \\neq 0$ mới đánh giá $|a - b| \\le |P(a) - P(b)|$.',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -60,6 +100,8 @@ export default {
         '$$(a - b) + (b - c) + (c - a) = 0 \\implies (\\varepsilon_1 + \\varepsilon_2 + \\varepsilon_3)d = 0.$$\n' +
         'Vì $d > 0$ nên $\\varepsilon_1 + \\varepsilon_2 + \\varepsilon_3 = 0$, vô lý vì tổng của ba số lẻ $\\pm 1$ luôn là một số lẻ (không thể bằng $0$).\n\n' +
         'Vậy điều giả sử sai, bài toán được chứng minh.',
+      whyBox:
+        'Tại sao trong bài vòng lặp $P(a)=b, P(b)=c, P(c)=a$ lại không cần biết bậc của $P(x)$? Vì ba cặp $(a,b), (b,c), (c,a)$ tạo thành một vòng khép kín của phép chia hết: $|a-b| \\le |b-c| \\le |c-a| \\le |a-b|$ ép cả ba khoảng cách phải bằng nhau ($= d$)! Sau đó chỉ cần dùng tính chất chẵn lẻ của tổng 3 hiệu có dấu bằng $0$ là bẻ gãy bài toán.',
     },
     {
       id: 'ds12-ex2',
@@ -79,6 +121,8 @@ export default {
         '**b)** Với $P(4) = 10$, ta có $Q(4) = 10 - 16 = -6 \\implies 6(4 - m) = -6 \\implies 4 - m = -1 \\implies m = 5$.\n' +
         'Vậy $P(x) = x^2 + (x - 1)(x - 2)(x - 3)(x - 5)$.\n' +
         'Phương trình $P(x) = x^2 \\iff Q(x) = 0 \\iff (x - 1)(x - 2)(x - 3)(x - 5) = 0 \\iff x \\in \\{1; 2; 3; 5\\}$ (đều là số nguyên).',
+      whyBox:
+        'Tại sao lại đặt đa thức phụ $Q(x) = P(x) - x^2$? Vì đề cho $P(1) = 1^2,\\; P(2) = 2^2,\\; P(3) = 3^2$. Đưa hết về $Q(x) = P(x) - x^2$ biến 3 dữ kiện rời rạc thành 3 nghiệm đẹp $Q(1) = Q(2) = Q(3) = 0$, lập tức kích hoạt Định lý Bézout để viết $Q(x)$ dưới dạng tích $(x-1)(x-2)(x-3)(x-m)$.',
     },
   ],
   quickQuiz: {
@@ -89,7 +133,7 @@ export default {
         id: 'ds12-q1',
         prompt: 'Cho $P(x) \\in \\mathbb{Z}[x]$ biết $P(2) = 5$. Có tồn tại đa thức nào như vậy thỏa $P(5) = 10$ không?',
         options: [
-          'Có, chọn $P(x) = x + 3$? (Không, $5 + 3 = 8$)',
+          'Có, chọn $P(x) = x + 3$',
           'Không, vì $5 - 2 = 3$ phải là ước của $P(5) - P(2) = 5$, điều này vô lý',
           'Có, nếu bậc của $P(x)$ lớn hơn hoặc bằng 2',
           'Không đủ dữ kiện để kết luận',
@@ -109,8 +153,60 @@ export default {
         correctIndex: 1,
         explanation: 'Chỉ phép chia đa thức hệ số nguyên cho đa thức monic (hệ số bậc cao nhất bằng $1$) mới bảo đảm thương cũng thuộc $\\mathbb{Z}[x]$.',
       },
+      {
+        id: 'ds12-q3',
+        prompt: 'Cho $P(x) \\in \\mathbb{Z}[x]$ bậc $3$ có hệ số $x^3$ bằng $1$, thỏa $P(1) = 2,\\; P(2) = 3,\\; P(3) = 4$. Dạng chuẩn của $P(x)$ là:',
+        options: [
+          '$P(x) = (x - 1)(x - 2)(x - 3) + x + 1$',
+          '$P(x) = (x - 1)(x - 2)(x - 3) + x$',
+          '$P(x) = (x - 1)(x - 2)(x - 3) - x - 1$',
+          '$P(x) = x(x - 1)(x - 2) + 2$',
+        ],
+        correctIndex: 0,
+        explanation: 'Thấy $P(k) = k + 1$ tại $k = 1, 2, 3$, nên $Q(x) = P(x) - (x + 1)$ có 3 nghiệm $1, 2, 3$ và bậc 3 monic $\\implies Q(x) = (x-1)(x-2)(x-3)$.',
+      },
     ],
   },
+  exercises: [
+    {
+      id: 'ds12-bt1',
+      title: 'Bài 1 (Ứng dụng bổ đề hiệu số $a - b \\mid P(a) - P(b)$)',
+      source: 'Đề luyện thi Chuyên KHTN',
+      statement: `Cho đa thức $P(x)$ với hệ số nguyên thỏa mãn $P(1) = 2$ và $P(4) = 8$. Hỏi phương trình $P(x) = 5$ có thể có nghiệm nguyên $x$ nào không? Nếu có, hãy tìm tất cả các giá trị nguyên $x$ có thể.`,
+      hints: [
+        'Giả sử $x \\in \\mathbb{Z}$ thỏa $P(x) = 5$. Áp dụng tính chất chia hết cho cặp $(x; 1)$ và cặp $(x; 4)$.',
+        'Từ $(x - 1) \\mid (5 - 2) = 3$ và $(x - 4) \\mid (5 - 8) = -3$, liệt kê các ước của $3$ rồi đối chiếu giao hai tập nghiệm.',
+      ],
+      solution: `**Bước 1:** Giả sử tồn tại $x \\in \\mathbb{Z}$ sao cho $P(x) = 5$. Vì $P(1) = 2 \\neq 5$ và $P(4) = 8 \\neq 5$ nên $x \\neq 1$ và $x \\neq 4$.
+
+**Bước 2:** Áp dụng tính chất $a - b \\mid P(a) - P(b)$ cho $P(x) \\in \\mathbb{Z}[x]$:
+- Với $a = x,\\; b = 1$: $(x - 1) \\mid P(x) - P(1) = 5 - 2 = 3 \\implies x - 1 \\in \\{\\pm 1;\\; \\pm 3\\} \\implies x \\in \\{-2;\\; 0;\\; 2;\\; 4\\}$.
+- Với $a = x,\\; b = 4$: $(x - 4) \\mid P(x) - P(4) = 5 - 8 = -3 \\implies x - 4 \\in \\{\\pm 1;\\; \\pm 3\\} \\implies x \\in \\{1;\\; 3;\\; 5;\\; 7\\}$.
+
+**Bước 3:** Giao hai tập giá trị trên là tập rỗng!
+Vậy không tồn tại số nguyên $x$ nào để $P(x) = 5$.`,
+    },
+    {
+      id: 'ds12-bt2',
+      title: 'Bài 2 (Định lý Bézout qua $Q(x) = P(x) - g(x)$)',
+      source: 'Đề ôn tập Vòng 2 KHTN',
+      statement: `Cho đa thức $P(x)$ hệ số nguyên bậc $4$ có hệ số cao nhất bằng $1$, thỏa mãn $P(1) = 2$, $P(2) = 5$, $P(3) = 10$ và $P(4) = 23$. Tìm tất cả các số nguyên $x$ sao cho $P(x) = x^2 + 1$.`,
+      hints: [
+        'Nhận xét quy luật $2 = 1^2+1,\\; 5 = 2^2+1,\\; 10 = 3^2+1$, từ đó đặt $Q(x) = P(x) - (x^2 + 1)$.',
+        'Viết $Q(x) = (x - 1)(x - 2)(x - 3)(x - m)$ với $m \\in \\mathbb{Z}$, dùng $P(4) = 23$ để tìm $m$.',
+      ],
+      solution: `**Bước 1:** Đặt $Q(x) = P(x) - (x^2 + 1)$. Vì $P(x) \\in \\mathbb{Z}[x]$ bậc $4$ hệ số cao nhất bằng $1$, nên $Q(x) \\in \\mathbb{Z}[x]$ cũng bậc $4$ và có hệ số cao nhất bằng $1$.
+
+**Bước 2:** Ta có $Q(1) = 2 - 2 = 0$, $Q(2) = 5 - 5 = 0$, $Q(3) = 10 - 10 = 0$.
+Theo Định lý Bézout (chia liên tiếp cho các đa thức monic $x-1, x-2, x-3$), tồn tại $m \\in \\mathbb{Z}$ sao cho:
+$$Q(x) = (x - 1)(x - 2)(x - 3)(x - m)$$
+
+**Bước 3:** Thay $x = 4$, từ $P(4) = 23$ suy ra $Q(4) = 23 - (4^2 + 1) = 6$:
+$$(4 - 1)(4 - 2)(4 - 3)(4 - m) = 6 \\iff 6(4 - m) = 6 \\iff 4 - m = 1 \\iff m = 3$$
+Vậy $Q(x) = (x - 1)(x - 2)(x - 3)^2$.
+Phương trình $P(x) = x^2 + 1 \\iff Q(x) = 0 \\iff x \\in \\{1;\\; 2;\\; 3\\}$.`,
+    },
+  ],
   mindMap: {
     nodes: [
       { id: 'root', label: 'Đa thức hệ số nguyên Z[x]', level: 0, x: 340, y: 20 },

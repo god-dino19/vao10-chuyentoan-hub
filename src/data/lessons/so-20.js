@@ -1,12 +1,52 @@
 export default {
   id: 'so-20',
   title: 'Lập PT/HPT thực tế nâng cao (2 năm %, Hàng ghế, Đuổi kịp)',
-  part: 2,
+  part: 1,
   subject: 'Toán Sở HN',
   level: 'Nâng cao',
   examWeight: '1.5 điểm (Câu III.1 Sở HN GDPT 2018)',
   estimatedTime: '15 phút',
   isPlaceholder: false,
+  summary30s: {
+    targetQuestion: 'Câu III.1 & III.2 (Đề Khảo sát Sở Hà Nội)',
+    points: '1,0 – 1,5 điểm',
+    coreIdea: 'Tăng 2 năm dùng lũy thừa $(1+r)^2$; bài hàng ghế đặt điều kiện $x, y \\in \\mathbb{N}^*$ và khử tích $xy$; bài đuổi kịp cộng thời gian vào đúng giờ xuất phát.',
+  },
+  symbolGlossary: [
+    {
+      symbol: '$A(1 + r)^2 = B$ (Lãi kép 2 năm)',
+      meaning: 'Nếu mỗi năm tăng đều $r = \\frac{x}{100}$ thì sau 2 năm, lượng mới bằng lượng cũ nhân $(1+r)$ **hai lần**.',
+      tinyExample: 'Từ $100$ tăng $10\\%/$năm qua 2 năm: năm 1 ra $110$, năm 2 ra $110 \\cdot 1,1 = 121 = 100(1+0,1)^2$.',
+    },
+    {
+      symbol: '$x \\in \\mathbb{N}^*$ (Số nguyên dương)',
+      meaning: 'Tập các số đếm $\\{1; 2; 3; \\dots\\}$ dùng cho số hàng ghế, số xe, số người (không thể là $3,5$ hàng ghế!).',
+      tinyExample: 'Số hàng ghế $x > 2,\\; x \\in \\mathbb{N}^*$.',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1 — Tăng trưởng 2 năm)',
+    statement: 'Dân số một thị trấn là $10.000$ người, sau $2$ năm tăng đều mỗi năm $x\\%$ thì đạt $14.400$ người. Tìm $x$.',
+    steps: [
+      'Bước 1: Áp dụng công thức tăng đều 2 năm: $10.000\\left(1 + \\frac{x}{100}\\right)^2 = 14.400$.',
+      'Bước 2: Chia 2 vế cho $10.000$: $\\left(1 + \\frac{x}{100}\\right)^2 = 1,44 = 1,2^2$.',
+      'Bước 3: Vì $1 + \\frac{x}{100} > 0$ nên $1 + \\frac{x}{100} = 1,2 \\implies x = 20\\%$.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Tăng đều $x\\%$ qua 2 năm lại viết $A\\left(1 + \\frac{2x}{100}\\right) = B$ (tưởng tăng cộng dồn).',
+      right: 'Phải nhân lũy thừa: $A\\left(1 + \\frac{x}{100}\\right)^2 = B$ (vì năm 2 tính trên nền của năm 1).',
+    },
+    {
+      wrong: 'Bài hàng ghế quên điều kiện $x, y \\in \\mathbb{N}^*$ hoặc quên khử tích $xy$ khi nhân phá ngoặc.',
+      right: 'Ghi rõ $x, y \\in \\mathbb{N}^*$ và đặt $xy$ làm ẩn phụ triệt tiêu hai vế: $(x-2)(y+3) = xy \\implies 3x - 2y = 6$.',
+    },
+    {
+      wrong: 'Bài đuổi kịp giải ra $t = 2$ giờ rồi kết luận *"gặp nhau lúc 2 giờ"* (quên cộng giờ xuất phát).',
+      right: 'Lấy giờ xuất phát của xe đi sau ($7\\text{h}15$) cộng $2$ giờ $\\implies$ gặp nhau lúc **$9\\text{ giờ } 15\\text{ phút}$**.',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -58,6 +98,12 @@ export default {
         'Tính $\\Delta\' = (-18)^2 - 1 \\cdot 260 = 324 - 260 = 64 > 0$, $\\sqrt{\\Delta\'} = 8$.\n\n' +
         'Phương trình có hai nghiệm phân biệt: $x_1 = 18 + 8 = 26$ (suy ra $y_1 = 20$, thỏa mãn $x > y$) và $x_2 = 18 - 8 = 10$ (suy ra $y_2 = 52$, loại vì $x > y$).\n\n' +
         '**Kết luận:** Lúc ban đầu phòng họp có $26$ hàng ghế, mỗi hàng có $20$ ghế.',
+      whyBox: [
+        {
+          step: 'Tại sao lại loại nghiệm $x = 10, y = 52$?',
+          reason: 'Vì đề bài ghi rõ *"số hàng ghế nhiều hơn số ghế mỗi hàng"* ($x > y$). Bấm Casio giải `x^2 - 36x + 260 = 0` (`MENU 9 -> 2 -> 2`) ra $x_1 = 26, x_2 = 10$, đối chiếu ngay $x > y$ để không nhận nhầm!',
+        },
+      ],
     },
     {
       id: 'so20-ex2',
@@ -76,6 +122,12 @@ export default {
         '$$5x = 4(x + 12) \\iff 5x = 4x + 48 \\iff x = 48 \\text{ (thỏa mãn } x > 0\\text{)}.$$\n' +
         'Thay vào (2) được $y = 48 + 12 = 60$ (thỏa mãn $y > x > 0$).\n\n' +
         '**Kết luận:** Vận tốc xe máy là $48\\text{ km/h}$, vận tốc ô tô là $60\\text{ km/h}$ (hai xe gặp nhau lúc $7 + 1 + 4 = 12$ giờ trưa).',
+      whyBox: [
+        {
+          step: 'Tại sao thời gian xe máy là $5$ giờ trong khi ô tô là $4$ giờ?',
+          reason: 'Xe máy đi trước $1$ giờ (từ $7$h đến $8$h), sau đó từ $8$h đến lúc gặp nhau ô tô đi $4$ giờ thì xe máy cũng đi thêm $4$ giờ nữa $\\implies$ tổng thời gian xe máy đi là $1 + 4 = 5$ giờ.',
+        },
+      ],
     },
   ],
   quickQuiz: {
@@ -105,6 +157,39 @@ export default {
       },
     ],
   },
+  exercises: [
+    {
+      id: 'so20-bt1',
+      title: 'Bài 1 (Tăng trưởng 2 năm)',
+      source: 'Ôn thi Sở Hà Nội',
+      statement: `Một xưởng may có doanh thu năm đầu là $500$ triệu đồng. Sau $2$ năm, nhờ mở rộng thị trường với tốc độ tăng trưởng đều $x\\%$ mỗi năm ($x > 0$), doanh thu đạt $720$ triệu đồng. Tìm $x$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Áp dụng công thức lãi kép 2 năm: $500\\left(1 + \\frac{x}{100}\\right)^2 = 720$.',
+        'Gợi ý 2 (Nút thắt): Chia hai vế cho $500$ được $\\left(1 + \\frac{x}{100}\\right)^2 = 1,44$, khai căn dương ra $1 + \\frac{x}{100} = 1,2$.',
+      ],
+      solution: `- Điều kiện: $x > 0$.
+- Theo đề bài ta có phương trình:
+$$500\\left(1 + \\frac{x}{100}\\right)^2 = 720 \\iff \\left(1 + \\frac{x}{100}\\right)^2 = \\frac{720}{500} = 1,44.$$
+- Vì $1 + \\frac{x}{100} > 0$ nên $1 + \\frac{x}{100} = 1,2 \\iff \\frac{x}{100} = 0,2 \\iff x = 20$ (TMĐK).
+- Vậy tốc độ tăng trưởng mỗi năm là $20\\%$.`,
+    },
+    {
+      id: 'so20-bt2',
+      title: 'Bài 2 (Hàng ghế / Chia nhóm)',
+      source: 'Ôn thi Sở Hà Nội',
+      statement: `Trong một phòng họp có $x$ hàng ghế, mỗi hàng có $y$ ghế (tổng cộng có $240$ ghế). Nếu thêm $2$ hàng ghế và mỗi hàng bớt đi $4$ ghế thì tổng số ghế trong phòng vẫn là $240$ ghế. Tính số hàng ghế và số ghế mỗi hàng ban đầu.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Điều kiện $x, y \\in \\mathbb{N}^*,\\; y > 4$. Phương trình đầu là $xy = 240$.',
+        'Gợi ý 2 (Nút thắt): Khai triển $(x+2)(y-4) = 240$ rồi thay $xy = 240$ để rút $y = 2x + 4$, thế ngược lại tìm $x$.',
+      ],
+      solution: `- Gọi số hàng ghế là $x$, số ghế mỗi hàng là $y$ ($x, y \\in \\mathbb{N}^*,\\; y > 4$).
+- Ta có hệ: $\\begin{cases} xy = 240 \\\\ (x + 2)(y - 4) = 240 \\end{cases} \\iff \\begin{cases} xy = 240 \\\\ xy - 4x + 2y - 8 = 240 \\end{cases} \\iff \\begin{cases} xy = 240 \\\\ y = 2x + 4. \\end{cases}$
+- Thế $y = 2x + 4$ vào $xy = 240$:
+$$x(2x + 4) = 240 \\iff x^2 + 2x - 120 = 0 \\iff (x - 10)(x + 12) = 0.$$
+- Vì $x \\in \\mathbb{N}^*$ nên $x = 10$, suy ra $y = 24$ (TMĐK).
+- Vậy ban đầu có $10$ hàng ghế, mỗi hàng $24$ ghế.`,
+    },
+  ],
   mindMap: {
     nodes: [
       { id: 'root', label: 'Lập PT/HPT thực tế nâng cao', level: 0, x: 330, y: 20 },

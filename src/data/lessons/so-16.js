@@ -1,7 +1,7 @@
 export default {
   id: 'so-16',
   title: 'Tối ưu biến nguyên dương & Ràng buộc bất đẳng thức thực tế (Câu V HN 2025–2026)',
-  part: 2,
+  part: 1,
   subject: 'Toán Sở HN',
   level: 'Phân loại 8–10',
   examWeight: '0.5 điểm (Câu V Đề chính thức Sở HN 2025 & 2026)',
@@ -13,6 +13,47 @@ export default {
     subtitle: 'Khi đỉnh parabol rơi vào x = 7,5 ∉ ℕ*, hai số nguyên kề nhau x = 7 và x = 8 cùng đạt lợi nhuận cực đại 36,12 triệu',
     caption: 'Công thức vàng cho biến nguyên: với mọi x ∈ ℤ thì (x − k)(x − k − 1) ≥ 0 (vì tích hai số nguyên liên tiếp không thể âm)!',
   },
+  summary30s: {
+    targetQuestion: 'Câu V (Đề chính thức Sở GD&ĐT Hà Nội 2025 & 2026)',
+    points: '0,5 điểm',
+    coreIdea: 'Khác với $x \\in \\mathbb{R}$, biến nguyên $x \\in \\mathbb{N}^*$ nếu đỉnh parabol rơi vào số lẻ ($7,5$) thì phải kiểm tra **2 số nguyên kề hai bên** ($7$ và $8$) bằng $(x-k)(x-k-1) \\ge 0$; bài đơn hàng bắt buộc viết dấu $\\ge$.',
+  },
+  symbolGlossary: [
+    {
+      symbol: '$(x - k)(x - k - 1) \\ge 0$ ($x \\in \\mathbb{Z}$)',
+      meaning: 'Tích của hai số nguyên liên tiếp luôn lớn hơn hoặc bằng $0$ (vì không có số nguyên nào lọt vào giữa $k$ và $k+1$ để làm 1 thừa số dương, 1 thừa số âm).',
+      tinyExample: 'Với $x \\in \\mathbb{Z}$: $(x - 7)(x - 8) \\ge 0$, bằng $0$ đúng tại $x = 7$ hoặc $x = 8$.',
+    },
+    {
+      symbol: 'Cực trị $x \\in \\mathbb{R}$ vs $x \\in \\mathbb{N}^*$',
+      meaning: 'Trên $x \\in \\mathbb{R}$, parabol đạt đỉnh tại $x_0 = -\\frac{b}{2a}$. Trên $x \\in \\mathbb{N}^*$, nếu $x_0 \\notin \\mathbb{N}^*$, cực trị rơi vào **số nguyên kề sát hai bên** $x_0$.',
+      tinyExample: 'Đỉnh $x_0 = 7,5 \\implies$ kiểm tra $x = 7$ và $x = 8$.',
+    },
+  ],
+  labPrompt: 'Quan sát 2 điểm nguyên $x = 7$ và $x = 8$ nằm hai bên đỉnh $x = 7,5$ trên đồ thị parabol để thấy chúng đạt cùng độ cao cực đại $36,12$ triệu.',
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1 — So sánh cực trị $x \\in \\mathbb{R}$ và $x \\in \\mathbb{N}^*$)',
+    statement: 'Tìm giá trị nhỏ nhất của $A = x^2 - 5x + 10$ trong hai trường hợp: a) $x \\in \\mathbb{R}$; b) $x \\in \\mathbb{N}^*$.',
+    steps: [
+      'a) Nếu $x \\in \\mathbb{R}$: tách bình phương $A = \\left(x - \\frac{5}{2}\\right)^2 + \\frac{15}{4} \\ge 3,75$, đạt tại $x = 2,5$.',
+      'b) Nếu $x \\in \\mathbb{N}^*$: vì $2,5 \\notin \\mathbb{N}^*$, tách theo 2 số nguyên kề hai bên là $2$ và $3$: $A = (x - 2)(x - 3) + 4$.',
+      'Vì $(x - 2)(x - 3) \\ge 0$ với mọi $x \\in \\mathbb{N}^*$, nên $\\min A = 4$ tại $x = 2$ hoặc $x = 3$!',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Trong Câu V Sở HN 2026, viết $5xy = 1000$ thay vì $5xy \\ge 1000$.',
+      right: 'Viết đúng $5xy \\ge 1000 \\iff y \\ge \\frac{200}{x}$ vì hoàn thành giữa ngày cuối vẫn tính đủ tiền thuê trọn ngày.',
+    },
+    {
+      wrong: 'Giải $P(x) = -20(x - 7,5)^2 + 36125$ rồi kết luận tăng $7,5$ xe (vô lý!).',
+      right: 'Vì số xe $x \\in \\mathbb{N}^*$, tách $P(x) = -20(x - 7)(x - 8) + 36120 \\le 36120$ tại $x = 7$ hoặc $x = 8$.',
+    },
+    {
+      wrong: 'Ở Câu V 2026, thấy $(x-24)(x-25) = 0$ liền kết luận cả $x = 24$ và $x = 25$.',
+      right: 'Thế ngược vào $xy = 200$: $x = 24 \\implies y = \\frac{25}{3} \\notin \\mathbb{N}^*$ (**loại**), chỉ nhận $x = 25, y = 8$.',
+    },
+  ],
   quickQuiz: {
     title: 'Phản xạ nhanh 1-chạm: Cực trị biến nguyên & Ràng buộc thực tế',
     subtitle: 'Tránh bẫy bị trừ 0,25/0,5 điểm theo Hướng dẫn chấm Sở Hà Nội 2026',
@@ -40,6 +81,18 @@ export default {
         ],
         correctIndex: 1,
         explanation: 'Với mọi $x \\in \\mathbb{Z}$, không có số nguyên nào lọt vào giữa $24$ và $25$, nên $(x - 24)$ và $(x - 25)$ hoặc cùng dấu, hoặc một trong hai số bằng $0 \\implies (x - 24)(x - 25) \\ge 0$!',
+      },
+      {
+        id: 'so16-q3',
+        prompt: 'Cho $P(x) = -(x - 4,5)^2 + 20,25$ với $x \\in \\mathbb{N}^*$. Giá trị lớn nhất của $P(x)$ đạt tại đâu?',
+        options: [
+          '$x = 4,5$',
+          '$x = 4$ hoặc $x = 5$ (cùng đạt $P = 20$)',
+          'Chỉ tại $x = 4$',
+          '$x = 9$',
+        ],
+        correctIndex: 1,
+        explanation: 'Đỉnh parabol là $4,5 \\notin \\mathbb{N}^*$, hai số nguyên kề hai bên là $4$ và $5$: $P(x) = -(x - 4)(x - 5) + 20 \\le 20$.',
       },
     ],
   },
@@ -86,6 +139,12 @@ $$= -20(x - 7)(x - 8) + 36120 \\text{ (nghìn đồng)}.$$
 $$P(x) \\le 36120.$$
 - Dấu "$=$" xảy ra khi và chỉ khi $(x - 7)(x - 8) = 0 \\iff x = 7$ hoặc $x = 8$ (đều thỏa mãn điều kiện).
 - **Kết luận:** Công ty nên bổ sung **$7$ xe hoặc $8$ xe** để lợi nhuận mỗi ngày của cả đội xe đạt lớn nhất ($36,12$ triệu đồng).`,
+      whyBox: [
+        {
+          step: 'Làm sao biết tách $-20x^2 + 300x + 35000$ thành $-20(x-7)(x-8) + 36120$?',
+          reason: 'Trên nháp, tính đỉnh parabol $x_0 = -\\frac{b}{2a} = -\\frac{300}{2(-20)} = 7,5$. Vì $x$ là số xe nguyên nên chọn ngay 2 số nguyên kẹp hai bên là $7$ và $8$, rồi lấy $(x-7)(x-8) = x^2 - 15x + 56$ để tách phần dư $36120$!',
+        },
+      ],
     },
     {
       id: 'so16-ex2',
@@ -102,16 +161,41 @@ $$S = x + 3y \\ge x + \\frac{600}{x} = \\frac{x^2 - 49x + 600}{x} + 49 = \\frac{
   - Với $x = 24 \\implies y = \\frac{200}{24} = \\frac{25}{3} \\notin \\mathbb{N}^*$ (**loại**).
   - Với $x = 25 \\implies y = \\frac{200}{25} = 8 \\in \\mathbb{N}^*$ (**thỏa mãn**).
 - **Kết luận:** Công ty nên điều động **$25$ công nhân** và thuê kho xưởng trong **$8$ ngày** để tổng chi phí nhỏ nhất (bằng $49$ triệu đồng).`,
+      whyBox: [
+        {
+          step: 'Tại sao nghĩ ra tách $x + \\frac{600}{x}$ thành $\\frac{(x-24)(x-25)}{x} + 49$?',
+          reason: 'Thử AM-GM trên nháp: $x + \\frac{600}{x} \\ge 2\\sqrt{600} \\approx 48,99$, dấu bằng tại $x = \\sqrt{600} \\approx 24,49$. Hai số nguyên kẹp hai bên là $24$ và $25$, mà $24 \\cdot 25 = 600$ và $24 + 25 = 49$! Nên lấy $S - 49$ sẽ tách ngay ra tử $(x-24)(x-25)$. Dùng Casio `TABLE` quét `f(x) = x + 600/x` với `Step = 1` cũng thấy ngay đáy là `49`!',
+        },
+      ],
     },
   ],
   exercises: [
     {
       id: 'so16-bt1',
-      title: 'Bài 1',
-      source: 'Biến thể Câu V Sở HN – Tối ưu giá vé',
+      title: 'Bài 1 (Tối ưu giá vé)',
+      source: 'Biến thể Câu V Sở HN',
       statement: `Một rạp chiếu phim bán giá vé $80$ nghìn đồng thì có trung bình $200$ khách mỗi suất. Nếu cứ tăng giá vé thêm $5$ nghìn đồng thì giảm đi $10$ khách mỗi suất. Hỏi rạp nên tăng giá vé thêm bao nhiêu lần (mỗi lần $5$ nghìn đồng, số lần là số nguyên dương) để doanh thu lớn nhất?`,
-      hint: `Gọi số lần tăng là $x \\in \\mathbb{N}^*$. Doanh thu $R(x) = (80 + 5x)(200 - 10x) = -50x^2 + 200x + 16000 = -50(x - 2)^2 + 16200$.`,
-      answer: `Tăng $2$ lần (tức tăng $10$ nghìn đồng, giá vé mới $90$ nghìn đồng) thì doanh thu lớn nhất là $16,2$ triệu đồng.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Gọi số lần tăng giá vé là $x$ ($x \\in \\mathbb{N}^*,\\; x < 20$). Doanh thu là $R(x) = (80 + 5x)(200 - 10x)$.',
+        'Gợi ý 2 (Nút thắt): Khai triển $R(x) = -50x^2 + 200x + 16000 = -50(x - 2)^2 + 16200$. Đỉnh $x = 2 \\in \\mathbb{N}^*$ nên đạt tại $x = 2$.',
+      ],
+      solution: `- Gọi số lần tăng giá vé là $x$ ($x \\in \\mathbb{N}^*,\\; 1 \\le x < 20$).
+- Giá vé mới là $80 + 5x$ (nghìn đồng), số khách là $200 - 10x$ (khách).
+- Doanh thu: $R(x) = (80 + 5x)(200 - 10x) = -50x^2 + 200x + 16000 = -50(x - 2)^2 + 16200 \\le 16200$.
+- Dấu "$=$" khi $x = 2$ (TMĐK). Vậy nên tăng $2$ lần (tăng $10$ nghìn đồng, giá vé mới $90$ nghìn đồng).`,
+    },
+    {
+      id: 'so16-bt2',
+      title: 'Bài 2 (Tối ưu biến nguyên có tách nhân tử)',
+      source: 'Ôn thi Câu V Sở Hà Nội',
+      statement: `Một nhà vườn có $40$ cây bưởi, mỗi cây cho trung bình $60$ quả/vụ. Nếu trồng thêm mỗi $1$ cây trên cùng mảnh đất thì sản lượng trung bình của mỗi cây giảm đi $1$ quả. Hỏi nhà vườn nên trồng thêm bao nhiêu cây để tổng số quả thu hoạch là lớn nhất?`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Gọi số cây trồng thêm là $x$ ($x \\in \\mathbb{N}^*,\\; x < 60$). Tổng số quả là $Q(x) = (40 + x)(60 - x) = -x^2 + 20x + 2400$.',
+        'Gợi ý 2 (Nút thắt): Đỉnh parabol là $x_0 = 10 \\in \\mathbb{N}^*$, tách $Q(x) = -(x - 10)^2 + 2500 \\le 2500$.',
+      ],
+      solution: `- Gọi số cây trồng thêm là $x$ ($x \\in \\mathbb{N}^*,\\; 1 \\le x < 60$).
+- Tổng số quả: $Q(x) = (40 + x)(60 - x) = -x^2 + 20x + 2400 = -(x - 10)^2 + 2500 \\le 2500$.
+- Dấu "$=$" khi $x = 10$ (TMĐK). Vậy nên trồng thêm $10$ cây để tổng sản lượng lớn nhất ($2500$ quả).`,
     },
   ],
   mindMap: {

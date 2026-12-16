@@ -1,12 +1,52 @@
 export default {
   id: 'ds-7',
   title: 'Khai triển Abel & Bất đẳng thức Schur',
-  part: 1,
+  part: 3,
   subject: 'Đại số & BĐT',
   level: 'Phân loại 8–10',
   examWeight: '1.0 – 1.5 điểm (Câu 4 Vòng 2 KHTN)',
   estimatedTime: '20 phút',
   isPlaceholder: false,
+  summary30s: {
+    examTarget: 'Câu phân loại (Câu 4) Vòng 1 / Vòng 2 Chuyên KHTN (1.0 – 1.5 điểm)',
+    coreIdea: 'Khai triển Abel gom tổng $\\sum a_k b_k$ theo hiệu $(b_k - b_{k+1})$ để tận dụng giả thiết chặn tổng cộng dồn $S_k$; còn BĐT Schur bậc 3 xử lý các biểu thức đối xứng chứa $abc$ ở chiều ngược AM-GM.',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Tổng cộng dồn $S_k$',
+      meaning: 'Tổng của $k$ số đầu tiên trong dãy: $S_1 = a_1,\\; S_2 = a_1 + a_2,\\; S_3 = a_1 + a_2 + a_3$.',
+      example: 'Với dãy $a = (2, 3, 5)$ thì $S_1 = 2,\\; S_2 = 5,\\; S_3 = 10$.',
+    },
+    {
+      symbol: 'BĐT Schur bậc 3',
+      meaning: 'Với $a, b, c \\ge 0$: $a^3 + b^3 + c^3 + 3abc \\ge ab(a+b) + bc(b+c) + ca(c+a)$, tương đương $abc \\ge (a+b-c)(b+c-a)(c+a-b)$.',
+      example: 'Với $a=b=c=1$: $VT = 1+1+1+3 = 6$, $VP = 2+2+2 = 6$ (dấu bằng xảy ra).',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Gom nhóm Abel cho 3 số & Chứng minh Schur 4 dòng',
+    statement: '1) Khai triển Abel cho $a_1 b_1 + a_2 b_2 + a_3 b_3$.\n2) Chứng minh BĐT Schur bậc 3: $a^3 + b^3 + c^3 + 3abc \\ge ab(a+b) + bc(b+c) + ca(c+a)$ với $a, b, c \\ge 0$.',
+    steps: [
+      '1) Thay $a_1 = S_1,\\; a_2 = S_2 - S_1,\\; a_3 = S_3 - S_2$: $a_1b_1 + a_2b_2 + a_3b_3 = S_1 b_1 + (S_2 - S_1)b_2 + (S_3 - S_2)b_3 = S_1(b_1 - b_2) + S_2(b_2 - b_3) + S_3 b_3$.',
+      '2) Không mất tính tổng quát giả sử $a \\ge b \\ge c \\ge 0$. Viết lại $VT - VP = a(a-b)(a-c) + b(b-a)(b-c) + c(c-a)(c-b)$.',
+      'Nhóm hai số hạng đầu: $(a-b)[a(a-c) - b(b-c)] + c(a-c)(b-c) = (a-b)^2(a+b-c) + c(a-c)(b-c)$.',
+      'Vì $a \\ge b \\ge c \\ge 0$ nên $a + b - c \\ge 0$, $a - c \\ge 0$, $b - c \\ge 0$, suy ra $VT - VP \\ge 0$ (đpcm).',
+    ],
+  },
+  mustProveBox: [
+    'BĐT Schur bậc 3 là kiến thức ngoài SGK THCS — khi dùng trong phòng thi Chuyên KHTN, BẮT BUỘC phải viết lại 4 dòng chứng minh ở trên (sắp thứ tự $a \\ge b \\ge c \\ge 0$ và nhóm $(a-b)^2(a+b-c) + c(a-c)(b-c) \\ge 0$).',
+    'Khi dùng Khai triển Abel để đánh giá, bắt buộc kiểm tra điều kiện dãy $b_k$ đơn điệu ($b_k - b_{k+1} \\ge 0$) trước khi thay $S_k \\le M_k$.',
+  ],
+  mistakeCompare: [
+    {
+      wrong: 'Áp dụng thẳng "Theo bất đẳng thức Schur, ta có $a^3+b^3+c^3+3abc \\ge \\sum ab(a+b)$" mà không chứng minh.',
+      right: 'Viết thêm 4 dòng chứng minh Schur từ giả sử $a \\ge b \\ge c \\ge 0$ rồi mới áp dụng.',
+    },
+    {
+      wrong: 'Dùng Abel khi chưa sắp xếp thứ tự $b_1 \\ge b_2 \\ge b_3$, làm hiệu $(b_k - b_{k+1})$ không xác định dấu.',
+      right: 'Sắp xếp $b_1 \\ge b_2 \\ge \\dots \\ge b_n$ trước để đảm bảo $b_k - b_{k+1} \\ge 0$.',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -52,17 +92,90 @@ $$= (a_1 - 1)(a_2 - 1) + (1 - x)(a_1 - 1 + a_2 - 1 + 1 - x) \\ge 0$$
 $$\\frac{a_1 + x}{2} \\cdot \\frac{a_2 + x}{2} \\cdot \\frac{a_3 + x}{2} \\le \\frac{a_1 a_2 + x}{2} \\cdot \\frac{a_3 + x}{2} \\le \\frac{a_1 a_2 a_3 + x}{2}$$
 - Nhân cả hai vế với $8$, ta được:
 $$(a_1 + x)(a_2 + x)(a_3 + x) \\le 4(a_1 a_2 a_3 + x) \\quad (\\text{đpcm}).$$`,
+      whyBox:
+        'Tại sao trong bài toán 3 biến $(a_1+x)(a_2+x)(a_3+x) \\le 4(a_1a_2a_3+x)$ lại nghĩ ra chia cho $8 = 2^3$ để đưa về dạng $\\frac{a_1+x}{2} \\cdot \\frac{a_2+x}{2} \\le \\frac{a_1a_2+x}{2}$? Vì vế trái là tích 3 thừa số bậc nhất, vế phải là $4 = 2^{3-1}$ nhân với biểu thức chỉ có 1 dấu cộng $+x$! Dạng đó gợi ý ngay tính chất "quy nạp nhân từng cặp": gộp 2 số vẫn giữ nguyên cấu trúc $\\frac{A+x}{2}$ và điều kiện $a_1a_2 \\ge 1$ được bảo toàn.',
     },
   ],
+  quickQuiz: {
+    title: 'Phản xạ nhanh: Khai triển Abel & BĐT Schur',
+    questions: [
+      {
+        id: 'ds7-q1',
+        prompt: 'Trong khai triển Abel $a_1b_1 + a_2b_2 + a_3b_3 = S_1(b_1 - b_2) + S_2(b_2 - b_3) + S_3b_3$, hệ số của $S_2$ là:',
+        options: ['$b_2 + b_3$', '$b_2 - b_3$', '$b_3 - b_2$', '$b_1 - b_3$'],
+        correctIndex: 1,
+        explanation: 'Với $S_k = a_1 + \\dots + a_k$, tổng viết thành $\\sum_{k=1}^{n-1} S_k(b_k - b_{k+1}) + S_n b_n$.',
+      },
+      {
+        id: 'ds7-q2',
+        prompt: 'Dạng phân tích nào sau đây của BĐT Schur bậc 3 giúp chứng minh $VT \\ge VP$ nhanh nhất khi giả sử $a \\ge b \\ge c \\ge 0$?',
+        options: [
+          '$(a-b)^2(a+b-c) + c(a-c)(b-c) \\ge 0$',
+          '$(a-b)^2 + (b-c)^2 + (c-a)^2 \\ge 0$',
+          '$(a+b+c)(ab+bc+ca) \\ge 9abc$',
+          '$(a-b)(b-c)(c-a) \\ge 0$',
+        ],
+        correctIndex: 0,
+        explanation: 'Khi $a \\ge b \\ge c \\ge 0$, mọi nhân tử trong $(a-b)^2(a+b-c) + c(a-c)(b-c)$ đều không âm.',
+      },
+      {
+        id: 'ds7-q3',
+        prompt: 'Từ BĐT Schur $a^3+b^3+c^3+3abc \\ge ab(a+b)+bc(b+c)+ca(c+a)$, nếu $a + b + c = p$ và $ab + bc + ca = q$, hệ quả đúng cho $p, q, r = abc$ là:',
+        options: [
+          '$p^3 - 4pq + 9r \\ge 0$',
+          '$p^3 + 4pq - 9r \\ge 0$',
+          '$p^3 - 2pq + 3r \\ge 0$',
+          '$p^2 - 4q + 9r \\ge 0$',
+        ],
+        correctIndex: 0,
+        explanation: 'Thay $a^3+b^3+c^3 = p^3 - 3pq + 3r$ và $\\sum ab(a+b) = pq - 3r$ vào Schur được $p^3 - 4pq + 9r \\ge 0$.',
+      },
+    ],
+  },
   exercises: [
     {
       id: 'ds7-bt1',
-      title: 'Bài 1',
-      source: 'Đề thi Chuyên KHTN 2022 Vòng 1 – Câu 4',
-      statement: `Cho $a, b, c$ là những số thực dương. Chứng minh rằng:
-$$\\frac{2a}{a+b} + \\frac{a+b}{a+c} + \\frac{6a+2c}{3b+c} + \\frac{4a+3b+c}{b+c} \\ge \\frac{32a}{2a+b+c}$$`,
-      hint: `Đưa về dạng tổng các phân thức có tử là bình phương (hoặc tách hằng số khéo léo rồi dùng Cauchy-Schwarz dạng Engel sao cho tổng tử số chỉ phụ thuộc vào $a$).`,
-      answer: `Áp dụng Cauchy-Schwarz dạng Engel sau khi tách/ghép hằng số thích hợp để thu được mẫu tổng là $2a + b + c$.`,
+      title: 'Bài 1 (Khai triển Abel với chuỗi tổng cộng dồn)',
+      source: 'Đề luyện thi Chuyên KHTN',
+      statement: `Cho $a \\ge b \\ge c \\ge 0$ và $x, y, z \\ge 0$ thỏa mãn $x \\le 1,\\; x + y \\le 5,\\; x + y + z \\le 14$. Chứng minh rằng:
+$$ax + by + cz \\le a + 4b + 9c$$`,
+      hints: [
+        'Đặt $S_1 = x,\\; S_2 = x + y,\\; S_3 = x + y + z$, viết $ax + by + cz$ theo $S_1, S_2, S_3$ bằng khai triển Abel.',
+        'Dùng $a - b \\ge 0,\\; b - c \\ge 0,\\; c \\ge 0$ để thay trực tiếp $S_1 \\le 1,\\; S_2 \\le 5,\\; S_3 \\le 14$.',
+      ],
+      solution: `**Bước 1:** Đặt $S_1 = x,\\; S_2 = x + y,\\; S_3 = x + y + z$. Ta có $x = S_1$, $y = S_2 - S_1$, $z = S_3 - S_2$.
+Áp dụng khai triển Abel:
+$$ax + by + cz = a S_1 + b(S_2 - S_1) + c(S_3 - S_2) = S_1(a - b) + S_2(b - c) + S_3 c$$
+
+**Bước 2:** Vì $a \\ge b \\ge c \\ge 0$ nên $a - b \\ge 0,\\; b - c \\ge 0,\\; c \\ge 0$. Kết hợp với giả thiết $S_1 \\le 1,\\; S_2 \\le 5,\\; S_3 \\le 14$:
+$$ax + by + cz \\le 1(a - b) + 5(b - c) + 14c = a + 4b + 9c$$
+
+**Bước 3:** Dấu bằng xảy ra chẳng hạn khi $x = 1,\\; y = 4,\\; z = 9$ (đpcm).`,
+    },
+    {
+      id: 'ds7-bt2',
+      title: 'Bài 2 (Ứng dụng BĐT Schur bậc 3)',
+      source: 'Đề ôn tập Phân loại Vòng 2 KHTN',
+      statement: `Cho các số thực không âm $a, b, c$ thỏa mãn $a + b + c = 3$. Chứng minh rằng:
+$$a^2 + b^2 + c^2 + abc \\ge 4$$`,
+      hints: [
+        'Chứng minh BĐT Schur bậc 3 rồi viết theo $p = a+b+c = 3,\\; q = ab+bc+ca,\\; r = abc$ để suy ra $abc \\ge \\frac{4}{3}q - 3$.',
+        'Thay $a^2 + b^2 + c^2 = 9 - 2q$ vào biểu thức và dùng $q \\le \\frac{p^2}{3} = 3$.',
+      ],
+      solution: `**Bước 1 (Chứng minh BĐT Schur bậc 3):**
+Không mất tính tổng quát giả sử $a \\ge b \\ge c \\ge 0$. Ta có:
+$$a^3 + b^3 + c^3 + 3abc - ab(a+b) - bc(b+c) - ca(c+a) = (a - b)^2(a + b - c) + c(a - c)(b - c) \\ge 0$$
+Đặt $p = a + b + c = 3,\\; q = ab + bc + ca,\\; r = abc$. Viết lại bất đẳng thức Schur theo $p, q, r$:
+$$p^3 - 3pq + 3r + 3r \\ge pq - 3r \\iff 9r \\ge 4pq - p^3 = 12q - 27 \\iff abc \\ge \\frac{4}{3}q - 3$$
+
+**Bước 2 (Thay vào biểu thức cần chứng minh):**
+Ta có $a^2 + b^2 + c^2 = (a + b + c)^2 - 2(ab + bc + ca) = 9 - 2q$. Do đó:
+$$a^2 + b^2 + c^2 + abc \\ge (9 - 2q) + \\left(\\frac{4}{3}q - 3\\right) = 6 - \\frac{2}{3}q$$
+
+**Bước 3 (Chốt bất đẳng thức):**
+Vì $q = ab + bc + ca \\le \\frac{(a+b+c)^2}{3} = \\frac{9}{3} = 3$, suy ra:
+$$6 - \\frac{2}{3}q \\ge 6 - \\frac{2}{3} \\cdot 3 = 4$$
+Dấu bằng xảy ra khi và chỉ khi $a = b = c = 1$ (đpcm).`,
     },
   ],
   mindMap: {

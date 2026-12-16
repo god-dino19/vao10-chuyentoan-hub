@@ -1,12 +1,57 @@
 export default {
   id: 'so-3',
   title: 'Quy trình 4 bước rút gọn căn, Tính giá trị & Giải BPT phân thức',
-  part: 2,
+  part: 1,
   subject: 'Toán Sở HN',
   level: 'Nền tảng',
   examWeight: '1.5 điểm (Câu II Đề Sở Hà Nội)',
   estimatedTime: '15 phút',
   isPlaceholder: false,
+  summary30s: {
+    targetQuestion: 'Câu II.1 & II.2 (Đề Toán Sở GD&ĐT Hà Nội)',
+    points: '1,5 điểm',
+    coreIdea: 'Giữ ĐKXĐ, đổi dấu mẫu $a - x \\to -(x-a)$, bọc ngoặc khi trừ tử, và giải BPT phân thức bằng chuyển vế $0$ (CẤM nhân chéo).',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'ĐKXĐ (Điều kiện xác định)',
+      meaning: 'Tập các giá trị $x$ làm cho mọi căn bậc hai có nghĩa (biểu thức dưới căn $\\ge 0$) và mọi mẫu thức $\\neq 0$.',
+      tinyExample: '$\\frac{\\sqrt{x}}{\\sqrt{x}-2}$ có ĐKXĐ: $x \\ge 0$ và $\\sqrt{x} - 2 \\neq 0 \\iff x \\neq 4$.',
+    },
+    {
+      symbol: 'Căn hai lớp $\\sqrt{A \\pm 2\\sqrt{B}}$',
+      meaning: 'Biểu thức dạng căn lồng căn; cần tách thành bình phương $(a \\pm b)^2$ để rút gọn theo công thức $\\sqrt{M^2} = |M|$.',
+      tinyExample: '$7 - 4\\sqrt{3} = 4 - 4\\sqrt{3} + 3 = (2 - \\sqrt{3})^2 \\implies \\sqrt{7-4\\sqrt{3}} = |2 - \\sqrt{3}| = 2 - \\sqrt{3}$.',
+    },
+    {
+      symbol: 'BPT phân thức $\\frac{A}{B} < 0$',
+      meaning: 'Phân số nhỏ hơn $0$ khi tử $A$ và mẫu $B$ **trái dấu** ($A > 0, B < 0$ hoặc $A < 0, B > 0$).',
+      tinyExample: '$\\frac{\\sqrt{x}+2}{\\sqrt{x}-2} < 0$: vì $\\sqrt{x}+2 > 0$ nên bắt buộc mẫu $\\sqrt{x}-2 < 0 \\iff x < 4$.',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1 — Rút gọn & Giải BPT không nhân chéo)',
+    statement: 'Cho $P = \\frac{1}{\\sqrt{x}-1}$ ($x \\ge 0, x \\neq 1$). Tìm $x$ để $P < 1$.',
+    steps: [
+      'Bước 1: Chuyển $1$ sang vế trái (TUYỆT ĐỐI không nhân $\\sqrt{x}-1$ lên): $\\frac{1}{\\sqrt{x}-1} - 1 < 0$.',
+      'Bước 2: Quy đồng mẫu chung $\\sqrt{x}-1$: $\\frac{1 - (\\sqrt{x}-1)}{\\sqrt{x}-1} < 0 \\iff \\frac{2 - \\sqrt{x}}{\\sqrt{x}-1} < 0$.',
+      'Bước 3: Xét 2 trường hợp trái dấu hoặc lập bảng xét dấu $\\implies x < 1$ hoặc $x > 4$. Giao ĐKXĐ $x \\ge 0$: $0 \\le x < 1$ hoặc $x > 4$.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Nhân chéo $\\frac{\\sqrt{x}}{\\sqrt{x}-2} < \\frac{1}{2} \\implies 2\\sqrt{x} < \\sqrt{x} - 2 \\implies \\sqrt{x} < -2$ (vô nghiệm!).',
+      right: 'Chuyển vế quy đồng: $\\frac{\\sqrt{x}}{\\sqrt{x}-2} - \\frac{1}{2} < 0 \\iff \\frac{\\sqrt{x}+2}{2(\\sqrt{x}-2)} < 0 \\implies 0 < x < 4$.',
+    },
+    {
+      wrong: 'Phá ngoặc quên đổi dấu: $\\frac{x+\\sqrt{x}-4}{\\sqrt{x}(\\sqrt{x}-2)} - \\frac{\\sqrt{x}-1}{\\sqrt{x}-2} = \\frac{x+\\sqrt{x}-4 - x - \\sqrt{x}}{\\dots}$.',
+      right: 'Bọc ngoặc tử thức bị trừ: $\\dots - \\sqrt{x}(\\sqrt{x}-1) = \\dots - (x - \\sqrt{x}) = \\dots - x + \\sqrt{x}$.',
+    },
+    {
+      wrong: 'Giải $\\sqrt{x} = 2 \\implies x = 4$ rồi kết luận luôn *"Vậy $x = 4$"* mà không nhìn ĐKXĐ $x \\neq 4$.',
+      right: 'Đối chiếu ĐKXĐ $x \\neq 4$: ghi rõ *"$x = 4$ không thỏa mãn ĐKXĐ (loại)"* và kết luận không có $x$ thỏa mãn.',
+    },
+  ],
   quickQuiz: {
     title: 'Phản xạ nhanh 1-chạm: Rút gọn & Bẫy giải bất phương trình',
     subtitle: 'Chọn bước biến đổi đúng chuẩn chấm điểm Sở Hà Nội',
@@ -101,6 +146,16 @@ $$\\frac{A}{B} < \\frac{1}{2} \\iff \\frac{\\sqrt{x}}{\\sqrt{x}-2} - \\frac{1}{2
 Vì $x > 0$ nên $\\sqrt{x} + 2 > 0$. Do đó bất phương trình tương đương với:
 $$2(\\sqrt{x}-2) < 0 \\iff \\sqrt{x} < 2 \\iff x < 4.$$
 Kết hợp với ĐKXĐ $x > 0, x \\neq 4$, ta được $0 < x < 4$. Vì $x$ là số nguyên dương lớn nhất nên $x = 3$.`,
+      whyBox: [
+        {
+          step: 'Ý 2: Tại sao mẫu $x - 2\\sqrt{x}$ lại tách thành $\\sqrt{x}(\\sqrt{x}-2)$?',
+          reason: 'Thấy phân thức thứ hai có mẫu là $\\sqrt{x}-2$, nên ta đặt $\\sqrt{x}$ ra ngoài ở $x - 2\\sqrt{x}$ để nhận ra ngay mẫu thức chung là $\\sqrt{x}(\\sqrt{x}-2)$.',
+        },
+        {
+          step: 'Ý 3: Tại sao không nhân chéo $2(\\sqrt{x}-2)$ mà phải chuyển $\\frac{1}{2}$ sang trái?',
+          reason: 'Vì ta chưa biết $\\sqrt{x}-2$ âm hay dương (với $0 < x < 4$ thì nó âm!). Chuyển vế sang trái rồi quy đồng giúp giữ nguyên chiều BPT. Sau khi rút gọn nhớ bấm Casio `CALC` thử $x = 3$ xem $\\frac{A}{B} < 0,5$ đúng không.',
+        },
+      ],
     },
     {
       id: 'so3-ex2',
@@ -126,6 +181,16 @@ Vì $x \\ge 0$ nên $\\sqrt{x} \\ge 0$ và $(\\sqrt{x}+1)^2 > 0$, suy ra $P - P^
 $$\\frac{\\sqrt{x}}{\\sqrt{x}+1} = \\frac{2}{3} \\iff 3\\sqrt{x} = 2\\sqrt{x} + 2 \\iff \\sqrt{x} = 2 \\iff x = 4.$$
 Vì $x = 4$ **không thỏa mãn ĐKXĐ** ($x \\neq 4$) nên loại.
 Vậy không có giá trị nào của $x$ để $P = \\frac{2}{3}$.`,
+      whyBox: [
+        {
+          step: 'Ý 1: Làm sao tách nhanh $7 - 4\\sqrt{3}$ thành bình phương?',
+          reason: 'Lấy phần chứa căn $4\\sqrt{3}$ chia cho $2$ được $2\\sqrt{3} = 2 \\cdot \\sqrt{3}$. Kiểm tra $2^2 + (\\sqrt{3})^2 = 4 + 3 = 7$ khớp đúng số $7$! Vậy $7 - 4\\sqrt{3} = (2 - \\sqrt{3})^2$. Mẹo Casio: bấm `√(7-4√3)` ra $0,2679...$ rồi kiểm tra $2 - \\sqrt{3}$ khớp y hệt.',
+        },
+        {
+          step: 'Ý 2: Tại sao biết so sánh $P$ với $P^2$ bằng cách xét hiệu $P - P^2$?',
+          reason: 'Muốn chứng minh $A \\ge B$, cách an toàn nhất là xét hiệu $A - B = P - P^2 = P(1 - P)$ rồi chứng minh từng nhân tử không âm.',
+        },
+      ],
     },
   ],
   exercises: [
@@ -134,16 +199,30 @@ Vậy không có giá trị nào của $x$ để $P = \\frac{2}{3}$.`,
       title: 'Bài 1',
       source: 'Luyện kỹ năng BPT phân thức',
       statement: `Cho $P = \\frac{\\sqrt{x}+1}{\\sqrt{x}-3}$ với $x \\ge 0, x \\neq 9$. Tìm các số nguyên $x$ để $P < 2$.`,
-      hint: `Chuyển $2$ sang vế trái: $\\frac{\\sqrt{x}+1}{\\sqrt{x}-3} - 2 < 0 \\iff \\frac{7 - \\sqrt{x}}{\\sqrt{x}-3} < 0$. Xét 2 trường hợp cùng dấu/trái dấu của tử và mẫu.`,
-      answer: `$0 \\le x < 9$ hoặc $x > 49$ (với $x \\in \\mathbb{Z}$).`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Tuyệt đối không nhân $\\sqrt{x}-3$ lên vế phải. Hãy chuyển $2$ sang vế trái rồi quy đồng mẫu chung $\\sqrt{x}-3$.',
+        'Gợi ý 2 (Nút thắt): Thu gọn thành $\\frac{7 - \\sqrt{x}}{\\sqrt{x}-3} < 0$. Phân thức âm khi tử và mẫu trái dấu (xét 2 trường hợp).',
+      ],
+      solution: `- Chuyển vế quy đồng:
+$$\\frac{\\sqrt{x}+1}{\\sqrt{x}-3} - 2 < 0 \\iff \\frac{\\sqrt{x}+1 - 2(\\sqrt{x}-3)}{\\sqrt{x}-3} < 0 \\iff \\frac{7 - \\sqrt{x}}{\\sqrt{x}-3} < 0.$$
+- Tử và mẫu trái dấu khi:
+  - TH1: $\\begin{cases} 7 - \\sqrt{x} > 0 \\\\ \\sqrt{x} - 3 < 0 \\end{cases} \\iff \\begin{cases} \\sqrt{x} < 7 \\\\ \\sqrt{x} < 3 \\end{cases} \\iff 0 \\le x < 9$.
+  - TH2: $\\begin{cases} 7 - \\sqrt{x} < 0 \\\\ \\sqrt{x} - 3 > 0 \\end{cases} \\iff \\sqrt{x} > 7 \\iff x > 49$.
+- Vậy các số nguyên $x$ thỏa mãn là $x \\in \\{0; 1; \\dots; 8\\}$ hoặc $x \\ge 50$ ($x \\in \\mathbb{Z}$).`,
     },
     {
       id: 'so3-bt2',
       title: 'Bài 2',
       source: 'Luyện căn hai lớp & So sánh',
       statement: `Cho $A = \\frac{\\sqrt{x}+1}{\\sqrt{x}+2}$ với $x \\ge 0$. Tính $A$ khi $x = 3 - 2\\sqrt{2}$ và so sánh $A$ với $\\sqrt{A}$.`,
-      hint: `$3 - 2\\sqrt{2} = (\\sqrt{2}-1)^2 \\implies \\sqrt{x} = \\sqrt{2}-1$. Xét hiệu $A - \\sqrt{A} = \\sqrt{A}(\\sqrt{A}-1)$ với lưu ý $0 < A < 1$.`,
-      answer: `Khi $x = 3 - 2\\sqrt{2}$ thì $A = \\frac{\\sqrt{2}}{\\sqrt{2}+1} = 2 - \\sqrt{2}$. Vì $0 < A < 1$ nên $A < \\sqrt{A}$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Tách $3 - 2\\sqrt{2} = (\\sqrt{2}-1)^2$ để tìm $\\sqrt{x} = \\sqrt{2}-1$.',
+        'Gợi ý 2 (Nút thắt): Để so sánh $A$ với $\\sqrt{A}$, hãy xét hiệu $A - \\sqrt{A} = \\sqrt{A}(\\sqrt{A}-1)$ và nhận xét $0 < A < 1$.',
+      ],
+      solution: `- Ta có $x = 3 - 2\\sqrt{2} = (\\sqrt{2}-1)^2 > 0$ (TMĐK), suy ra $\\sqrt{x} = \\sqrt{2}-1$.
+- Thay vào $A$: $A = \\frac{\\sqrt{2}}{\\sqrt{2}+1} = \\sqrt{2}(\\sqrt{2}-1) = 2 - \\sqrt{2}$.
+- Với mọi $x \\ge 0$: $0 < \\sqrt{x}+1 < \\sqrt{x}+2 \\implies 0 < A < 1 \\implies 0 < \\sqrt{A} < 1 \\implies \\sqrt{A} - 1 < 0$.
+- Do đó $A - \\sqrt{A} = \\sqrt{A}(\\sqrt{A}-1) < 0 \\implies A < \\sqrt{A}$.`,
     },
   ],
   mindMap: {

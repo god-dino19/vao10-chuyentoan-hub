@@ -7,6 +7,40 @@ export default {
   examWeight: '3.0 – 4.0 điểm (Phần Đọc hiểu GDPT 2018)',
   estimatedTime: '20 phút',
   isPlaceholder: false,
+  summary30s: {
+    examTarget: 'Phần I Đọc hiểu (3,0–4,0đ) — Truyền kì, Trinh thám & VB Thông tin đa phương thức',
+    coreIdea: 'Truyền kì luôn chấm đủ 2 vế (Kì ảo = nghệ thuật, Hiện thực = nội dung); Trinh thám bám trục Vụ án → Manh mối → Suy luận nhân–quả; VB Thông tin bám trục Sa-pô + Nguồn tin xác thực + Trực quan hóa phi ngôn ngữ.',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Yếu tố kì ảo',
+      meaning: 'Chi tiết siêu nhiên, hoang đường (ma, tiên, biến hình, cõi âm) được nhà văn dùng làm phương tiện nghệ thuật để phản ánh hiện thực.',
+      example: 'Chuyện hồn ma hiện về tố cáo quan tham trong truyện truyền kì.',
+    },
+    {
+      symbol: 'Thủ pháp đánh lạc hướng',
+      meaning: 'Chi tiết giả trong truyện trinh thám khiến người đọc/cảnh sát nghi nhầm người vô tội trước khi thám tử dùng manh mối thật phá án.',
+      example: 'Vẻ *"bình tĩnh ngoài mặt"* của Đoàn che giấu nỗi lo sợ thật bên trong.',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Trả lời câu hỏi Yếu tố kì ảo trong 20 giây',
+    statement: 'Đề hỏi: *"Nêu tác dụng của yếu tố kì ảo (hồn người oan khuất hiện về báo mộng) trong một truyện truyền kì."* Cách trả lời nào ăn trọn 1,0đ?',
+    steps: [
+      'Vế 1 — Nghệ thuật (0,5đ): Tạo không khí **li kì, hấp dẫn, kịch tính** và đẩy cốt truyện đến bước ngoặt phá giải oan khuất.',
+      'Vế 2 — Nội dung (0,5đ): **Phản ánh hiện thực xã hội** bất công (thế lực cầm quyền làm ngơ trước nỗi oan) và thể hiện **thái độ nhân văn** bênh vực người yếu thế của tác giả.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Phân tích yếu tố kì ảo chỉ nói "làm câu chuyện thêm li kì, hấp dẫn, lôi cuốn người đọc" (mất 0,5đ vế nội dung).',
+      right: 'Luôn ghép đủ 2 vế: Nghệ thuật (li kì, hấp dẫn) + Nội dung (phản ánh hiện thực xã hội & thái độ nhân văn).',
+    },
+    {
+      wrong: 'Trong truyện trinh thám chỉ kể lại thám tử làm gì, không chỉ ra manh mối nào dẫn tới phán đoán nào.',
+      right: 'Chỉ rõ quan hệ nhân–quả: từ manh mối ánh đèn/bóng thiếu nữ lẻn ra $\\implies$ phán đoán có kẻ ám sát và đón đầu ở cửa.',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -54,11 +88,12 @@ export default {
       solution:
         '1. **Nhận biết:** Vụ án là sự việc bác sĩ Trần Thế Đoàn bị ám sát ngay tại giảng đường đông người; các manh mối đáng chú ý gồm nỗi lo sợ ẩn dưới vẻ *"bình tĩnh ngoài mặt"* của nạn nhân, ánh sáng đèn chụp ảnh chớp lòe trong phòng và bóng người thiếu nữ đang tìm cách lẻn ra ngay khi vụ án bị phát hiện.\n\n' +
         '2. **Thông hiểu:** Giữa đám đông xôn xao chen lấn mất trật tự, Lê Phong giữ được sự tỉnh táo nghề nghiệp: anh quan sát bao quát mọi phía thay vì hoảng loạn, nhận diện ngay dấu hiệu khả nghi (bóng thiếu nữ lẩn đi) và chọn giải pháp đứng nép vào cửa đón đầu đối tượng; chuỗi phản ứng này cho thấy **óc quan sát tinh tường, tư duy hành động logic** và **tinh thần trách nhiệm** trước tội ác.',
+      whyBox:
+        'Tại sao đáp án Câu 1 và Câu 2 đạt trọn điểm?\n- **Câu 1 (Nhận biết):** Chỉ rõ đúng tên vụ án (*ám sát bác sĩ Đoàn*) và liệt kê đủ 3 manh mối lấy nguyên văn từ văn bản.\n- **Câu 2 (Thông hiểu):** Không kể lể hành động suông mà nối hành động (*đứng nép vào cửa đón đầu*) thẳng sang bộ 3 từ khóa phẩm chất trinh thám: **óc quan sát tinh tường, tư duy logic, tinh thần trách nhiệm**.',
     },
   ],
   quickQuiz: {
-    title: 'Phản xạ nhanh 1-chạm: Truyền kì, Trinh thám & VB Thông tin',
-    subtitle: 'Kiểm tra từ khóa barem cho 3 thể loại trọng tâm GDPT 2018',
+    title: 'Phản xạ nhanh: Truyền kì, Trinh thám & VB Thông tin',
     questions: [
       {
         id: 'van16-q1',
@@ -84,8 +119,49 @@ export default {
         correctIndex: 1,
         explanation: 'Đủ 2 ý barem: độ tin cậy/khách quan từ nguồn xác thực + trực quan hóa, ngắn gọn, dễ khai thác từ phương tiện phi ngôn ngữ.',
       },
+      {
+        id: 'van16-q3',
+        prompt: '(Trinh thám) Điểm cốt lõi phân biệt truyện trinh thám với truyện cổ tích hay truyền kì là gì?',
+        options: [
+          'Có nhân vật thần tiên giúp phá án',
+          'Mọi bí ẩn đều được giải mã bằng quan sát manh mối, sàng lọc chứng cứ và suy luận logic hợp lý',
+          'Không có nhân vật phản diện',
+          'Luôn kết thúc bằng phép màu',
+        ],
+        correctIndex: 1,
+        explanation: 'Truyện trinh thám vận hành bằng bằng chứng thực tế và suy luận logic, không dùng phép màu siêu nhiên để phá án.',
+      },
     ],
   },
+  exercises: [
+    {
+      id: 'van16-bt1',
+      title: 'Bài 1 (Đọc hiểu Truyện truyền kì)',
+      source: 'Thực hành Truyện truyền kì GDPT 2018',
+      statement: `Cho chi tiết trong một truyện truyền kì: *"Người thiếu phụ bị vu oan gieo mình xuống sông tự vẫn; ba năm sau, hồn nàng hiện về giữa phiên xử của vị quan thanh liêm, chỉ đúng kẻ chủ mưu để giải oan."*
+Nêu tác dụng của yếu tố kì ảo trong chi tiết trên (khoảng 3–4 dòng).`,
+      hints: [
+        'Gợi ý 1 (Từ khóa): Nghệ thuật (li kì, kịch tính) + Nội dung (phản ánh hiện thực & thái độ nhân văn).',
+        'Gợi ý 2 (Dàn ý): Nêu rõ chi tiết "hồn hiện về" đẩy cao kịch tính phá án, đồng thời tố cáo nỗi oan khuất và thể hiện khát vọng công lý cho người phụ nữ.',
+      ],
+      solution: `**Đáp án chuẩn 2 vế:**
+- **Về nghệ thuật:** Chi tiết kì ảo *"hồn nàng hiện về giữa phiên xử"* tạo không khí **li kì, hấp dẫn**, đẩy cốt truyện lên cao trào và mở nút thắt cho vụ án.
+- **Về nội dung:** Yếu tố siêu nhiên là phương tiện để tác giả **phản ánh hiện thực** xã hội đầy oan trái đối với người phụ nữ, đồng thời gửi gắm **thái độ nhân văn** và niềm tin vào công lý (cái thiện chiến thắng cái ác).`,
+    },
+    {
+      id: 'van16-bt2',
+      title: 'Bài 2 (Đọc hiểu Văn bản Thông tin đa phương thức)',
+      source: 'Thực hành VB Thông tin',
+      statement: `Một bài viết trên cổng thông tin Bộ Y tế sử dụng nhan đề *"Ngủ đủ giấc — Nền tảng bảo vệ trí nhớ tuổi học trò"* kèm theo bảng thống kê thời gian ngủ trung bình của học sinh lớp 9 và đồ thị cột thể hiện tỷ lệ giảm trí nhớ khi thức khuya sau 23h.
+Hãy nêu tác dụng của việc kết hợp **nhan đề** và **đồ thị cột** trong văn bản trên.`,
+      hints: [
+        'Gợi ý 1 (Từ khóa): Nhan đề (khái quát đề tài, định hướng mục đích khuyên nhủ) + Đồ thị (trực quan hóa, tăng tính khách quan xác thực).',
+        'Gợi ý 2 (Dàn ý): Tránh viết "đẹp mắt, sinh động"; thay bằng "so sánh trực quan mức độ suy giảm trí nhớ, củng cố tính thuyết phục".',
+      ],
+      solution: `- **Nhan đề:** Khái quát trực tiếp đề tài (*giấc ngủ và trí nhớ học sinh*) và thể hiện mục đích **khuyến nghị khoa học** ngay từ đầu văn bản.
+- **Đồ thị cột:** **Trực quan hóa** số liệu thống kê, giúp người đọc dễ dàng so sánh mức độ suy giảm trí nhớ theo giờ thức khuya, đồng thời **tăng tính khách quan và độ tin cậy** cho lời khuyên bảo vệ sức khỏe.`,
+    },
+  ],
   mindMap: {
     nodes: [
       { id: 'root', label: 'Truyền kì, Trinh thám & VB Thông tin', level: 0, x: 300, y: 20 },

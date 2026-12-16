@@ -98,76 +98,8 @@ export const QUICK_QUIZ_SETS = [
     ],
   },
   {
-    id: 'anh-dk',
-    title: 'Bộ 2: Tiếng Anh Điều kiện (Chống điểm liệt)',
-    subtitle: 'Ngữ âm, trọng âm & ngữ pháp cốt lõi giữ chắc ngưỡng an toàn ≥ 4.0 – 8.0+ KHTN / Sở HN',
-    badge: 'Tiếng Anh · 6 câu',
-    questions: [
-      {
-        id: 'aq1',
-        type: 'mcq',
-        prompt:
-          'Choose the word whose underlined part is pronounced differently: A. watch**ed**  B. laugh**ed**  C. decid**ed**  D. wash**ed**',
-        options: ['watched', 'laughed', 'decided', 'washed'],
-        answer: 2,
-        explanation:
-          'Đuôi `-ed` sau âm `/d/` hoặc `/t/` được phát âm là `/ɪd/` (`decided`). Các từ còn lại (`watched`, `laughed`, `washed`) kết thúc bằng âm vô thanh nên đọc là `/t/`.',
-      },
-      {
-        id: 'aq2',
-        type: 'mcq',
-        prompt:
-          'Choose the word that has a different stress pattern: A. `environment`  B. `pollution`  C. `celebrate`  D. `traditional`',
-        options: ['environment', 'pollution', 'celebrate', 'traditional'],
-        answer: 2,
-        explanation:
-          '`celebrate` nhấn âm 1 (`/ˈsel.ɪ.breɪt/`), trong khi `environment`, `pollution`, `traditional` đều nhấn âm 2.',
-      },
-      {
-        id: 'aq3',
-        type: 'mcq',
-        prompt:
-          'If Minh ______ harder for the entrance exam, he would feel much more confident now.',
-        options: ['studied', 'studies', 'had studied', 'will study'],
-        answer: 0,
-        explanation:
-          'Mệnh đề chính dùng `would feel` (câu điều kiện loại 2 diễn tả giả định trái với hiện tại), nên mệnh đề `If` chia quá khứ đơn: `studied`.',
-      },
-      {
-        id: 'aq4',
-        type: 'mcq',
-        prompt:
-          'The Geometry Studio app, ______ helps students drag points dynamically, was built in React.',
-        options: ['that', 'who', 'which', 'whose'],
-        answer: 2,
-        explanation:
-          'Sau dấu phẩy (mệnh đề quan hệ không xác định) chỉ vật không được dùng `that`, phải dùng `which`.',
-      },
-      {
-        id: 'aq5',
-        type: 'mcq',
-        prompt:
-          'A new library ______ in our school neighborhood next month.',
-        options: ['will build', 'is built', 'will be built', 'has been built'],
-        answer: 2,
-        explanation:
-          'Chủ ngữ `A new library` chịu tác động (câu bị động) + dấu hiệu tương lai `next month` → `will be built`.',
-      },
-      {
-        id: 'aq6',
-        type: 'mcq',
-        prompt:
-          'Lan suggested ______ a mind map before solving difficult geometry problems.',
-        options: ['to draw', 'drawing', 'draw', 'drew'],
-        answer: 1,
-        explanation:
-          'Cấu trúc `suggest + V-ing` (gợi ý cùng làm gì) → `drawing`.',
-      },
-    ],
-  },
-  {
     id: 'toan-so',
-    title: 'Bộ 3: Toán thực tế & Thống kê – Xác suất',
+    title: 'Bộ 2: Toán thực tế & Thống kê – Xác suất',
     subtitle: 'Theo ma trận mới Sở GD&ĐT Hà Nội (GDPT 2018) — Kết hợp trắc nghiệm & điền đáp số',
     badge: 'Toán Sở HN · 6 câu',
     questions: [

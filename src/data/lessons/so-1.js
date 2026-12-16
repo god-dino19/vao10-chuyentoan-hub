@@ -1,7 +1,7 @@
 export default {
   id: 'so-1',
   title: 'Thống kê ghép nhóm, Tần số tương đối & Biểu đồ hình quạt tròn',
-  part: 2,
+  part: 1,
   subject: 'Toán Sở HN',
   level: 'Nền tảng',
   examWeight: '0.75 điểm (Câu I.1 Đề Sở Hà Nội)',
@@ -13,6 +13,57 @@ export default {
     subtitle: 'Quan sát cách quy đổi tỉ lệ phần trăm sang góc ở tâm và cách phân nhóm đầu mút',
     caption: 'Mẹo nhớ nhanh: 1% ứng với 3,6° trên hình tròn 360°; đầu mút bên trái [ nhận, đầu mút bên phải ) loại.',
   },
+  summary30s: {
+    targetQuestion: 'Câu I.1 (Đề Toán Sở GD&ĐT Hà Nội)',
+    points: '0,75 điểm',
+    coreIdea: 'Lấy tần số nhóm chia cỡ mẫu nhân 100% để ra $f_i$; nửa khoảng $[a; b)$ nhận đầu trái $a$, loại đầu phải $b$.',
+  },
+  symbolGlossary: [
+    {
+      symbol: '$n_i$ (Tần số)',
+      meaning: 'Số lần xuất hiện (hoặc số lượng học sinh/sản phẩm) nằm trong nhóm thứ $i$.',
+      tinyExample: 'Nhóm $[4; 8)$ có $12$ bạn $\\implies n_i = 12$.',
+    },
+    {
+      symbol: '$f_i$ (Tần số tương đối)',
+      meaning: 'Tỉ lệ phần trăm của nhóm thứ $i$ so với tổng cỡ mẫu $N$: $f_i = \\frac{n_i}{N} \\cdot 100\\%$.',
+      tinyExample: 'Lớp có $N = 40$ bạn, nhóm có $10$ bạn $\\implies f_i = \\frac{10}{40} \\cdot 100\\% = 25\\%$.',
+    },
+    {
+      symbol: '$[a; b)$ (Nửa khoảng)',
+      meaning: 'Tập các số $x$ thỏa mãn $a \\le x < b$: ngoặc vuông $[$ **nhận** $a$, ngoặc tròn $)$ **loại** $b$.',
+      tinyExample: 'Số $50$ thuộc nhóm $[50; 60)$, không thuộc $[40; 50)$.',
+    },
+    {
+      symbol: '$\\alpha_i$ (Góc ở tâm quạt tròn)',
+      meaning: 'Số đo góc miếng quạt biểu diễn nhóm $i$ trên hình tròn $360^\\circ$: $\\alpha_i = f_i \\cdot 360^\\circ$.',
+      tinyExample: '$f_i = 25\\% \\implies \\alpha_i = 25\\% \\cdot 360^\\circ = 90^\\circ$.',
+    },
+  ],
+  labPrompt: 'Kéo thanh trượt tỉ lệ % trong sơ đồ quạt tròn trên để thấy góc ở tâm đổi theo quy tắc $1\\% = 3,6^\\circ$ và thử đặt giá trị ngay biên $50$ vào hai nhóm.',
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1 — Siêu dễ)',
+    statement: 'Khảo sát $20$ học sinh về số giờ đọc sách/tuần, nhóm $[2; 4)$ có $5$ học sinh. Tính tần số tương đối $f$ và góc ở tâm $\\alpha$ của nhóm này.',
+    steps: [
+      'Bước 1: Đọc dữ liệu đề cho: tần số $n = 5$, tổng cỡ mẫu $N = 20$.',
+      'Bước 2: Tính tần số tương đối: $f = \\frac{5}{20} \\cdot 100\\% = 25\\%$.',
+      'Bước 3: Đổi sang góc ở tâm biểu đồ quạt tròn: $\\alpha = 25\\% \\cdot 360^\\circ = 90^\\circ$.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Viết nhóm nhiều học sinh nhất là *"từ $8$ đến $12$ giờ"* hoặc $[8; 12]$.',
+      right: 'Ghi đúng ký hiệu nửa khoảng $[8; 12)$ vì giá trị $12$ không thuộc nhóm này.',
+    },
+    {
+      wrong: 'Viết $f = \\frac{75}{300} = 25$ (quên ký hiệu $\\%$) hoặc viết $f = 13,33\\%$ khi kết quả lẻ vô hạn.',
+      right: 'Viết đủ ký hiệu $\\%$: $f = 25\\%$; nếu lẻ vô hạn phải dùng dấu $\\approx$: $f \\approx 13,33\\%$.',
+    },
+    {
+      wrong: 'Tính tỉ lệ % tăng bằng $\\frac{\\text{Mới} - \\text{Cũ}}{\\text{Mới}} \\cdot 100\\%$.',
+      right: 'Luôn chia cho **mốc gốc (Cũ)**: $\\frac{\\text{Mới} - \\text{Cũ}}{\\text{Cũ}} \\cdot 100\\%$.',
+    },
+  ],
   quickQuiz: {
     title: 'Phản xạ nhanh 1-chạm: Thống kê & Biểu đồ',
     subtitle: 'Kiểm tra công thức tần số tương đối, góc ở tâm và bẫy nửa khoảng ghép nhóm',
@@ -103,6 +154,16 @@ $$N = 17 + 72 + 94 + 75 + 42 = 300.$$
 - Tần số tương đối của nhóm $[12; 16)$ là:
 $$f = \\frac{75}{300} \\cdot 100\\% = 25\\%.$$
 - **Kết luận:** Nhóm $[12; 16)$ có tần số là $75$ và tần số tương đối là $25\\%$.`,
+      whyBox: [
+        {
+          step: 'Bước 1: Cộng kiểm tra lại toàn bộ tần số ra $N = 300$',
+          reason: 'Đề đã cho sẵn $300$ học sinh, nhưng cộng nhẩm lại giúp phát hiện ngay nếu đọc nhầm một cột. Bấm Casio `17+72+94+75+42=` để chắc chắn khớp $300$.',
+        },
+        {
+          step: 'Bước 2: Nhân thêm $100\\%$ khi tính $f$',
+          reason: 'Nếu chỉ lấy $75 : 300 = 0,25$ thì đó là dạng thập phân, phải nhân $100\\%$ để ra $25\\%$ đúng yêu cầu barem.',
+        },
+      ],
     },
     {
       id: 'so1-ex2',
@@ -120,6 +181,12 @@ Xác định tần số và tần số tương đối của nhóm $[150; 155)$.`
 - Tần số tương đối của nhóm $[150; 155)$ là:
 $$f = \\frac{14}{50} \\cdot 100\\% = 28\\%.$$
 - **Kết luận:** Nhóm $[150; 155)$ có tần số là $14$ và tần số tương đối là $28\\%$.`,
+      whyBox: [
+        {
+          step: 'Mẹo nhẩm nhanh với mẫu $N = 50$',
+          reason: 'Vì $100 : 50 = 2$, nên với $N = 50$ ta chỉ cần lấy tần số nhân $2$ ($14 \\times 2 = 28\\%$) để kiểm tra kết quả bấm máy trong 2 giây.',
+        },
+      ],
     },
     {
       id: 'so1-ex3',
@@ -154,6 +221,12 @@ Ta có bảng tần số (tổng kiểm tra $150 + 125 + 50 + 175 = 500$):
 - Linh: $35\\% \\cdot 360^\\circ = 126^\\circ$.
 
 *(Kiểm tra tổng: $108^\\circ + 90^\\circ + 36^\\circ + 126^\\circ = 360^\\circ$ — chính xác tuyệt đối).*`,
+      whyBox: [
+        {
+          step: 'Tại sao luôn cộng kiểm tra tổng $500$ và tổng $360^\\circ$?',
+          reason: 'Trong phòng thi rất dễ gõ nhầm $10\\%$ thành $0,01$ trên Casio. Bước cộng lại tổng tần số $= 500$ và tổng góc $= 360^\\circ$ là chốt chặn chống sai số 100%.',
+        },
+      ],
     },
   ],
   exercises: [
@@ -162,16 +235,26 @@ Ta có bảng tần số (tổng kiểm tra $150 + 125 + 50 + 175 = 500$):
       title: 'Bài 1',
       source: 'Khảo sát THCS Cầu Giấy A 2026–2027 (Mở rộng)',
       statement: `Trên biểu đồ đoạn thẳng về sản lượng hàng hóa của một địa phương, Quý I đạt $195,8$ nghìn tỷ đồng và Quý III đạt $245,1$ nghìn tỷ đồng. Tính mức tăng tuyệt đối và tỉ lệ phần trăm tăng của Quý III so với Quý I (làm tròn đến hàng phần trăm).`,
-      hint: `Lấy $\\Delta = 245,1 - 195,8$ rồi chia cho mốc gốc Quý I ($195,8$) và nhân $100\\%$, nhớ dùng dấu $\\approx$.`,
-      answer: `Mức tăng tuyệt đối là $49,3$ nghìn tỷ đồng; tỉ lệ phần trăm tăng là $\\frac{49,3}{195,8} \\cdot 100\\% \\approx 25,18\\%$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Mức tăng tuyệt đối là hiệu $\\text{Quý III} - \\text{Quý I}$.',
+        'Gợi ý 2 (Nút thắt): Tỉ lệ % tăng so với Quý I phải lấy mức tăng chia cho **mốc gốc Quý I ($195,8$)** rồi nhân $100\\%$, nhớ dùng dấu $\\approx$.',
+      ],
+      solution: `- Mức tăng tuyệt đối: $245,1 - 195,8 = 49,3$ (nghìn tỷ đồng).
+- Tỉ lệ phần trăm tăng của Quý III so với Quý I là:
+$$\\frac{49,3}{195,8} \\cdot 100\\% \\approx 25,18\\%.$$`,
     },
     {
       id: 'so1-bt2',
       title: 'Bài 2',
       source: 'Ôn thi vào 10 Sở Hà Nội',
       statement: `Khảo sát điểm kiểm tra Toán của $60$ học sinh lớp 9, nhóm điểm $[8; 9)$ có $10$ học sinh và nhóm $[9; 10]$ có $8$ học sinh. Tính tần số tương đối của hai nhóm này (làm tròn đến hàng phần trăm) và góc ở tâm tương ứng của nhóm $[8; 9)$ trên biểu đồ hình quạt tròn.`,
-      hint: `Dùng $f = \\frac{n}{60} \\cdot 100\\%$ với dấu $\\approx$, còn góc ở tâm tính từ phân số gốc $\\frac{10}{60} \\cdot 360^\\circ$ để không bị sai số làm tròn dây chuyền.`,
-      answer: `Nhóm $[8; 9)$: $f \\approx 16,67\\%$, góc ở tâm $\\alpha = 60^\\circ$. Nhóm $[9; 10]$: $f \\approx 13,33\\%$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Dùng công thức $f = \\frac{n}{60} \\cdot 100\\%$ cho từng nhóm.',
+        'Gợi ý 2 (Nút thắt): Khi tính góc ở tâm của $[8; 9)$, hãy lấy phân số gốc $\\frac{10}{60} \\cdot 360^\\circ$ thay vì lấy số đã làm tròn $16,67\\%$ để tránh sai số dây chuyền.',
+      ],
+      solution: `- Tần số tương đối nhóm $[8; 9)$: $f_1 = \\frac{10}{60} \\cdot 100\\% \\approx 16,67\\%$.
+- Tần số tương đối nhóm $[9; 10]$: $f_2 = \\frac{8}{60} \\cdot 100\\% \\approx 13,33\\%$.
+- Góc ở tâm của nhóm $[8; 9)$ là: $\\alpha_1 = \\frac{10}{60} \\cdot 360^\\circ = 60^\\circ$.`,
     },
   ],
   mindMap: {

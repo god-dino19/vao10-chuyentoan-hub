@@ -1,7 +1,7 @@
 export default {
   id: 'so-17',
   title: 'Tối ưu hình học thực tế (AM-GM, Hằng đẳng thức) & Cầu nối BĐT Vòng 1 KHTN',
-  part: 2,
+  part: 1,
   subject: 'Toán Sở HN',
   level: 'Phân loại 8–10',
   examWeight: '0.5 điểm (Câu V Sở HN) & 1.0 điểm (Câu II.2 Vòng 1 KHTN)',
@@ -13,6 +13,46 @@ export default {
     subtitle: 'Bật/tắt đường cao MH = √(36 − x²)/2 để thấy cách lập hàm thể tích V(x) từ tấm bạt 10m × 6m',
     caption: 'Bí kíp AM-GM không cần đạo hàm: V = (5/2)√(x²(36 − x²)) ≤ (5/2) · [x² + (36 − x²)]/2 = 45 m³!',
   },
+  summary30s: {
+    targetQuestion: 'Câu V (Đề Sở HN) & Câu II.2 (Vòng 1 KHTN)',
+    points: '0,5 – 1,0 điểm',
+    coreIdea: 'Không cần đạo hàm: dùng **AM-GM 2 số** khi tổng/tích không đổi, hoặc **xét hiệu tách nhân tử lớp 8** $S - S_0 = \\frac{p(x-x_0)^2(x+2x_0)}{x} \\ge 0$ sau khi soi điểm rơi bằng Casio `TABLE`.',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Xét hiệu tách nhân tử $S - S_0 \\ge 0$',
+      meaning: 'Thay vì dùng AM-GM 3 số (vốn cần chứng minh phụ ở kỳ thi Sở HN), ta đoán giá trị nhỏ nhất $S_0$ bằng Casio `TABLE`, rồi quy đồng $S - S_0$ để phân tích tử có chứa bình phương $(x - x_0)^2 \\ge 0$.',
+      tinyExample: '$S(x) = 2x^2 + \\frac{108}{x}$ có $\\min = 54$ tại $x = 3 \\implies S - 54 = \\frac{2(x-3)^2(x+6)}{x} \\ge 0$.',
+    },
+    {
+      symbol: 'Bất đẳng thức Mincopxki (2 căn)',
+      meaning: '$\\sqrt{x^2 + a^2} + \\sqrt{(d - x)^2 + b^2} \\ge \\sqrt{d^2 + (a + b)^2}$, dấu "$=$" khi $x = \\frac{ad}{a + b}$.',
+      tinyExample: 'Chính là tổng độ dài hai đoạn nối bờ sông ngắn nhất khi đi thẳng qua điểm đối xứng.',
+    },
+  ],
+  labPrompt: 'Bật đường cao $MH = \\frac{\\sqrt{36-x^2}}{2}$ trên mô hình chiếc lều lăng trụ để thấy cạnh đáy $x$ bị chặn trong $0 < x < 6$ và cách tối ưu $x^2(36 - x^2)$.',
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1 — Xét hiệu tách nhân tử thay cho AM-GM 3 số)',
+    statement: 'Tìm giá trị nhỏ nhất của $T(x) = x^2 + \\frac{16}{x}$ với $x > 0$ (không dùng AM-GM 3 số).',
+    steps: [
+      'Bước 1: Dùng Casio `TABLE` quét $T(x)$ thấy điểm thấp nhất tại $x = 2$, giá trị $T(2) = 4 + 8 = 12$.',
+      'Bước 2: Xét hiệu $T(x) - 12 = \\frac{x^3 - 12x + 16}{x}$. Vì $x = 2$ là nghiệm kép nên tử chia hết cho $(x - 2)^2$: $x^3 - 12x + 16 = (x - 2)^2(x + 4)$.',
+      'Bước 3: Vì $x > 0$ nên $(x - 2)^2 \\ge 0$ và $x + 4 > 0 \\implies T(x) - 12 \\ge 0 \\iff T(x) \\ge 12$. Dấu "$=$" tại $x = 2$.',
+    ],
+  },
+  mustProveBox: [
+    '**Thi Sở GD&ĐT Hà Nội:** Nếu dùng **AM-GM 3 số** ($a+b+c \\ge 3\\sqrt[3]{abc}$) hoặc **BĐT Mincopxki**, bắt buộc phải chứng minh phụ lại từ hằng đẳng thức lớp 8 hoặc vẽ hình đối xứng. Cách an toàn tuyệt đối là **xét hiệu tách bình phương $(x - x_0)^2 \\ge 0$**.',
+  ],
+  mistakeCompare: [
+    {
+      wrong: 'Áp dụng ngay AM-GM 3 số cho $2x^2 + \\frac{54}{x} + \\frac{54}{x} \\ge 3\\sqrt[3]{\\dots} = 54$ mà không chứng minh phụ.',
+      right: 'Xét hiệu $S - 54 = \\frac{2(x-3)^2(x+6)}{x} \\ge 0$ — chỉ dùng hằng đẳng thức lớp 8, ăn trọn $0,5/0,5$ điểm.',
+    },
+    {
+      wrong: 'Trong bài chiếc lều, đặt điều kiện chung chung $x > 0$.',
+      right: 'Áp dụng bất đẳng thức tam giác cho $\\triangle AMD$ cạnh bên $3, 3$: $0 < x < 6$.',
+    },
+  ],
   quickQuiz: {
     title: 'Phản xạ nhanh 1-chạm: Công cụ Tối ưu Đại số không cần đạo hàm',
     subtitle: 'Chọn đúng công cụ xử lý bể nước không nắp, chiếc lều lăng trụ và đường ống ven sông',
@@ -40,6 +80,13 @@ export default {
         ],
         correctIndex: 0,
         explanation: 'Bất đẳng thức Mincopxki (hoặc vẽ điểm đối xứng qua bờ sông tạo đường gấp khúc ngắn nhất) cho ngay giá trị nhỏ nhất $\\sqrt{d^2 + (a+b)^2}$ tại $x = \\frac{ad}{a+b}$.',
+      },
+      {
+        id: 'so17-q3',
+        prompt: 'Trong bài chiếc lều lăng trụ đứng tam giác có hai cạnh bên $MA = MD = 3\\text{ m}$ và cạnh đáy $AD = x\\text{ (m)}$, điều kiện chặt của $x$ là gì?',
+        options: ['$x > 0$', '$0 < x < 3$', '$0 < x < 6$', '$x \\ge 3$'],
+        correctIndex: 2,
+        explanation: 'Theo bất đẳng thức tam giác: $AD < MA + MD = 3 + 3 = 6$, nên $0 < x < 6$.',
       },
     ],
   },
@@ -88,6 +135,12 @@ $$V = S_{\\triangle AMD} \\cdot 10 = \\frac{5}{2}\\sqrt{x^2(36 - x^2)}\\text{ (m
 $$\\sqrt{x^2(36 - x^2)} \\le \\frac{x^2 + (36 - x^2)}{2} = 18 \\implies V \\le \\frac{5}{2} \\cdot 18 = 45\\text{ (m}^3\\text{)}.$$
 - Dấu "$=$" xảy ra khi $x^2 = 36 - x^2 \\iff x^2 = 18 \\iff x = 3\\sqrt{2}$ (thỏa mãn $0 < 3\\sqrt{2} < 6$).
 - **Kết luận:** Vậy $x = 3\\sqrt{2}\\text{ m}$ thì thể tích không gian trong lều đạt lớn nhất bằng $45\\text{ m}^3$.`,
+      whyBox: [
+        {
+          step: 'Tại sao lại đưa $x$ vào trong căn thành $\\sqrt{x^2(36 - x^2)}$?',
+          reason: 'Vì tổng của $x^2$ và $(36 - x^2)$ bằng đúng hằng số $36$! Đưa vào trong căn lập tức nhìn thấy tích của hai số có **tổng không đổi** $\\implies$ dùng ngay AM-GM 2 số rất ngắn gọn.',
+        },
+      ],
     },
     {
       id: 'so17-ex2',
@@ -103,6 +156,12 @@ $$S - 54 = 2x^2 + \\frac{108}{x} - 54 = \\frac{2x^3 - 54x + 108}{x} = \\frac{2(x
 - Vì $x > 0$ nên $(x - 3)^2 \\ge 0$ và $x + 6 > 0$, suy ra $S - 54 \\ge 0 \\iff S \\ge 54$.
 - Dấu "$=$" xảy ra khi và chỉ khi $x = 3$ (thỏa mãn $x > 0$).
 - **Kết luận:** Để diện tích cần xây nhỏ nhất ($54\\text{ m}^2$) thì $x = 3\\text{ m}$.`,
+      whyBox: [
+        {
+          step: 'Làm sao tìm được số $54$ và nhân tử $(x-3)^2(x+6)$?',
+          reason: 'Trên Casio bấm `TABLE` (`MENU 8` / `HOME -> Table`) nhập `2X^2 + 108/X`, quét `Start = 1, End = 6, Step = 0.5` thấy ngay đáy nhỏ nhất là `54` tại `X = 3`. Sau đó lấy $S - 54 = \\frac{2(x^3 - 27x + 54)}{x}$, chia đa thức cho $(x-3)^2 = x^2 - 6x + 9$ ra đúng $(x + 6)$!',
+        },
+      ],
     },
     {
       id: 'so17-ex3',
@@ -122,16 +181,44 @@ $$\\sqrt{x^2 + 2y^2 + xy} + \\sqrt{y^2 + 2z^2 + yz} + \\sqrt{z^2 + 2x^2 + zx} \\
 $$M \\le \\frac{x + y + z}{2(x + y + z)} = \\frac{1}{2}.$$
 - Dấu "$=$" xảy ra khi và chỉ khi $x = y = z > 0$.
 - **Kết luận:** Giá trị lớn nhất của $M$ là $\\frac{1}{2}$.`,
+      whyBox: [
+        {
+          step: 'Tại sao tách $16(x^2 + 2y^2 + xy)$ thành $(3x + 5y)^2 + 7(x - y)^2$?',
+          reason: 'Tại điểm rơi $x = y$, căn $\\sqrt{x^2+2y^2+xy} = 2x$. Ta tìm biểu thức bậc nhất $ax + by$ sao cho đạo hàm/tiếp xúc khớp tỉ lệ $x = y$: lấy $4\\sqrt{x^2+2y^2+xy} \\ge 3x + 5y$ (tỉ lệ hệ số $3:5$ giúp phần dư bình phương hết thành $7(x-y)^2 \\ge 0$).',
+        },
+      ],
     },
   ],
   exercises: [
     {
       id: 'so17-bt1',
-      title: 'Bài 1',
-      source: 'Luyện BĐT Mincopxki – Đường ống ven sông',
+      title: 'Bài 1 (Đường ống ven sông)',
+      source: 'Luyện BĐT Mincopxki',
       statement: `Tìm giá trị nhỏ nhất của biểu thức $L = \\sqrt{x^2 + 9} + \\sqrt{(8 - x)^2 + 25}$ với $0 \\le x \\le 8$.`,
-      hint: `Áp dụng BĐT Mincopxki với $a = 3, b = 5, d = 8$: $L \\ge \\sqrt{8^2 + (3 + 5)^2}$.`,
-      answer: `$\\min L = \\sqrt{64 + 64} = 8\\sqrt{2}$ tại $x = \\frac{3 \\cdot 8}{3 + 5} = 3$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Nhận diện dạng $\\sqrt{x^2 + 3^2} + \\sqrt{(8 - x)^2 + 5^2}$ — có thể dựng hai tam giác vuông hoặc dùng Mincopxki.',
+        'Gợi ý 2 (Nút thắt): Áp dụng BĐT Mincopxki với $a = 3, b = 5, d = 8$: $L \\ge \\sqrt{8^2 + (3 + 5)^2} = 8\\sqrt{2}$; dấu "$=$" khi $\\frac{x}{3} = \\frac{8 - x}{5}$.',
+      ],
+      solution: `- Áp dụng BĐT Mincopxki (hoặc hình học đường gấp khúc):
+$$L = \\sqrt{x^2 + 3^2} + \\sqrt{(8 - x)^2 + 5^2} \\ge \\sqrt{(x + 8 - x)^2 + (3 + 5)^2} = \\sqrt{64 + 64} = 8\\sqrt{2}.$$
+- Dấu "$=$" xảy ra khi $\\frac{x}{3} = \\frac{8 - x}{5} \\iff 5x = 24 - 3x \\iff x = 3$ (TMĐK $0 \\le 3 \\le 8$).
+- Vậy $\\min L = 8\\sqrt{2}$ tại $x = 3$.`,
+    },
+    {
+      id: 'so17-bt2',
+      title: 'Bài 2 (Bể chứa có chi phí thành & đáy)',
+      source: 'Ôn thi Câu V Sở Hà Nội',
+      statement: `Một bể chứa nước hình hộp chữ nhật không nắp có đáy là hình vuông cạnh $x$ (m, $x > 0$) và thể tích $32\\text{ m}^3$. Tìm $x$ để tổng diện tích xây bể (gồm $4$ mặt xung quanh và $1$ mặt đáy) là nhỏ nhất.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Diện tích đáy là $x^2$, suy ra chiều cao $h = \\frac{32}{x^2}$.',
+        'Gợi ý 2 (Nút thắt): Lập hàm $S(x) = x^2 + 4x \\cdot \\frac{32}{x^2} = x^2 + \\frac{128}{x}$. Soi Casio `TABLE` thấy điểm rơi $x = 4$, xét hiệu $S(x) - 48$.',
+      ],
+      solution: `- Điều kiện: $x > 0$. Chiều cao bể là $h = \\frac{32}{x^2}$ (m).
+- Tổng diện tích cần xây: $S(x) = x^2 + 4xh = x^2 + \\frac{128}{x}$.
+- Xét hiệu $S(x) - 48$:
+$$S(x) - 48 = x^2 + \\frac{128}{x} - 48 = \\frac{x^3 - 48x + 128}{x} = \\frac{(x - 4)^2(x + 8)}{x}.$$
+- Vì $x > 0$ nên $(x - 4)^2 \\ge 0$ và $x + 8 > 0 \\implies S(x) \\ge 48$.
+- Dấu "$=$" khi $x = 4$ (TMĐK). Vậy $x = 4\\text{ m}$ thì diện tích xây nhỏ nhất bằng $48\\text{ m}^2$.`,
     },
   ],
   mindMap: {

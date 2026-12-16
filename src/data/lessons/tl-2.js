@@ -6,7 +6,41 @@ export default {
   level: 'Nền tảng',
   examWeight: 'Kiểm chứng tức thì Câu II, Câu III & Soi điểm rơi Câu V',
   estimatedTime: '15 phút',
-  isPlaceholder: false,
+  summary30s: {
+    examTarget: 'Kiểm chứng tức thì Câu II, Câu III, soi điểm rơi Câu V & nghiệm liên hợp Chuyên',
+    coreIdea: 'Dùng Casio làm "giám khảo chấm nháp": CALC tại $x = 2,345$ bắt lỗi rút gọn căn trong 10 giây; TABLE chỉ $f(x)$ (45 hàng trên 880BTG) soi điểm rơi Câu V và nghiệm nguyên; SOLVE dò nghiệm vô tỉ để nhân liên hợp.',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'CALC (fx-580: phím CALC | fx-880: TOOLS → CALC)',
+      meaning: 'Thay một giá trị số lẻ (như $x = 2,345$) vào biểu thức để tính ngay giá trị, giúp kiểm tra 2 biểu thức có bằng nhau không.',
+      example: 'Nhập `(Đề) - (Rút gọn)`, CALC $x = 2,345$: ra $0$ (hoặc $10^{-11}$) là rút gọn đúng.',
+    },
+    {
+      symbol: 'TABLE chỉ $f(x)$',
+      meaning: 'Chế độ lập bảng giá trị cho 1 hàm số; trên fx-880BTG tắt $g(x)$ giúp mở rộng từ $30$ lên $45$ hàng.',
+      example: 'Quét $f(x) = x + \\frac{600}{x}$ từ $15$ đến $35$ (Step $1$) thấy ngay đáy $49$ tại $x=24, 25$.',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Bắt lỗi sai dấu rút gọn căn trong 10 giây',
+    statement: 'Bạn rút gọn $P = \\frac{\\sqrt{x} + 1}{\\sqrt{x} - 1} - \\frac{2}{\\sqrt{x} - 1}$ thành $P_{\\text{nháp}} = \\frac{\\sqrt{x} + 1}{\\sqrt{x} - 1}$ (bị sai dấu). Cách kiểm tra bằng Casio?',
+    steps: [
+      'Nhập `(Đề) - (Nháp)` vào máy tính.',
+      'Bấm **CALC**, nhập $x = 2,345$ (thuộc ĐKXĐ $x \\ge 0, x \\neq 1$) rồi bấm `=` / `EXE`.',
+      'Máy trả về khác $0$ ($-\\frac{2}{\\sqrt{2,345}-1} \\approx -3,76 \\neq 0$) $\\implies$ phát hiện ngay sai dấu và sửa thành $\\frac{\\sqrt{x} - 1}{\\sqrt{x} - 1} = 1$!',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Thử CALC tại $x = 0$ hoặc $x = 1$ khi kiểm tra rút gọn biểu thức (dễ trùng hợp ngẫu nhiên dù sai dấu).',
+      right: 'Luôn thử bằng số thập phân lẻ dương thuộc ĐKXĐ như $x = 2,345$ hoặc $x = 3,141$.',
+    },
+    {
+      wrong: 'Chép thẳng nghiệm từ máy tính Casio vào bài thi tự luận mà không trình bày phép biến đổi tay.',
+      right: 'Chỉ dùng Casio để soi trước đáp số và kiểm chứng; mọi bước biến đổi (tách nhân tử, nhân liên hợp, AM-GM) phải viết đủ.',
+    },
+  ],
   quickQuiz: {
     title: 'Phản xạ nhanh 1-chạm: Kỹ thuật kiểm chứng Casio',
     subtitle: 'Chọn thao tác Casio đúng để bắt lỗi sai dấu tức thì trong phòng thi',
@@ -34,6 +68,18 @@ export default {
         ],
         correctIndex: 1,
         explanation: 'Trên fx-880BTG, chế độ chỉ $f(x)$ hỗ trợ tối đa $45$ hàng (còn để cả $f(x)/g(x)$ chỉ được $30$ hàng). Nhờ đó ta quét được từ $x = 0$ đến $x = 44$ với `Step = 1` chỉ trong 1 lần bấm!',
+      },
+      {
+        id: 'tl2-q3',
+        prompt: 'Khi giải phương trình vô tỉ nhân liên hợp ở Chuyên KHTN (như $\\sqrt{x^2+3x+3} + \\sqrt{x^2-x+1} = \\dots$), chức năng nào của Casio giúp tìm nhanh nghiệm $x_0$ trong 10 giây?',
+        options: [
+          'Chức năng Complex (số phức)',
+          'Chức năng SOLVE (`SHIFT + CALC` trên fx-580VN X; `HOME → Equation → Solver` trên fx-880BTG)',
+          'Chức năng Matrix (ma trận)',
+          'Chức năng Statistics (thống kê)',
+        ],
+        correctIndex: 1,
+        explanation: 'SOLVE tìm nhanh nghiệm gần đúng $x_0$: nếu ra số đẹp ($0, 1, 2$) thì trừ hằng số; nếu ra số vô tỉ ($0,618...$) thì thử $x_1 + x_2, x_1 x_2$ để tìm nhân tử bậc 2.',
       },
     ],
   },
@@ -77,9 +123,40 @@ export default {
   - $x = 26 \\implies f(26) \\approx 49,077$
 - Lập tức nhận ra giá trị nhỏ nhất trên $\\mathbb{N}^*$ là **$49$**, đạt tại $x = 24$ và $x = 25$. Từ đó viết ngay phép tách tự luận:
 $$x + \\frac{600}{x} - 49 = \\frac{x^2 - 49x + 600}{x} = \\frac{(x - 24)(x - 25)}{x} \\ge 0.$$`,
+      whyBox:
+        'Tại sao không viết thẳng AM-GM $x + \\frac{600}{x} \\ge 2\\sqrt{600} \\approx 48,99$? Vì $x \\in \\mathbb{N}^*$ không thể nhận giá trị vô tỉ $\\sqrt{600} \\approx 24,49$! Dùng TABLE quét `Step = 1` tìm ngay hai số nguyên kẹp hai bên là $24$ và $25$ cùng cho đáy $49$, từ đó tách nhân tử $(x-24)(x-25) \\ge 0$ ăn trọn điểm tuyệt đối.',
     },
   ],
-  exercises: [],
+  exercises: [
+    {
+      id: 'tl2-bt1',
+      title: 'Bài 1 (Dò nghiệm PT bậc 2 & lưu biến A, B kiểm tra Viète)',
+      source: 'Thực hành Câu III Sở Hà Nội',
+      statement: `Cho phương trình $x^2 - 4x + 1 = 0$ có hai nghiệm $x_1, x_2$. Mô tả thao tác bấm Casio fx-580VN X (hoặc fx-880BTG) để tính nhanh giá trị kiểm chứng $Q = x_1^3 + x_2^3$.`,
+      hints: [
+        'Gợi ý 1: Giải PT bậc 2 (`MENU 9 → 2 → 2` trên 580; `HOME → Equation → Polynomial` trên 880).',
+        'Gợi ý 2: Lưu $x_1$ vào biến `A` (`STO A`), $x_2$ vào biến `B` (`STO B`), quay về Calculate tính `A^3 + B^3`.',
+      ],
+      solution: `**Các bước thao tác chuẩn:**
+1. **Giải PT bậc 2:** Vào **Polynomial** bậc 2, nhập **1**, **-4**, **1** $\\implies$ máy ra $x_1 = 2 + \\sqrt{3}$ và $x_2 = 2 - \\sqrt{3}$.
+2. **Lưu vào biến nhớ:** Bấm **STO → A** (hoặc trên 880BTG chọn gán biến **A**), chuyển sang $x_2$ bấm **STO → B**.
+3. **Kiểm chứng biểu thức:** Quay lại **Calculate**, nhập **A³ + B³** $\\implies$ máy trả về đúng **$52$** (khớp với giải tay $S^3 - 3PS = 4^3 - 3\\cdot 1\\cdot 4 = 52$).`,
+    },
+    {
+      id: 'tl2-bt2',
+      title: 'Bài 2 (Soi nghiệm liên hợp bằng SOLVE trên Casio)',
+      source: 'Thực hành Câu 1 Chuyên KHTN',
+      statement: `Cho phương trình $\\sqrt{3x + 1} - \\sqrt{x + 4} = 2x - 1$. Hãy mô tả cách bấm **SOLVE** trên fx-580VN X và fx-880BTG để tìm nghiệm $x_0$ trước khi nhân liên hợp.`,
+      hints: [
+        'Gợi ý 1: Chuyển hết sang một vế: $\\sqrt{3x+1} - \\sqrt{x+4} - (2x - 1) = 0$.',
+        'Gợi ý 2: Nhập giá trị khởi tạo `x = 1` (hoặc `0`) rồi bấm `=` / `EXE`.',
+      ],
+      solution: `**Thao tác SOLVE:**
+- **fx-580VN X:** Ở chế độ **Calculate** (**MENU 1**), nhập **√(3X+1) - √(X+4) - (2X-1)**, bấm **SHIFT + CALC** (SOLVE), nhập **0** rồi bấm **=** $\\implies$ ra **X = 0** (hoặc thử thêm khởi tạo **X = 5** để kiểm tra có nghiệm khác không).
+- **fx-880BTG:** Vào **HOME → Equation → Solver**, nhập **√(3X+1) - √(X+4) = 2X-1**, bấm **EXE** $\\implies$ ra **X = 0**.
+Từ nghiệm $x_0 = 0$, ta lập tức ghép $(\\sqrt{3x+1} - 1) - (\\sqrt{x+4} - 2) = 2x$ để nhân liên hợp!`,
+    },
+  ],
   mindMap: {
     nodes: [
       { id: 'root', label: 'Casio thực chiến (580 & 880)', level: 0, x: 260, y: 20 },

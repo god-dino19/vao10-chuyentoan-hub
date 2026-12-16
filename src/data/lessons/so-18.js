@@ -1,12 +1,54 @@
 export default {
   id: 'so-18',
   title: 'Ứng dụng Tỉ số lượng giác vào bài toán thực tế',
-  part: 2,
+  part: 1,
   subject: 'Toán Sở HN',
   level: 'Nền tảng',
   examWeight: '1.0 – 1.5 điểm (Câu IV.1 / Thực tế Sở HN GDPT 2018)',
   estimatedTime: '15 phút',
   isPlaceholder: false,
+  labId: 'trig-elevation',
+  labPrompt: 'Kéo thanh trượt góc nâng α, góc hạ β và bật cảnh báo bẫy nhầm góc kề tường đứng để thấy cả hai đều đo so với tia nằm ngang.',
+  summary30s: {
+    targetQuestion: 'Câu IV.1 (Hình học thực tế Sở GD&ĐT Hà Nội GDPT 2018)',
+    points: '1,0 – 1,5 điểm',
+    coreIdea: 'Cả góc nâng và góc hạ đều đo so với **tia nằm ngang**; giữ nguyên căn/phân số đến bước cuối mới làm tròn và luôn kiểm tra máy tính ở chế độ chữ **D** (Degree).',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Góc nâng vs Góc hạ',
+      meaning: '**Góc nâng** là góc từ tia nhìn **nằm ngang** ngước lên đỉnh vật; **góc hạ** là góc từ tia nhìn **nằm ngang** cúi xuống đáy/tàu (cả hai đều đo so với **phương ngang**, KHÔNG đo với tường đứng!).',
+      tinyExample: 'Đứng trên đỉnh hải đăng nhìn tàu với góc hạ $30^\\circ$ $\\implies$ góc ở mặt biển (so le trong) cũng bằng $30^\\circ$.',
+    },
+    {
+      symbol: 'Chế độ **D** & Đổi độ–phút ($^\\circ\\;\'$)',
+      meaning: 'Trên Casio, màn hình phải hiện chữ **D** (Degree). 1 độ $= 60$ phút ($1^\\circ = 60\'$); làm tròn đến độ thì $\\ge 30\'$ làm tròn lên.',
+      tinyExample: '$37{,}65^\\circ = 37^\\circ + 0{,}65 \\cdot 60\' = 37^\\circ 39\' \\approx 38^\\circ$.',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1 — Bóng cột cờ & Góc nâng)',
+    statement: 'Khi tia nắng tạo với mặt đất nằm ngang một góc $35^\\circ$, bóng một cây cột trên mặt đất dài $10\\text{ m}$. Tính chiều cao cây cột (làm tròn đến hàng phần mười).',
+    steps: [
+      'Bước 1: Mô hình hóa thành $\\triangle ABC$ vuông tại chân cột $B$, bóng $BC = 10\\text{ m}$ (cạnh kề), góc nâng $\\widehat{C} = 35^\\circ$.',
+      'Bước 2: Chiều cao $AB$ là cạnh đối diện góc $35^\\circ$, dùng $\\tan$: $AB = BC \\cdot \\tan 35^\\circ = 10 \\cdot \\tan 35^\\circ$.',
+      'Bước 3: Bấm Casio (chế độ D): $10 \\times \\tan(35) \\approx 7{,}002\\text{ m} \\approx 7{,}0\\text{ m}$.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Đo góc hạ $30^\\circ$ kẹp vào **cạnh đứng** của ngọn hải đăng (góc $\\widehat{BAC} = 30^\\circ$).',
+      right: 'Kẻ tia nằm ngang $Ax \\parallel BC$: góc hạ là $\\widehat{xAC} = 30^\\circ \\implies$ so le trong $\\widehat{ACB} = 30^\\circ$.',
+    },
+    {
+      wrong: 'Làm tròn giữa chừng: $\\tan 30^\\circ \\approx 0{,}58$ rồi lấy $65 : 0{,}58 = 112{,}07\\text{ m}$ (lệch đáp số!).',
+      right: 'Giữ nguyên biểu thức chính xác $BC = \\frac{65}{\\tan 30^\\circ} = 65\\sqrt{3} \\approx 112{,}58\\text{ m} \\approx 113\\text{ m}$.',
+    },
+    {
+      wrong: 'Quên cộng chiều cao mắt người quan sát (ví dụ $1{,}5\\text{ m}$) khi tính chiều cao tòa nhà.',
+      right: 'Kiểm tra kỹ đề có câu *"mắt cách mặt đất..."* hay không; nếu có thì cộng thêm vào kết quả cuối.',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -58,6 +100,16 @@ export default {
         '$$\\tan\\widehat{ACB} = \\frac{AB}{BC} \\implies BC = \\frac{AB}{\\tan 30^\\circ} = \\frac{65}{\\frac{1}{\\sqrt{3}}} = 65\\sqrt{3} \\approx 112{,}58\\text{ (m)}.$$\n' +
         'Làm tròn đến mét: $BC \\approx 113\\text{ m}$.\n\n' +
         '**Kết luận:** Khoảng cách từ chiếc tàu đến chân hải đăng xấp xỉ $113\\text{ m}$.',
+      whyBox: [
+        {
+          step: 'Tại sao phải kẻ thêm tia nằm ngang $Ax$?',
+          reason: 'Góc hạ được đo giữa tia nhìn $AC$ và **tia nằm ngang $Ax$** (không phải thành đứng $AB$ của hải đăng). Nhờ $Ax \\parallel BC$, ta suy ra ngay $\\widehat{ACB} = \\widehat{xAC} = 30^\\circ$ theo tính chất so le trong.',
+        },
+        {
+          step: 'Kiểm tra nhanh trên Casio',
+          reason: 'Nhìn góc trên màn hình phải là chữ `D` (nếu là `R` hay `G` phải đổi ngay về `D`: fx-580VN X bấm `SHIFT MENU 2 1`, fx-880BTG vào `SETTINGS -> Angle Unit -> Degree`).',
+        },
+      ],
     },
     {
       id: 'so18-ex2',
@@ -73,6 +125,16 @@ export default {
         'Áp dụng định lí Pythagore trong $\\triangle AHB$ vuông tại $H$:\n' +
         '$$AH = \\sqrt{AB^2 - HB^2} = \\sqrt{4^2 - 1{,}5^2} = \\sqrt{13{,}75} \\approx 3{,}71\\text{ (m)}.$$\n' +
         '**Kết luận:** Góc tạo bởi thang và mặt đất khoảng $68^\\circ$; đầu thang cách mặt đất khoảng $3{,}71\\text{ m}$.',
+      whyBox: [
+        {
+          step: 'Tại sao dùng $\\cos\\alpha$ mà không dùng $\\sin\\alpha$?',
+          reason: 'Góc $\\alpha = \\widehat{ABH}$ kề với cạnh $HB = 1{,}5\\text{ m}$ và có cạnh huyền là chiếc thang $AB = 4\\text{ m}$. Có **kề** và **huyền** $\\implies$ dùng ngay $\\cos\\alpha = \\frac{\\text{kề}}{\\text{huyền}}$.',
+        },
+        {
+          step: 'Quy tắc đổi độ–phút & làm tròn chuẩn',
+          reason: 'Bấm `SHIFT cos(0.375) =` rồi bấm phím `° ′ ″` ra `67°58′32″`. Vì $59\' \\ge 30\'$ nên làm tròn lên $68^\\circ$.',
+        },
+      ],
     },
   ],
   quickQuiz: {
@@ -102,6 +164,36 @@ export default {
       },
     ],
   },
+  exercises: [
+    {
+      id: 'so18-bt1',
+      title: 'Bài 1 (Góc nâng & Chiều cao mắt)',
+      source: 'Ôn thi Sở Hà Nội GDPT 2018',
+      statement: `Một bạn học sinh có tầm mắt cao $1{,}5\\text{ m}$ so với mặt đất, đứng cách chân một cột cờ $20\\text{ m}$ và nhìn lên đỉnh cột cờ với góc nâng $32^\\circ$. Tính chiều cao của cột cờ (làm tròn đến chữ số thập phân thứ nhất).`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Vẽ tia nằm ngang từ mắt học sinh đến cột cờ, tạo thành tam giác vuông có cạnh kề $20\\text{ m}$ và góc đối diện phần thân trên là $32^\\circ$.',
+        'Gợi ý 2 (Nút thắt): Chiều cao phần trên mắt là $20 \\cdot \\tan 32^\\circ$; đừng quên cộng thêm chiều cao tầm mắt $1{,}5\\text{ m}$!',
+      ],
+      solution: `- Gọi chiều cao phần cột cờ tính từ tầm mắt trở lên là $h_1$. Xét tam giác vuông tạo bởi tia nằm ngang từ mắt ($20\\text{ m}$) và tia nhìn đỉnh cột cờ:
+$$h_1 = 20 \\cdot \\tan 32^\\circ \\approx 12{,}497\\text{ (m)}.$$
+- Chiều cao thực tế của cột cờ là:
+$$h = h_1 + 1{,}5 \\approx 12{,}497 + 1{,}5 = 13{,}997 \\approx 14{,}0\\text{ (m)}.$$`,
+    },
+    {
+      id: 'so18-bt2',
+      title: 'Bài 2 (Hai điểm ngắm thẳng hàng)',
+      source: 'Ôn thi Sở Hà Nội GDPT 2018',
+      statement: `Từ hai điểm $C$ và $D$ thẳng hàng với chân tháp $H$ (cùng nằm về một phía so với $H$, $D$ nằm giữa $C$ và $H$), người ta đo được góc nâng lên đỉnh tháp $A$ lần lượt là $30^\\circ$ tại $C$ và $45^\\circ$ tại $D$. Biết khoảng cách $CD = 20\\text{ m}$, tính chiều cao $AH$ của tháp (làm tròn đến mét).`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Gọi chiều cao tháp là $AH = h$ (m; $h > 0$). Trong $\\triangle AHD$ vuông tại $H$ có $\\widehat{D} = 45^\\circ \\implies DH = h$.',
+        'Gợi ý 2 (Nút thắt): Trong $\\triangle AHC$ vuông tại $H$ có $CH = h\\cot 30^\\circ = h\\sqrt{3}$. Thay vào $CH - DH = CD = 20$.',
+      ],
+      solution: `- Gọi chiều cao tháp là $AH = h$ (m; $h > 0$).
+- Vì $\\triangle AHD$ vuông tại $H$ có $\\widehat{ADH} = 45^\\circ$ nên $DH = AH = h$.
+- Trong $\\triangle AHC$ vuông tại $H$ có $\\widehat{ACH} = 30^\\circ$ nên $CH = \\frac{AH}{\\tan 30^\\circ} = h\\sqrt{3}$.
+- Theo đề bài: $CH - DH = CD \\iff h(\\sqrt{3} - 1) = 20 \\implies h = \\frac{20}{\\sqrt{3} - 1} = 10(\\sqrt{3} + 1) \\approx 27{,}32 \\approx 27\\text{ (m)}$.`,
+    },
+  ],
   mindMap: {
     nodes: [
       { id: 'root', label: 'Tỉ số lượng giác thực tế', level: 0, x: 340, y: 20 },

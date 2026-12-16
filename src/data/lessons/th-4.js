@@ -1,12 +1,51 @@
 export default {
   id: 'th-4',
   title: 'Đếm bằng hai cách & Chia miền bằng đường thẳng',
-  part: 1,
+  part: 3,
   subject: 'Tổ hợp',
   level: 'Nâng cao',
   examWeight: '1.0 điểm (Câu IV Vòng 1 & Vòng 2)',
   estimatedTime: '20 phút',
   isPlaceholder: false,
+  summary30s: {
+    examTarget: 'Câu IV Vòng 1 hoặc Vòng 2 Chuyên KHTN (1.0 điểm)',
+    coreIdea: 'Đếm một tập hợp cặp $(x, y)$ theo 2 cách (theo hàng và theo cột) rồi so sánh cận trên với $\\binom{n}{2}$; với bài toán tìm số đường thẳng ít nhất tách các điểm trên đường tròn, luôn chặn dưới bằng số cung đổi màu chia $2$ và chỉ ra cách vẽ cụ thể.',
+  },
+  symbolGlossary: [
+    {
+      symbol: '$\\binom{n}{2} = \\frac{n(n-1)}{2}$',
+      meaning: 'Số cách chọn $2$ phần tử không phân biệt thứ tự từ $n$ phần tử.',
+      example: 'Lớp có $20$ bạn thì số cặp $2$ bạn là $\\binom{20}{2} = \\frac{20 \\cdot 19}{2} = 190$ cặp.',
+    },
+    {
+      symbol: 'Đếm bằng hai cách',
+      meaning: 'Đếm cùng một tập các cặp $(x, y)$ theo hai chiều khác nhau (theo $x$ và theo $y$) để suy ra đẳng thức hoặc bất đẳng thức.',
+      example: 'Tổng số cái bắt tay của $n$ người luôn bằng $2$ lần số cặp bắt tay (nên luôn là số chẵn).',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Bắt tay 2 chiều ($\\sum \\deg = 2|E|$)',
+    statement: 'Trong một buổi họp có $11$ người. Chứng minh không thể xảy ra chuyện mỗi người bắt tay với đúng $3$ người khác.',
+    steps: [
+      'Đếm số lượt bắt tay theo từng người: mỗi người bắt tay $3$ lần, nên tổng cộng có $11 \\times 3 = 33$ lượt bắt tay.',
+      'Mặt khác, mỗi lần bắt tay giữa $2$ người được tính thành $2$ lượt (mỗi người $1$ lượt), nên tổng số lượt bắt tay luôn bằng $2$ lần số cuộc bắt tay (phải là số chẵn).',
+      'Vì $33$ là số lẻ (mâu thuẫn), nên không thể xảy ra trường hợp trên.',
+    ],
+  },
+  mustProveBox: [
+    'Checklist 2 chiều bắt buộc của Cực trị Tổ hợp: Khi tìm giá trị nhỏ nhất $k$ (như số đường thẳng ít nhất), bắt buộc đủ 2 bước: (1) Chỉ ra một cấu hình khó nhất chứng minh $k \\ge k_0$, và (2) Chứng minh với mọi cấu hình đều vẽ được $k_0$ đường thẳng.',
+    'Khi đếm cặp xấu *(cặp 2 học sinh cùng không giải được câu $i$)*, phải chỉ rõ mối liên hệ $< \\binom{20}{2}$ mới suy ra được tồn tại cặp tốt.',
+  ],
+  mistakeCompare: [
+    {
+      wrong: 'Tìm $\\min k$ chỉ nêu cấu hình xen kẽ trên đường tròn để suy ra $k \\ge k_0$ rồi kết luận luôn $k = k_0$.',
+      right: 'Phải chứng minh cả 2 chiều: $k \\ge k_0$ (cấu hình xấu nhất) VÀ chỉ ra thuật toán dựng $k_0$ đường thẳng cho mọi cấu hình bất kỳ.',
+    },
+    {
+      wrong: 'Quên tính số người KHÔNG làm được câu $i$ ($20 - 12 = 8$) mà lấy nhầm $\\binom{12}{2}$ khi đếm cặp cùng không làm được.',
+      right: 'Đọc kỹ: ít nhất $12$ người làm được $\\implies$ tối đa $20 - 12 = 8$ người không làm được $\\implies$ tối đa $\\binom{8}{2} = 28$ cặp xấu.',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -47,35 +86,95 @@ $$\\binom{8}{2} = \\frac{8 \\cdot 7}{2} = 28 \\text{ (cặp)}$$
 - Cộng trên cả $6$ câu hỏi, tổng số cặp $2$ học sinh cùng không giải được ít nhất một câu hỏi nào đó tối đa là:
 $$6 \\times 28 = 168 \\text{ (cặp)}$$
 - Vì $168 < 190$, theo nguyên lý Dirichlet tồn tại ít nhất $190 - 168 = 22$ cặp học sinh không rơi vào trường hợp "cùng không giải được" ở bất kỳ câu nào — tức là với mọi câu hỏi, ít nhất một trong hai học sinh của cặp đó giải được (đpcm).`,
+      whyBox:
+        'Tại sao bài toán hỏi "tồn tại 2 học sinh giải hết cả 6 câu" mà ta lại đi đếm số cặp **cùng không giải được**? Vì nếu đếm trực tiếp số cặp giải hết thì rất khó kiểm soát sự chồng chéo giữa các câu hỏi! Ngược lại, một cặp học sinh **thất bại** nếu tồn tại ít nhất $1$ câu mà cả hai cùng không giải được — đếm phần bù bằng tổng số cặp xấu trên $6$ câu $\\le 6 \\cdot \\binom{8}{2} = 168 < 190$ giải quyết bài toán chỉ trong 4 dòng!',
     },
     {
       id: 'th4-ex2',
-      title: 'Ví dụ 2 (Đề chính thức Chuyên KHTN 2025 Vòng 1 – Câu IV)',
-      statement: `Tìm số nguyên dương $k$ nhỏ nhất sao cho với mọi cách sắp xếp $99$ điểm màu đỏ và $100$ điểm màu xanh trên mặt phẳng (không có $3$ điểm nào thẳng hàng), ta luôn vẽ được $k$ đường thẳng, mỗi đường thẳng không đi qua điểm nào trong các điểm trên và các đường thẳng đó chia mặt phẳng thành các miền mà trong mỗi miền không có $2$ điểm khác màu.`,
-      hint: `Đáp số $k_{\\min} = 99$. Để chứng minh $k \\ge 99$, hãy xếp $198$ điểm ($99$ đỏ, $99$ xanh) xen kẽ nhau trên một đường tròn, điểm xanh thứ $100$ đặt bên trong đường tròn; mỗi đường thẳng chỉ cắt đường tròn tại tối đa $2$ điểm nên tách được tối đa $2$ cặp kề nhau khác màu trên đường tròn.`,
-      solution: `- **Bước 1 (Chứng minh $k \\ge 99$):**
-  - Xét cấu hình gồm $198$ điểm ($99$ điểm đỏ và $99$ điểm xanh) nằm xen kẽ nhau trên một đường tròn $(C)$, và điểm xanh thứ $100$ đặt bên trong đường tròn $(C)$ sao cho không có $3$ điểm nào thẳng hàng.
-  - Trên đường tròn $(C)$ có đúng $198$ cung nối $2$ điểm kề nhau (tất cả $198$ cung này đều có hai đầu mút khác màu).
-  - Để không có miền nào chứa $2$ điểm khác màu, mỗi cung trong $198$ cung này bắt buộc phải bị ít nhất một đường thẳng cắt qua.
-  - Mặt khác, mỗi đường thẳng cắt đường tròn $(C)$ tại tối đa $2$ điểm, nên chỉ cắt được tối đa $2$ cung trong $198$ cung nói trên.
-  - Suy ra số đường thẳng cần vẽ ít nhất phải là $\\frac{198}{2} = 99$, tức là $k \\ge 99$.
-- **Bước 2 (Chứng minh $k = 99$ luôn thực hiện được với mọi cách sắp xếp):**
-  - Gọi $\\mathcal{H}$ là bao lồi của $199$ điểm (đa giác lồi nhỏ nhất chứa toàn bộ $199$ điểm). Vì không có $3$ điểm nào thẳng hàng, trên phần trong mỗi cạnh của $\\mathcal{H}$ không có điểm nào trong $199$ điểm.
-  - *Trường hợp 1 ($\\mathcal{H}$ có ít nhất một đỉnh đỏ $R$):* Gọi $U, V$ là hai đỉnh kề $R$ trên $\\mathcal{H}$. Kẻ đường thẳng $d$ qua $R$ vuông góc với tia phân giác trong $\\widehat{URV}$; khi đó $198$ điểm còn lại nằm hẳn về cùng một nửa mặt phẳng mở bờ $d$. Đặt $d_{\\min} = \\min_{X \\neq R} d(X, d) > 0$. Vẽ đường thẳng $\\ell_1$ song song với $d$, về phía $198$ điểm và cách $d$ khoảng $\\frac{d_{\\min}}{2}$. Khi đó $\\ell_1$ tách riêng điểm đỏ $R$, còn lại tập $S$ gồm $98$ điểm đỏ và $100$ điểm xanh ở nửa mặt phẳng đối diện.
-  - *Trường hợp 2 (Tất cả đỉnh của $\\mathcal{H}$ đều màu xanh):* Chọn một cạnh bất kỳ $B_1B_2$ của $\\mathcal{H}$. Toàn bộ $197$ điểm còn lại nằm hẳn về cùng một nửa mặt phẳng mở bờ $B_1B_2$. Đặt $d_{\\min} = \\min_{X \\neq B_1, B_2} d(X, B_1B_2) > 0$ và vẽ $\\ell_1$ song song $B_1B_2$, cách $B_1B_2$ khoảng $\\frac{d_{\\min}}{2}$ về phía $197$ điểm. Khi đó $\\ell_1$ tách riêng $2$ điểm xanh $B_1, B_2$, còn lại tập $S$ gồm $98$ điểm xanh và $99$ điểm đỏ.
-  - *Tách tập $S$ bằng $98$ đường thẳng còn lại:* Trong cả hai trường hợp, tập $S$ gồm đúng $98$ điểm cùng màu. Chia tùy ý $S$ thành $49$ cặp điểm rời nhau $\\{P_i, Q_i\\}$. Với mỗi $i$, trên đường thẳng $P_iQ_i$ không có điểm nào trong $197$ điểm còn lại, đặt $\\delta_i = \\min_{X \\notin \\{P_i, Q_i\\}} d(X, P_iQ_i) > 0$. Vẽ $2$ đường thẳng song song với $P_iQ_i$ về hai phía, cách $P_iQ_i$ các khoảng phân biệt trong $\\left(0; \\frac{\\delta_i}{2}\\right)$. Khi đó mỗi cặp $\\{P_i, Q_i\\}$ nằm trọn trong một dải song song mở không chứa bất kỳ điểm nào khác màu.
-  - Tổng cộng vẽ $1 + 49 \\times 2 = 99$ đường thẳng thỏa mãn yêu cầu đề bài.
-- Vậy giá trị nhỏ nhất của $k$ là $99$.`,
+      title: 'Ví dụ 2 (Chia miền mặt phẳng bằng $n$ đường thẳng tổng quát)',
+      statement: `Cho $n$ đường thẳng trên mặt phẳng ở vị trí tổng quát (không có $2$ đường nào song song, không có $3$ đường nào đồng quy). Hỏi $n$ đường thẳng đó chia mặt phẳng thành bao nhiêu miền?`,
+      hint: `Gọi $R_n$ là số miền tạo bởi $n$ đường thẳng. Khi vẽ thêm đường thẳng thứ $n$, nó cắt $n - 1$ đường thẳng trước tại $n - 1$ điểm phân biệt, chia đường thẳng thứ $n$ thành $n$ đoạn/tia — mỗi đoạn/tia lại xẻ đôi $1$ miền cũ thành $2$ miền.`,
+      solution: `- Với $n = 0$: chưa có đường thẳng nào, mặt phẳng có $R_0 = 1$ miền.
+- Với $n = 1$: $1$ đường thẳng chia mặt phẳng thành $R_1 = 2$ miền.
+- Giả sử đã vẽ $k - 1$ đường thẳng ($k \\ge 1$) tạo thành $R_{k-1}$ miền. Khi vẽ thêm đường thẳng thứ $k$:
+  - Vì không có $2$ đường thẳng nào song song và không có $3$ đường thẳng nào đồng quy, đường thẳng thứ $k$ cắt $k - 1$ đường thẳng đã có tại đúng $k - 1$ giao điểm phân biệt.
+  - $k - 1$ giao điểm này chia đường thẳng thứ $k$ thành $k$ phần (gồm $2$ tia ở hai đầu và $k - 2$ đoạn thẳng ở giữa).
+  - Mỗi phần này đi xuyên qua đúng một miền có sẵn và chia đôi miền đó thành $2$ miền mới, làm số miền tăng thêm đúng $k$ miền.
+- Suy ra công thức truy hồi: $R_k = R_{k-1} + k$.
+- Cộng dồn từ $k = 1$ đến $n$:
+$$R_n = R_0 + (1 + 2 + \\dots + n) = 1 + \\frac{n(n + 1)}{2}$$`,
+      whyBox:
+        'Tư duy đếm gia tăng từng bước: đừng cố vẽ cả $n$ đường thẳng cùng lúc rồi đếm miền! Hãy hỏi *"Nếu đã có $k-1$ đường thẳng rồi vẽ thêm đường thứ $k$, số miền tăng thêm bao nhiêu?"*. Chỉ cần đếm số đoạn/tia bị cắt trên đường thẳng thứ $k$ ($k$ phần) là ra ngay công thức $R_k - R_{k-1} = k$. *(Mở rộng sang bài tách điểm bằng bao lồi sẽ được học sâu ở bài `th-8`)*',
     },
   ],
+  quickQuiz: {
+    title: 'Phản xạ nhanh: Đếm bằng hai cách & Chia miền',
+    questions: [
+      {
+        id: 'th4-q1',
+        prompt: 'Cho $4$ đường thẳng trên mặt phẳng sao cho đôi một cắt nhau và không có $3$ đường nào đồng quy. Số miền mặt phẳng tạo thành là:',
+        options: ['$10$', '$11$', '$12$', '$16$'],
+        correctIndex: 1,
+        explanation: '$R_4 = 1 + \\frac{4 \\cdot 5}{2} = 11$ miền.',
+      },
+      {
+        id: 'th4-q2',
+        prompt: 'Trong một lớp học có $15$ học sinh. Hỏi có thể xảy ra trường hợp mỗi học sinh quen đúng $5$ bạn khác trong lớp không?',
+        options: [
+          'Có thể',
+          'Không thể, vì $15 \\times 5 = 75$ là số lẻ, trái với tổng bậc luôn chẵn',
+          'Chỉ xảy ra nếu có bạn quen chính mình',
+          'Có thể nếu chia thành $3$ nhóm',
+        ],
+        correctIndex: 1,
+        explanation: 'Tổng số người quen của tất cả mọi người bằng $2$ lần số cặp quen nhau nên luôn là số chẵn; $15 \\times 5 = 75$ lẻ nên vô lý.',
+      },
+      {
+        id: 'th4-q3',
+        prompt: 'Trên một đường tròn đặt $10$ điểm đỏ và $10$ điểm xanh xen kẽ nhau. Số đường thẳng ít nhất cần vẽ để không có miền nào chứa $2$ điểm khác màu là:',
+        options: ['$5$', '$10$', '$19$', '$20$'],
+        correctIndex: 1,
+        explanation: 'Có $20$ cung đổi màu liên tiếp trên đường tròn; mỗi đường thẳng cắt đường tròn tại tối đa $2$ điểm nên cần ít nhất $\\frac{20}{2} = 10$ đường thẳng.',
+      },
+    ],
+  },
   exercises: [
     {
       id: 'th4-bt1',
-      title: 'Bài 1',
+      title: 'Bài 1 (Đếm bằng hai cách — Giao lưu bắt tay)',
       source: 'Luyện tập Đếm bằng hai cách',
-      statement: `Trong một buổi giao lưu có $10$ học sinh, mỗi học sinh quen đúng $k$ học sinh khác. Biết tổng số cặp học sinh quen nhau là $15$, tìm $k$ và kiểm tra xem có thể xảy ra trường hợp $11$ học sinh mà mỗi người quen đúng $3$ người không?`,
-      hint: `Tổng bậc của đồ thị bằng $2 \\times \\text{số cạnh}$ luôn là số chẵn!`,
-      answer: `$10k = 2 \\cdot 15 = 30 \\implies k = 3$. Không thể có $11$ người mỗi người quen $3$ người vì $11 \\times 3 = 33$ lẻ.`,
+      statement: `Trong một buổi giao lưu có $10$ học sinh, mỗi học sinh quen đúng $k$ học sinh khác. Biết tổng số cặp học sinh quen nhau là $15$. Tìm $k$ và kiểm tra xem có thể xảy ra trường hợp $11$ học sinh mà mỗi người quen đúng $3$ người không?`,
+      hints: [
+        'Đếm số lượt quen nhau theo $2$ cách: tổng số người quen của $10$ học sinh ($10k$) bằng $2$ lần số cặp quen nhau ($2 \\cdot 15$).',
+        'Áp dụng công thức $\\sum \\deg = 2|E|$ cho trường hợp $11$ học sinh, mỗi người quen $3$ người.',
+      ],
+      solution: `**Bước 1:** Gọi mỗi học sinh là một đỉnh và mỗi cặp quen nhau là một cạnh nối $2$ đỉnh.
+Đếm tổng số đầu mút của các cạnh theo $2$ cách:
+- Theo từng học sinh: $10 \\cdot k$.
+- Theo từng cặp quen nhau (mỗi cặp có $2$ người): $2 \\cdot 15 = 30$.
+Suy ra $10k = 30 \\implies k = 3$.
+
+**Bước 2:** Xét trường hợp $11$ học sinh mà mỗi người quen đúng $3$ người:
+Tổng số lượt quen là $11 \\times 3 = 33$ (số lẻ), không thể bằng $2$ lần số cặp quen nhau (luôn chẵn). Vậy không thể xảy ra.`,
+    },
+    {
+      id: 'th4-bt2',
+      title: 'Bài 2 (Đếm bằng hai cách trên bảng câu hỏi)',
+      source: 'Đề luyện thi Chuyên KHTN',
+      statement: `Một kỳ thi có $15$ thí sinh làm $5$ bài toán. Biết rằng mỗi bài toán có ít nhất $10$ thí sinh giải được. Chứng minh tồn tại $2$ thí sinh sao cho mọi bài toán đều được ít nhất một trong hai thí sinh đó giải được.`,
+      hints: [
+        'Tính tổng số cặp $2$ thí sinh là $\\binom{15}{2} = 105$.',
+        'Ở mỗi bài toán có tối đa $15 - 10 = 5$ thí sinh không giải được, nên có tối đa $\\binom{5}{2} = 10$ cặp cùng không giải được bài đó.',
+      ],
+      solution: `**Bước 1:** Tổng số cặp $2$ thí sinh chọn từ $15$ thí sinh là:
+$$\\binom{15}{2} = \\frac{15 \\cdot 14}{2} = 105 \\text{ (cặp)}$$
+
+**Bước 2:** Với mỗi bài toán $i \\in \\{1, 2, 3, 4, 5\\}$, vì có ít nhất $10$ thí sinh giải được nên có tối đa $15 - 10 = 5$ thí sinh không giải được.
+Do đó số cặp $2$ thí sinh mà cả hai cùng không giải được bài $i$ tối đa là:
+$$\\binom{5}{2} = \\frac{5 \\cdot 4}{2} = 10 \\text{ (cặp)}$$
+
+**Bước 3:** Cộng trên cả $5$ bài toán, số cặp thí sinh cùng bỏ sót ít nhất một bài toán tối đa là $5 \\times 10 = 50$ cặp.
+Vì $50 < 105$, tồn tại ít nhất $105 - 50 = 55$ cặp thí sinh sao cho không có bài toán nào mà cả hai cùng không giải được (đpcm).`,
     },
   ],
   mindMap: {

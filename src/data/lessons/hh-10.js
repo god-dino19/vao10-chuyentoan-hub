@@ -1,13 +1,59 @@
 export default {
   id: 'hh-10',
   title: 'Mô hình Hai đường tròn cắt nhau, tiếp xúc & Trục đẳng phương sơ cấp',
-  part: 1,
+  part: 3,
   subject: 'Hình học phẳng',
   level: 'Nâng cao',
   examWeight: '2.0 – 3.0 điểm (Câu Hình học Vòng 1 & Vòng 2 KHTN)',
   estimatedTime: '20 phút',
   isPlaceholder: false,
-  geometryPresetId: 'hh-1',
+  labId: 'hh-7-radical-axis',
+  geometryPresetId: 'hh-7-radical-axis',
+  labPrompt: 'Di chuyển hai tâm $O, O_1$ và điểm $P$ để thấy dây chung $AB$ luôn vuông góc với $OO_1$ và truyền góc giúp $\\triangle OBP \\sim \\triangle O_1BC$.',
+  summary30s: {
+    examTarget: 'Câu 3a–3b Vòng 1 hoặc Vòng 2 Chuyên KHTN (2.0 – 3.0 điểm)',
+    coreIdea: 'Hai đường tròn $(O), (O_1)$ cắt nhau tại $A, B$ có $OO_1 \\perp AB$ tại trung điểm $M$ và dây chung $AB$ là cầu nối truyền góc; còn trục đẳng phương / $3$ dây chung đồng quy luôn chứng minh bằng định lý Pythagore $KO_1^2 - KO_2^2 = R_1^2 - R_2^2$.',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Dây chung $AB$',
+      meaning: 'Đoạn thẳng nối hai giao điểm của hai đường tròn $(O_1)$ và $(O_2)$; luôn vuông góc với đường nối tâm $O_1O_2$ tại trung điểm $AB$.',
+      example: 'Nếu $A(0; 3), B(0; -3)$ thì $O_1O_2$ nằm trên trục $Ox$ và đi qua trung điểm $(0; 0)$.',
+    },
+    {
+      symbol: 'Trục đẳng phương sơ cấp',
+      meaning: 'Đường thẳng tập hợp các điểm $M$ thỏa mãn $MO_1^2 - MO_2^2 = R_1^2 - R_2^2$ (với hai đường tròn cắt nhau thì chính là đường thẳng chứa dây chung $AB$).',
+      example: 'Ba dây chung của ba đường tròn cắt nhau từng đôi một luôn đồng quy tại một điểm (tâm đẳng phương).',
+    },
+  ],
+  drawingRules: [
+    'Luôn vẽ hai đường tròn có bán kính KHÁC HẲN NHAU (ví dụ $R_1 = 3\\text{ cm}, R_2 = 4{,}5\\text{ cm}$) để không ngộ nhận $AB$ đi qua trung điểm $O_1O_2$ hoặc hai tam giác bằng nhau.',
+    'Nếu đề cho $O$ nằm ngoài $(O_1)$ và $O_1$ nằm ngoài $(O)$, vẽ khoảng cách $OO_1 > \\max\\{R, R_1\\}$ rõ rệt.',
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Chứng minh $KO_1^2 - KO_2^2 = R_1^2 - R_2^2$ bằng Pythagore',
+    statement: 'Cho $(O_1; R_1)$ và $(O_2; R_2)$ cắt nhau tại $A, B$. Lấy $K$ bất kỳ trên đường thẳng $AB$. Chứng minh $KO_1^2 - KO_2^2 = R_1^2 - R_2^2$.',
+    steps: [
+      'Gọi $M = AB \\cap O_1O_2$. Theo tính chất đường nối tâm, $O_1O_2 \\perp AB$ tại trung điểm $M$ của $AB$.',
+      'Vì $K \\in AB$ nên $KM \\perp O_1O_2$. Áp dụng định lý Pythagore: $KO_1^2 = KM^2 + MO_1^2$ và $KO_2^2 = KM^2 + MO_2^2$.',
+      'Trừ vế theo vế: $KO_1^2 - KO_2^2 = MO_1^2 - MO_2^2$.',
+      'Tương tự, với $A \\in AB$: $R_1^2 - R_2^2 = AO_1^2 - AO_2^2 = (AM^2 + MO_1^2) - (AM^2 + MO_2^2) = MO_1^2 - MO_2^2 = KO_1^2 - KO_2^2$.',
+    ],
+  },
+  mustProveBox: [
+    'Trong bài thi THCS, KHÔNG được gọi tên "trục đẳng phương" hay "tâm đẳng phương" để suy thẳng 3 dây chung đồng quy; bắt buộc phải chứng minh bằng định lý Pythagore và hạ đường vuông góc lên $O_1O_3$ như Ví dụ 2.',
+    'Khi dùng góc ở tâm $\\widehat{AOB} = 2\\widehat{APB}$, bắt buộc phải chỉ ra $P$ nằm trên cung nhỏ $AB$ (khác phía $O$ đối với $AB$) mới được lấy trực tiếp góc $2\\widehat{APB}$.',
+  ],
+  mistakeCompare: [
+    {
+      wrong: 'Thấy $P \\in (O)$ và $A, B \\in (O)$ liền viết ngay $\\widehat{BOP} = 2\\widehat{BAP}$ mà không xét $P$ nằm trên cung nhỏ hay cung lớn.',
+      right: 'Chứng minh $O$ và $O_1$ khác phía đối với $AB$ và $P$ nằm về phía $O_1$ (do $O_1P < R_1$), suy ra $P$ thuộc cung nhỏ $AB$ của $(O)$ trước khi suy ra $\\widehat{BOP} = 2\\widehat{BAP}$.',
+    },
+    {
+      wrong: 'Vẽ hai đường tròn bằng nhau rồi ngộ nhận $M$ là trung điểm $O_1O_2$.',
+      right: 'Vẽ hai bán kính lệch hẳn nhau ($R_1 \\neq R_2$) và dùng trung điểm $I$ của $O_1O_3$ khi định vị chân đường vuông góc $H$.',
+    },
+  ],
   geogebraCommands: [
     'O = (-2, 0)',
     'O_1 = (3, 0)',
@@ -68,6 +114,8 @@ export default {
         '**3. Chứng minh hai tam giác đồng dạng:** Do $A, C \\in (O_1)$ và $P$ nằm trong $(O_1)$, điểm $P$ nằm giữa $A$ và $C$, nên tia $AP$ trùng tia $AC$ và $C$ cũng nằm về phía $O_1$ đối với $AB$.\n' +
         'Trong $(O)$, $O$ và $O_1$ khác phía đối với $AB$, còn $P$ cùng phía với $O_1$, nên $P$ nằm trên cung nhỏ $AB$ của $(O)$ (góc nội tiếp $\\widehat{PAB}$ chắn cung nhỏ $PB$, suy ra $\\widehat{BOP} = 2\\widehat{PAB}$). Trong $(O_1)$, $C$ nằm cùng phía $O_1$ so với $AB$, nên $\\widehat{BO_1C} = 2\\widehat{CAB} = 2\\widehat{PAB}$. Vậy $\\widehat{BOP} = \\widehat{BO_1C}$.\n\n' +
         'Hai tam giác cân $\\triangle OBP$ (cân tại $O$) và $\\triangle O_1BC$ (cân tại $O_1$) có góc ở đỉnh bằng nhau ($\\widehat{BOP} = \\widehat{BO_1C}$), suy ra $\\triangle OBP \\sim \\triangle O_1BC$ (c.g.c hoặc g.g).',
+      whyBox:
+        'Tư duy suy ngược từ kết luận:\n- Muốn chứng minh $\\triangle OBP \\sim \\triangle O_1BC$ (hai tam giác đều đã biết là **cân tại $O$ và $O_1$** vì $OB = OP = R$, $O_1B = O_1C = R_1$), ta chỉ cần chứng minh hai góc ở đỉnh bằng nhau: $\\widehat{BOP} = \\widehat{BO_1C}$.\n- Cả hai góc ở đỉnh này đều gắn với góc nội tiếp $\\widehat{PAB} = \\widehat{CAB}$ tại dây chung $AB$ — chỉ cần khóa chặt vị trí $P$ nằm trên cung nhỏ $AB$ (về phía $O_1$) là phép nhân đôi góc ở tâm khớp hoàn toàn!',
     },
     {
       id: 'hh10-ex2',
@@ -83,6 +131,8 @@ export default {
         '$$KO_1^2 - KO_3^2 = R_1^2 - R_3^2.$$\n' +
         'Hạ $KH \\perp O_1O_3$ tại $H$, và gọi $M_3 = A_3B_3 \\cap O_1O_3$. Theo tính chất dây chung $A_3B_3 \\perp O_1O_3$, ta có $M_3O_1^2 - M_3O_3^2 = R_1^2 - R_3^2$. Mặt khác, theo Pythagore trên $\\triangle KHO_1$ và $\\triangle KHO_3$, ta có $HO_1^2 - HO_3^2 = KO_1^2 - KO_3^2 = R_1^2 - R_3^2$.\n\n' +
         'Gọi $I$ là trung điểm $O_1O_3$. Với mọi điểm $X$ trên đường thẳng $O_1O_3$, nếu $X$ thuộc tia $IO_3$ thì $XO_1^2 - XO_3^2 = 2\\cdot O_1O_3\\cdot IX > 0$; còn nếu $X$ thuộc tia $IO_1$ thì $XO_1^2 - XO_3^2 = -2\\cdot O_1O_3\\cdot IX < 0$. Vì $H$ và $M_3$ có cùng giá trị hiệu bình phương khoảng cách tới $O_1, O_3$, chúng phải nằm cùng tia xuất phát từ $I$ và có $IH = IM_3$, tức $H \\equiv M_3$. Vậy $K$ thuộc đường thẳng qua $M_3$ vuông góc $O_1O_3$, tức $K \\in A_3B_3$. Ba đường thẳng $A_1B_1, A_2B_2, A_3B_3$ đồng quy tại $K$.',
+      whyBox:
+        'Tại sao trong chứng minh 3 dây chung đồng quy lại phải gọi $I$ là trung điểm $O_1O_3$? Vì $HO_1^2 - HO_3^2 = M_3O_1^2 - M_3O_3^2$ chưa đủ suy ra $H \\equiv M_3$ nếu không xét hướng tia từ $I$: viết $(HO_1 - HO_3)(HO_1 + HO_3)$ dễ bị nhầm dấu nếu điểm nằm ngoài đoạn $O_1O_3$. Lấy mốc trung điểm $I$ sẽ biểu diễn được $XO_1^2 - XO_3^2 = \\pm 2 \\cdot O_1O_3 \\cdot IX$ rất gọn và chặt chẽ tuyệt đối!',
     },
   ],
   quickQuiz: {
@@ -108,8 +158,62 @@ export default {
         correctIndex: 1,
         explanation: 'Với $I$ là trung điểm $O_1O_2$, $HO_1^2 - HO_2^2 = \\pm 2\\cdot O_1O_2\\cdot IH$ xác định duy nhất vị trí điểm $H$ trên đường thẳng $O_1O_2$.',
       },
+      {
+        id: 'hh10-q3',
+        prompt: 'Hai đường tròn $(O_1; 4)$ và $(O_2; 3)$ tiếp xúc ngoài tại $T$. Tiếp tuyến chung tại $T$ và đường nối tâm $O_1O_2$ có quan hệ gì?',
+        options: [
+          'Song song với nhau',
+          'Vuông góc với nhau tại $T$ ($O_1O_2 = 7$)',
+          'Cắt nhau góc $45^\\circ$',
+          'Không đi qua $T$',
+        ],
+        correctIndex: 1,
+        explanation: 'Khi $(O_1)$ và $(O_2)$ tiếp xúc tại $T$, $O_1, T, O_2$ thẳng hàng và tiếp tuyến chung tại $T$ vuông góc với $O_1O_2$.',
+      },
     ],
   },
+  exercises: [
+    {
+      id: 'hh10-bt1',
+      title: 'Bài 1 (Dây chung đi qua trung điểm tiếp tuyến chung)',
+      source: 'Bài tập kinh điển KHTN',
+      statement: `Cho hai đường tròn $(O_1)$ và $(O_2)$ cắt nhau tại $A, B$. Một tiếp tuyến chung ngoài tiếp xúc với $(O_1), (O_2)$ lần lượt tại $M, N$. Gọi $I$ là giao điểm của đường thẳng $AB$ và $MN$. Chứng minh $I$ là trung điểm của $MN$.`,
+      hints: [
+        'Chứng minh $\\triangle IMA \\sim \\triangle IBM$ (g.g) để suy ra $IM^2 = IA \\cdot IB$.',
+        'Làm tương tự với $(O_2)$ để có $IN^2 = IA \\cdot IB$, từ đó suy ra $IM = IN$.',
+      ],
+      solution: `**Bước 1:** Xét $\\triangle IMA$ và $\\triangle IBM$ (với $I$ nằm ngoài đoạn $AB$, giả sử $A$ nằm giữa $I$ và $B$):
+Ta có $\\widehat{MIA}$ chung, và $\\widehat{IMA} = \\widehat{IBM}$ (cùng bằng nửa số đo cung $MA$ trên $(O_1)$ — góc tạo bởi tia tiếp tuyến và dây cung và góc nội tiếp cùng chắn cung $MA$).
+Suy ra $\\triangle IMA \\sim \\triangle IBM$ (g.g), do đó:
+$$\\frac{IM}{IB} = \\frac{IA}{IM} \\implies IM^2 = IA \\cdot IB$$
+
+**Bước 2:** Chứng minh hoàn toàn tương tự trên đường tròn $(O_2)$: $\\triangle INA \\sim \\triangle IBN$ (g.g) $\\implies IN^2 = IA \\cdot IB$.
+
+**Bước 3:** Từ đó $IM^2 = IN^2 \\implies IM = IN$ (vì $IM, IN > 0$). Lại có $I \\in MN$ (nằm giữa $M, N$ vì $(O_1), (O_2)$ cắt nhau tại $A, B$ nên đường nối $AB$ nằm giữa hai tiếp điểm $M, N$). Vậy $I$ là trung điểm của $MN$.`,
+    },
+    {
+      id: 'hh10-bt2',
+      title: 'Bài 2 (3 đường tròn đường kính đồng quy 3 dây chung)',
+      source: 'Đề luyện thi Chuyên KHTN',
+      statement: `Cho $\\triangle ABC$ nhọn ($AB < AC$) có các đường cao $AD, BE, CF$ cắt nhau tại $H$. Gọi $M$ là trung điểm $BC$. Đường tròn đường kính $AH$ cắt $(O)$ (ngoại tiếp $\\triangle ABC$) tại $K$ ($K \\neq A$) và cắt đường tròn đường kính $BC$ tại $E, F$. Chứng minh ba đường thẳng $AK, EF, BC$ đồng quy.`,
+      hints: [
+        'Nhận diện $3$ đường tròn cắt nhau từng đôi một: $(O)$, đường tròn $(I)$ đường kính $AH$ và đường tròn $(M)$ đường kính $BC$.',
+        'Áp dụng bổ đề 3 dây chung đồng quy cho 3 đường tròn $(O)$, $(I)$, $(M)$ (chứng minh lại bằng Pythagore nếu cần trong bài thi).',
+      ],
+      solution: `**Bước 1 (Xác định 3 đường tròn và 3 dây chung):**
+- $(O)$ là đường tròn ngoại tiếp $\\triangle ABC$.
+- $(I)$ là đường tròn đường kính $AH$ (tâm $I$ là trung điểm $AH$): đi qua $E, F$ vì $\\widehat{AEH} = \\widehat{AFH} = 90^\\circ$.
+- $(M)$ là đường tròn đường kính $BC$ (tâm $M$ là trung điểm $BC$): đi qua $E, F$ vì $\\widehat{BEC} = \\widehat{BFC} = 90^\\circ$.
+
+**Bước 2 (Tìm 3 dây chung đôi một):**
+- $(O)$ và $(I)$ cắt nhau tại $A, K \\implies$ dây chung là $AK$.
+- $(I)$ và $(M)$ cắt nhau tại $E, F \\implies$ dây chung là $EF$.
+- $(O)$ và $(M)$ cắt nhau tại $B, C \\implies$ dây chung là $BC$.
+
+**Bước 3 (Kết luận):**
+Vì $O, I, M$ không thẳng hàng (do $IM$ không đi qua $O$ khi $AB < AC$), theo bổ đề 3 dây chung đồng quy (đã chứng minh bằng Pythagore ở Ví dụ 2), ba dây chung $AK, EF, BC$ đồng quy tại một điểm.`,
+    },
+  ],
   mindMap: {
     nodes: [
       { id: 'root', label: 'Hai đường tròn & Trục đẳng phương', level: 0, x: 310, y: 20 },

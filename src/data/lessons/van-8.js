@@ -7,6 +7,41 @@ export default {
   examWeight: '2.0 điểm (Phần II Câu 1 — Sở HN & KHTN)',
   estimatedTime: '15 phút',
   isPlaceholder: false,
+  summary30s: {
+    examTarget: 'Phần II Câu 1 (2,0đ) — Đoạn NLVH 200 chữ (Sở HN & KHTN)',
+    coreIdea: 'Muốn nhảy từ đoạn 1,0đ lên 1,75–2,0đ trong 25 phút, ghép 2 công cụ: bố cục Tổng – Phân – Hợp 8–10 câu liền mạch (tuyệt đối không xuống dòng) và kỹ thuật "Bình 3 nhịp" (Trích 5–8 chữ → Gọi tên tín hiệu NT → Giải mã ý nghĩa).',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Bình 3 nhịp',
+      meaning: 'Công thức viết 1 câu phân tích chuẩn barem: (1) Trích cụm 5–8 chữ → (2) Gọi tên tín hiệu nghệ thuật → (3) Giải mã tâm trạng/ý nghĩa.',
+      example: 'Phép đối lập (Nhịp 2) giữa *"đánh giặc suốt đời"* và *"một nơi mẹ nằm"* (Nhịp 1) khắc sâu nỗi ân hận (Nhịp 3).',
+    },
+    {
+      symbol: 'Tổng – Phân – Hợp',
+      meaning: 'Mô hình đoạn văn 8 câu: 1 câu Mở (Tổng) + 1 câu Khái quát + 4 câu Phân tích (2 luận điểm) + 1 câu Đánh giá NT + 1 câu Kết (Hợp).',
+      example: 'Tổng dung lượng an toàn là 180–250 chữ (18–24 dòng giấy thi), lùi đầu dòng duy nhất 1 lần.',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Biến câu kể lể thành câu "Bình 3 nhịp"',
+    statement: 'Sửa câu kể lể: *"Tác giả viết bà bổ cau thành tám chiếc thuyền cau và môi bà quạch thẫm."* thành câu Bình 3 nhịp.',
+    steps: [
+      'Nhịp 1 (Trích 4–5 chữ): *"tám chiếc thuyền cau"*, *"môi bà quạch thẫm"*.',
+      'Nhịp 2 (Gọi tên tín hiệu): hình ảnh ẩn dụ dân dã và chi tiết tả thực.',
+      'Nhịp 3 (Giải mã): vừa gợi nét sinh hoạt quen thuộc nơi thôn quê vừa in đậm dấu vết thời gian trên dáng hình người bà.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Xuống dòng tách đoạn Mở – Thân – Kết trong bài yêu cầu "viết đoạn văn 200 chữ" (mất ngay 0,25đ hình thức).',
+      right: 'Chỉ lùi đầu dòng 1 lần duy nhất ở Câu 1 và viết liền mạch tới dấu chấm cuối cùng.',
+    },
+    {
+      wrong: 'Viết lan man 400–500 chữ cho đoạn 200 chữ, cướp mất thời gian của bài NLXH 4,0 điểm.',
+      right: 'Khóa chặt vùng an toàn 180–250 chữ (18–24 dòng giấy thi) trong tối đa 25 phút.',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -186,6 +221,75 @@ Hãy nâng cấp câu phân tích mắc lỗi diễn xuôi sau thành câu viế
       hint: `Nhịp 1: Trích ngắn "đánh giặc suốt đời", "một nơi mẹ nằm", "vẫn không". Nhịp 2: Gọi tên phép đối lập & hai chữ "vẫn không". Nhịp 3: Làm bật nỗi ân hận khi gánh việc lớn mà chưa lo nổi giấc ngủ yên cho mẹ.`,
       solution: `**Phiên bản nâng cấp theo kỹ thuật Bình 3 nhịp:**
 > "Hai câu kết đẩy cảm xúc tới cao trào bằng **phép đối lập** *(Nhịp 2)* giữa cái lớn lao **'đánh giặc suốt đời'** và điều nhỏ bé **'một nơi mẹ nằm'** *(Nhịp 1)*. Hai chữ **'vẫn không'** ghim lại **nỗi ân hận khi gánh việc lớn mà chưa lo nổi giấc ngủ yên cho mẹ** *(Nhịp 3)*."`,
+      whyBox:
+        'Tại sao câu nâng cấp đạt trọn 1,0đ nội dung – nghệ thuật còn câu diễn xuôi chỉ được 0,5đ? Câu diễn xuôi chỉ dịch lại nghĩa đen, không có tên bất kỳ tín hiệu nghệ thuật nào; câu nâng cấp gọi đúng *phép đối lập*, nhặt đúng từ đắt *"vẫn không"* và chốt trúng tâm lý *"nỗi ân hận"* của người lính.',
+    },
+  ],
+  quickQuiz: {
+    title: 'Phản xạ nhanh: Kỹ thuật Bình 3 nhịp & 5 lỗi đoạn 200 chữ',
+    questions: [
+      {
+        id: 'van8-q1',
+        prompt: 'Vùng dung lượng an toàn cho yêu cầu viết đoạn văn *"khoảng 200 chữ"* là bao nhiêu?',
+        options: [
+          '80 – 120 chữ',
+          '180 – 250 chữ (tương đương 18–24 dòng giấy thi)',
+          '400 – 500 chữ',
+          'Càng dài càng tốt',
+        ],
+        correctIndex: 1,
+        explanation: 'Viết dưới 120 chữ bị thiếu ý, viết 400–500 chữ vi phạm dung lượng và mất thời gian bài NLXH 4,0đ.',
+      },
+      {
+        id: 'van8-q2',
+        prompt: 'Trình tự đúng của một câu viết theo kỹ thuật **Bình 3 nhịp** là:',
+        options: [
+          'Chép cả khổ thơ → Nêu năm sinh tác giả → Kết bài',
+          'Trích dẫn ngắn (5–8 chữ) → Gọi tên tín hiệu nghệ thuật → Giải mã ý nghĩa/tâm trạng',
+          'Tóm tắt cốt truyện → Đưa dẫn chứng thực tế → Hô khẩu hiệu',
+          'Chỉ nêu cảm xúc cá nhân',
+        ],
+        correctIndex: 1,
+        explanation: 'Bình 3 nhịp bảo đảm mọi câu phân tích đều có dẫn chứng chữ nghĩa + kỹ thuật nghệ thuật + chiều sâu ý nghĩa.',
+      },
+      {
+        id: 'van8-q3',
+        prompt: 'Thao tác nào sau đây làm mất ngay **0,25 điểm hình thức** của Đoạn văn NLVH 200 chữ?',
+        options: [
+          'Viết đúng 8 câu theo mô hình Tổng – Phân – Hợp',
+          'Xuống dòng tách đoạn thành 3 phần Mở – Thân – Kết',
+          'Trích ngắn cụm từ 4 chữ đặt trong ngoặc kép',
+          'Dành 1 câu cuối đánh giá đặc sắc nghệ thuật',
+        ],
+        correctIndex: 1,
+        explanation: 'Đoạn văn chỉ được lùi đầu dòng duy nhất 1 lần ở câu mở đầu.',
+      },
+    ],
+  },
+  exercises: [
+    {
+      id: 'van8-bt1',
+      title: 'Bài 1 (Sửa câu diễn xuôi sang Bình 3 nhịp)',
+      source: 'Thực hành kỹ thuật Bình 3 nhịp',
+      statement: `Nâng cấp câu diễn xuôi sau thành 1 câu theo đúng kỹ thuật **Bình 3 nhịp**:
+*"Bác Lê rất thương con nên mùa rét bác ôm con vào trong ổ rơm cho con đỡ lạnh."*`,
+      hints: [
+        'Gợi ý 1 (Nhịp 1 & 2): Trích cụm *"ôm lấy con trong ổ rơm"*, *"ấp ủ"*; gọi tên chi tiết hành động và động từ giàu sức gợi.',
+        'Gợi ý 2 (Nhịp 3): Làm nổi bật tình mẫu tử bản năng, sự che chở ấm áp vượt lên cái đói rét.',
+      ],
+      solution: `**Câu nâng cấp Bình 3 nhịp:**
+*"Tình mẫu tử vô điều kiện tỏa sáng qua chi tiết hành động nhỏ **\'ôm lấy con trong ổ rơm\'** kết hợp động từ giàu sức gợi **\'ấp ủ\'**, làm nổi bật sự che chở ấm áp và đức hy sinh lặng thầm của người mẹ nghèo giữa mùa đông giá rét."*`,
+    },
+    {
+      id: 'van8-bt2',
+      title: 'Bài 2 (Kiểm tra lỗi sai ở đề cương Đoạn 200 chữ)',
+      source: 'Phát hiện 5 lỗi mất điểm',
+      statement: `Một học sinh viết đoạn 200 chữ nhưng: (a) Tách thành 3 đoạn nhỏ; (b) Chép nguyên cả 8 dòng thơ vào giữa bài; (c) Quên viết câu đánh giá nghệ thuật. Chỉ ra hệ quả trừ điểm của 3 lỗi trên.`,
+      hints: [
+        'Gợi ý 1: Lỗi (a) mất điểm hình thức (0,25đ); Lỗi (b) làm loãng dung lượng và thiếu đất phân tích.',
+        'Gợi ý 2: Lỗi (c) làm mất điểm phần đánh giá đặc sắc nghệ thuật trong barem 1,0đ nội dung–nghệ thuật.',
+      ],
+      solution: `- **(a) Tách 3 đoạn:** Sai yêu cầu hình thức *đoạn văn*, mất ngay **0,25đ hình thức**.\n- **(b) Chép 8 dòng thơ:** Tốn ~60–80 chữ vô ích, khiến phần phân tích bị cụt hoặc vượt quá 250 chữ.\n- **(c) Quên đánh giá nghệ thuật:** Không chốt được thể thơ, giọng điệu, BPTT nên khó đạt trọn 1,0đ phần nội dung – nghệ thuật.`,
     },
   ],
   mindMap: {

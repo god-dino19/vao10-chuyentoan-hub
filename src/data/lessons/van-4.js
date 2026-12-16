@@ -7,6 +7,40 @@ export default {
   examWeight: '4.0 điểm (Phần I Đọc hiểu — 3 thể loại còn lại)',
   estimatedTime: '15 phút',
   isPlaceholder: false,
+  summary30s: {
+    examTarget: 'Phần I Đọc hiểu (4,0đ) — Văn bản Kí, Nghị luận, Thông tin',
+    coreIdea: 'Văn bản Thông tin thắng ở trục Nhan đề → Sa-pô → Đề mục → Số liệu/Biểu đồ; Văn bản Nghị luận thắng ở việc phân biệt rõ Luận đề – Luận điểm – Lí lẽ (vì sao?) – Bằng chứng (số liệu/sự kiện thật).',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Sa-pô (Chapo)',
+      meaning: 'Đoạn văn ngắn thường in đậm nằm ngay dưới nhan đề báo chí/văn bản thông tin, tóm tắt ý chính và dẫn dắt người đọc.',
+      example: 'Đoạn in đậm đặt câu hỏi *"Con người có còn đọc sâu?"* ngay dưới nhan đề bài báo.',
+    },
+    {
+      symbol: 'Phương tiện phi ngôn ngữ',
+      meaning: 'Các yếu tố không phải chữ viết thuần túy như biểu đồ, bảng số liệu, hình ảnh, infographic.',
+      example: 'Biểu đồ PISA 2025 cho thấy 69% học sinh dùng AI nhưng 59% chưa đạt mức đọc hiểu cơ bản.',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Phân biệt Lí lẽ và Bằng chứng trong 15 giây',
+    statement: 'Trong hai câu sau, câu nào là **Lí lẽ**, câu nào là **Bằng chứng**?\n(1) *"Năm 2025, chỉ khoảng 30% người Việt duy trì thói quen đọc thường xuyên."*\n(2) *"Đọc lướt khiến người học dễ rơi vào ảo giác đã hiểu nhưng thực chất tư duy bị thụ động."*',
+    steps: [
+      'Câu (1) có mốc thời gian cụ thể (*"Năm 2025"*) và con số thống kê (*"30%"*) $\\implies$ đây là **Bằng chứng**.',
+      'Câu (2) giải thích cơ chế tâm lý (*"khiến... dễ rơi vào..."*) $\\implies$ đây là **Lí lẽ**.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Nêu tác dụng biểu đồ/infographic là "giúp bài viết sinh động, đẹp mắt, thu hút người đọc".',
+      right: 'Dùng bộ từ khóa barem: "trực quan hóa số liệu, hệ thống hóa thông tin ngắn gọn, tăng tính khách quan và độ tin cậy xác thực".',
+    },
+    {
+      wrong: 'Nhầm lẫn giữa Lí lẽ và Bằng chứng khi đề hỏi chỉ ra bằng chứng trong văn bản nghị luận.',
+      right: 'Bằng chứng phải là con số, tên riêng, sự kiện, trích dẫn chuyên gia; không chép câu phân tích nguyên nhân.',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -87,6 +121,74 @@ export default {
 - **Câu 5 (Vận dụng – 1,0đ):**
   - **Quan điểm & lí giải (0,5đ):** Đồng tình, vì đáp án AI tạo ra chỉ là sản phẩm đầu ra; năng lực lập luận, vốn ngôn ngữ và bản lĩnh giải quyết vấn đề chỉ hình thành khi bộ não con người tự trải qua quá trình đọc, suy luận, sai và tự sửa.
   - **Thói quen cụ thể (0,5đ):** Tự đọc hết văn bản gốc và gạch 3 ý chính bằng lời của mình trước khi tra cứu; chỉ dùng AI kiểm tra lỗ hổng lập luận hoặc phản biện lại bài mình đã tự viết.`,
+      whyBox:
+        'Bóc tách cấu trúc ăn trọn 4,0 điểm của đề Văn bản Thông tin:\n- **Câu 1–2 (1,0đ Nhận biết):** Bám sát chữ trên mặt giấy (chép đúng phần sa-pô in đậm, ghép đúng 1 cặp số liệu tương phản có đơn vị rõ ràng).\n- **Câu 3–4 (2,0đ Thông hiểu):** Câu 3 luôn so sánh 2 mặt đối lập (*biết nhanh* vs *hiểu sâu*); Câu 4 tách riêng hiệu quả của 2 yếu tố (*ý kiến chuyên gia* = độ tin cậy học thuật; *biểu đồ PISA* = trực quan, khách quan).\n- **Câu 5 (1,0đ Vận dụng):** Đủ 2 tầng Nhận thức + Thói quen cụ thể tuổi học sinh.',
+    },
+  ],
+  quickQuiz: {
+    title: 'Phản xạ nhanh: Kí, Nghị luận & VB Thông tin',
+    questions: [
+      {
+        id: 'van4-q1',
+        prompt: 'Đoạn văn in đậm nằm ngay dưới nhan đề của một bài báo (văn bản thông tin) có tên gọi kỹ thuật là gì?',
+        options: ['Đề mục', 'Sa-pô', 'Chú thích nguồn', 'Kết luận'],
+        correctIndex: 1,
+        explanation: 'Sa-pô là đoạn dẫn ngắn nằm ngay dưới nhan đề nhằm tóm tắt thông tin chính và thu hút sự chú ý.',
+      },
+      {
+        id: 'van4-q2',
+        prompt: 'Trong văn bản nghị luận, câu *"Theo thống kê của OECD tháng 9/2026, có 59% học sinh Việt Nam chưa đạt mức đọc hiểu cơ bản"* thuộc yếu tố nào?',
+        options: ['Luận đề', 'Lí lẽ', 'Bằng chứng', 'Cảm thán'],
+        correctIndex: 2,
+        explanation: 'Số liệu thống kê từ tổ chức xác thực (OECD) là Bằng chứng củng cố tính thuyết phục cho lí lẽ.',
+      },
+      {
+        id: 'van4-q3',
+        prompt: 'Tác dụng chuẩn barem nhất của phương tiện phi ngôn ngữ (biểu đồ, infographic) trong văn bản thông tin là:',
+        options: [
+          'Tạo âm hưởng trữ tình sâu lắng',
+          'Trực quan hóa thông tin, giúp người đọc dễ theo dõi, so sánh và tăng tính khách quan, độ tin cậy',
+          'Thể hiện cái tôi trữ tình phóng khoáng',
+          'Tạo tình huống truyện kịch tính',
+        ],
+        correctIndex: 1,
+        explanation: 'Luôn nhấn mạnh "trực quan hóa, dễ tra cứu/so sánh" và "tăng tính khách quan, tin cậy".',
+      },
+    ],
+  },
+  exercises: [
+    {
+      id: 'van4-bt1',
+      title: 'Bài 1 (Xác định chức năng Sa-pô & Số liệu đối lập)',
+      source: 'Thực hành Văn bản Thông tin GDPT 2018',
+      statement: `Đọc đoạn trích ngắn:
+**BÁO ĐỘNG RÁC THẢI NHỰA DÙNG MỘT LẦN**
+> **Mỗi phút, thế giới tiêu thụ khoảng một triệu chai nhựa, nhưng phần lớn chỉ được dùng trong vài phút rồi tồn tại hàng trăm năm ngoài môi trường.**
+> Theo báo cáo của Chương trình Môi trường Liên Hợp Quốc (UNEP), tỉ lệ tái chế rác thải nhựa toàn cầu hiện chỉ đạt khoảng 9%, trong khi gần 79% tích tụ tại bãi rác hoặc trôi nổi ra đại dương.
+
+1) Chỉ ra phần sa-pô và 1 cặp số liệu đối lập trong đoạn trích.
+2) Nêu tác dụng của việc trích nguồn UNEP.`,
+      hints: [
+        'Gợi ý 1: Sa-pô là câu in đậm ngay dưới nhan đề; cặp số liệu đối lập nằm ở câu sau (9% tái chế vs 79% tích tụ/trôi nổi).',
+        'Gợi ý 2: Trích nguồn UNEP nhằm bảo đảm tính xác thực, khách quan và sức nặng cảnh báo.',
+      ],
+      solution: `1) **Sa-pô:** *"Mỗi phút, thế giới tiêu thụ khoảng một triệu chai nhựa, nhưng phần lớn chỉ được dùng trong vài phút rồi tồn tại hàng trăm năm ngoài môi trường."* (tóm tắt vấn đề và tạo ấn tượng cảnh báo).
+**Cặp số liệu đối lập:** Chỉ **9%** rác thải nhựa được tái chế, trong khi gần **79%** tích tụ tại bãi rác hoặc trôi ra đại dương.
+2) **Tác dụng trích nguồn UNEP:** Khẳng định **nguồn tin xác thực, uy tín quốc tế**, qua đó nâng cao **tính khách quan** và **độ tin cậy** cho lời cảnh báo.`,
+    },
+    {
+      id: 'van4-bt2',
+      title: 'Bài 2 (Phân tách Lí lẽ và Bằng chứng trong Văn bản Nghị luận)',
+      source: 'Thực hành Văn bản Nghị luận',
+      statement: `Đọc đoạn văn nghị luận sau:
+*"Tự học không chỉ giúp học sinh ghi nhớ kiến thức lâu hơn mà còn rèn luyện bản lĩnh đối diện với những bài toán lạ không có sẵn lời giải mẫu. Minh chứng rõ nhất là tại cuộc thi Code Tour 2026, Lê Kiến Thành đã vượt qua 50 đối thủ để giành ngôi vô địch trong điều kiện hoàn toàn không sử dụng AI."*
+Hãy chỉ rõ đâu là **Luận điểm / Lí lẽ** và đâu là **Bằng chứng** trong đoạn văn trên.`,
+      hints: [
+        'Gợi ý 1: Câu đầu giải thích tác dụng của tự học (chứa quan hệ "không chỉ... mà còn...").',
+        'Gợi ý 2: Câu sau có tên nhân vật, sự kiện, năm và số liệu ("50 đối thủ", "Code Tour 2026").',
+      ],
+      solution: `- **Lí lẽ (Câu 1):** *"Tự học không chỉ giúp học sinh ghi nhớ kiến thức lâu hơn mà còn rèn luyện bản lĩnh đối diện với những bài toán lạ không có sẵn lời giải mẫu"* (lí giải cơ chế tác động của tự học).
+- **Bằng chứng (Câu 2):** Sự kiện Lê Kiến Thành vô địch Code Tour 2026 vượt qua 50 đối thủ không dùng AI (dữ kiện xác thực chứng minh cho lí lẽ).`,
     },
   ],
   mindMap: {

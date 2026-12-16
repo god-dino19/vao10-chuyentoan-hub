@@ -1,13 +1,59 @@
 export default {
   id: 'hh-5',
   title: 'Đường tròn Nội tiếp (I) & Bổ đề góc vuông EF',
-  part: 1,
+  part: 3,
   subject: 'Hình học phẳng',
   level: 'Nâng cao',
   examWeight: '1.5 – 2.0 điểm (Câu 3a–3b Vòng 1 & Vòng 2)',
   estimatedTime: '20 phút',
   isPlaceholder: false,
+  labId: 'hh-3',
   geometryPresetId: 'hh-3',
+  labPrompt: 'Kéo đỉnh $A$ để quan sát $I$ luôn là giao của $3$ đường phân giác và $\\widehat{BMC} = \\widehat{BNC} = 90^\\circ$ không đổi.',
+  summary30s: {
+    examTarget: 'Câu 3a–3b Vòng 1 hoặc Vòng 2 Chuyên KHTN (1.5 – 2.0 điểm)',
+    coreIdea: 'Khai thác hai tiếp tuyến bằng nhau từ mỗi đỉnh ($AE=AF=p-a$), góc tại tâm nội tiếp $\\widehat{BIC} = 90^\\circ + \\frac{\\widehat{A}}{2}$ và bổ đề góc vuông khi nối $BI, CI$ cắt $EF$.',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Đường tròn nội tiếp $(I; r)$',
+      meaning: 'Đường tròn nằm bên trong và tiếp xúc với cả ba cạnh của tam giác tại $D, E, F$; tâm $I$ là giao điểm ba đường phân giác trong.',
+      example: 'Trong $\\triangle ABC$ có cạnh $a=5, b=6, c=7 \\implies p = 9$, đoạn tiếp tuyến $AE = AF = 9 - 5 = 4$.',
+    },
+    {
+      symbol: 'Bổ đề góc vuông $EF$',
+      meaning: 'Nếu $(I)$ tiếp xúc $BC, CA, AB$ tại $D, E, F$ và $M = BI \\cap EF$ thì $\\widehat{BMC} = 90^\\circ$.',
+      example: 'Khi $\\widehat{BMC} = 90^\\circ$, $M$ nằm trên đường tròn đường kính $BC$.',
+    },
+  ],
+  drawingRules: [
+    'Vẽ đường tròn $(I)$ trước rồi mới vẽ 3 tiếp tuyến tạo thành $\\triangle ABC$ lệch ($AB < AC$) để 3 tiếp điểm $D, E, F$ chính xác tuyệt đối.',
+    'Không vẽ $\\triangle ABC$ cân tại $A$ vì khi đó tiếp điểm $D$ trên $BC$ sẽ trùng với chân đường cao và chân phân giác.',
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Tính góc $\\widehat{BIC}$ khi $\\widehat{A} = 90^\\circ$',
+    statement: 'Cho $\\triangle ABC$ có tâm đường tròn nội tiếp $I$. Chứng minh $\\widehat{BIC} = 90^\\circ + \\frac{\\widehat{A}}{2}$, từ đó suy ra $\\widehat{BIC} = 135^\\circ$ nếu $\\widehat{A} = 90^\\circ$.',
+    steps: [
+      'Vì $BI, CI$ là các đường phân giác trong của $\\triangle ABC$ nên $\\widehat{IBC} = \\frac{\\widehat{B}}{2}$ và $\\widehat{ICB} = \\frac{\\widehat{C}}{2}$.',
+      'Xét $\\triangle IBC$: $\\widehat{BIC} = 180^\\circ - (\\widehat{IBC} + \\widehat{ICB}) = 180^\\circ - \\frac{\\widehat{B} + \\widehat{C}}{2}$.',
+      'Thay $\\widehat{B} + \\widehat{C} = 180^\\circ - \\widehat{A}$: $\\widehat{BIC} = 180^\\circ - \\frac{180^\\circ - \\widehat{A}}{2} = 90^\\circ + \\frac{\\widehat{A}}{2}$.',
+      'Đặc biệt nếu $\\widehat{A} = 90^\\circ$ thì $\\widehat{BIC} = 90^\\circ + 45^\\circ = 135^\\circ$.',
+    ],
+  },
+  mustProveBox: [
+    'Nếu sử dụng bổ đề góc vuông $\\widehat{BMC} = 90^\\circ$ ($M = BI \\cap EF$), bắt buộc phải chứng minh lại trong bài thi (từ tứ giác nội tiếp $BFMI$ hay $\\widehat{BIE} = \\widehat{BMC}$... trong 4–5 dòng).',
+    'Công thức $AE = AF = p - a$ nên viết 3 dòng từ $AE = AF,\\; BD = BF,\\; CD = CE$ và cộng chu vi.',
+  ],
+  mistakeCompare: [
+    {
+      wrong: 'Nhầm lẫn tiếp điểm $D$ của $(I)$ trên $BC$ với chân đường phân giác trong $AD\'$ của $\\widehat{A}$.',
+      right: 'Chỉ khi $AB = AC$ thì $D$ mới trùng $D\'$; tổng quát $BD = p - b$ khác với $BD\' = \\frac{ac}{b+c}$.',
+    },
+    {
+      wrong: 'Vẽ trực tâm $H$ của tam giác tù $\\triangle PJD$ nằm bên trong tam giác.',
+      right: 'Kiểm tra $\\widehat{PJD} = 135^\\circ > 90^\\circ$ nên $H$ nằm NGOÀI $\\triangle PJD$, xác định rõ thứ tự $S - J - L - H$.',
+    },
+  ],
   geogebraCommands: [
     'A = (1, 5), B = (0, 0), C = (6, 0), Polygon(A, B, C)',
     'cI = Incircle(A, B, C), I = TriangleCenter(A, B, C, 1)',
@@ -72,16 +118,80 @@ $$\\widehat{JHD} = 180^\\circ - \\widehat{HDJ} - \\widehat{HJD} = 180^\\circ - 4
 - Mặt khác, $DJ$ là phân giác $\\widehat{ADP}$ nên $\\widehat{SDJ} = \\widehat{JDP}$, suy ra:
 $$\\widehat{SDH} = \\widehat{SDJ} + \\widehat{HDJ} = \\widehat{JDP} + 45^\\circ$$
 - Từ đó $\\widehat{SHD} = \\widehat{SDH}$, nên $\\triangle SHD$ cân tại $S$, tức $SH = SD$.`,
+      whyBox:
+        'Tư duy suy ngược từ kết luận:\n- **Ý 1:** Muốn chứng minh $PJDB$ nội tiếp khi biết $ABCD$ là hình vuông ($\\widehat{PBD} = 45^\\circ$), ta tính ngay góc đối $\\widehat{PJD}$ của tâm nội tiếp tam giác vuông $\\triangle PAD$: $\\widehat{PJD} = 135^\\circ$. Tổng hai góc đối $135^\\circ + 45^\\circ = 180^\\circ$!\n- **Ý 2:** Muốn chứng minh $SH = SD$, ta chứng minh $\\triangle SHD$ cân tại $S$, tức cần $\\widehat{SHD} = \\widehat{SDH}$. Bằng cách vẽ chính xác $H$ nằm ngoài tam giác tù $\\triangle PJD$, ta tính cả hai góc đó theo cùng một góc $\\widehat{JDP}$ là ra ngay $45^\\circ + \\widehat{JDP}$.',
     },
   ],
+  quickQuiz: {
+    title: 'Phản xạ nhanh: Đường tròn Nội tiếp (I)',
+    questions: [
+      {
+        id: 'hh5-q1',
+        prompt: 'Cho $\\triangle ABC$ có độ dài 3 cạnh $a = 7,\\; b = 8,\\; c = 9$, đường tròn nội tiếp $(I)$ tiếp xúc $AB$ tại $F$. Độ dài đoạn $AF$ bằng:',
+        options: ['$3$', '$4$', '$5$', '$6$'],
+        correctIndex: 2,
+        explanation: 'Nửa chu vi $p = \\frac{7+8+9}{2} = 12$, nên $AF = p - a = 12 - 7 = 5$.',
+      },
+      {
+        id: 'hh5-q2',
+        prompt: 'Trong tam giác vuông $\\triangle ABC$ ($\\widehat{A} = 90^\\circ$) có tâm nội tiếp $I$, số đo $\\widehat{BIC}$ luôn bằng:',
+        options: ['$120^\\circ$', '$135^\\circ$', '$150^\\circ$', '$90^\\circ$'],
+        correctIndex: 1,
+        explanation: '$\\widehat{BIC} = 90^\\circ + \\frac{90^\\circ}{2} = 135^\\circ$.',
+      },
+      {
+        id: 'hh5-q3',
+        prompt: 'Cho $\\triangle ABC$ có $(I)$ tiếp xúc $BC, CA, AB$ tại $D, E, F$. Đường thẳng $AI$ có tính chất gì đối với đoạn $EF$?',
+        options: [
+          'Song song với $EF$',
+          'Là đường trung trực của $EF$ ($AI \\perp EF$ tại trung điểm $EF$)',
+          'Cắt $EF$ tại $D$',
+          'Không vuông góc với $EF$',
+        ],
+        correctIndex: 1,
+        explanation: 'Vì $AE = AF$ và $AI$ là phân giác $\\widehat{EAF}$ nên $AI$ là đường trung trực của $EF$.',
+      },
+    ],
+  },
   exercises: [
     {
       id: 'hh5-bt1',
-      title: 'Bài 1',
+      title: 'Bài 1 (Bổ đề góc vuông của đường tròn nội tiếp)',
       source: 'Đề thi Chuyên Hà Nội 2022 / KHTN 2024',
-      statement: `Cho $\\triangle ABC$ nhọn ($AB < AC$) có đường tròn nội tiếp $(I)$ tiếp xúc $BC, CA, AB$ tại $D, E, F$. Gọi $M = AI \\cap DF$, $N = AI \\cap DE$, $K$ là trung điểm $BC$. Chứng minh $CM \\perp AI$ và $\\triangle KMN$ cân tại $K$.`,
-      hint: `Chứng minh tứ giác $CDEM$ nội tiếp (hoặc dùng bổ đề góc vuông tương tự $BI \\cap EF$) để suy ra $\\widehat{AMC} = 90^\\circ$ và $\\widehat{ANB} = 90^\\circ$. Từ đó trong hai tam giác vuông $\\triangle BMC$ và $\\triangle BNC$ có trung tuyến ứng với cạnh huyền $KM = KN = \\frac{1}{2}BC$.`,
-      answer: `Tứ giác $BCNM$ nội tiếp đường tròn đường kính $BC$ tâm $K$, nên $KM = KN = \\frac{1}{2}BC$.`,
+      statement: `Cho $\\triangle ABC$ nhọn ($AB < AC$) có đường tròn nội tiếp $(I)$ tiếp xúc $BC, CA, AB$ tại $D, E, F$. Gọi $M = BI \\cap EF$, $N = CI \\cap EF$, $K$ là trung điểm $BC$. Chứng minh $\\widehat{BMC} = 90^\\circ$ và $\\triangle KMN$ cân tại $K$.`,
+      hints: [
+        'Chứng minh tứ giác $CEMD$ nội tiếp hoặc $BMIC$? Đúng hơn: $\\widehat{IEC} = \\widehat{IDC} = 90^\\circ$, và $\\widehat{MIE} = \\widehat{IBD} + \\widehat{IAB}$... Tính $\\widehat{EMI} = \\widehat{ECI}$ để suy ra $M, E, C, I$ đồng viên!',
+        'Từ $M, E, C, I$ đồng viên suy ra $\\widehat{IMC} = \\widehat{IEC} = 90^\\circ$. Tương tự $\\widehat{BNC} = 90^\\circ$, suy ra $KM = KN = \\frac{1}{2}BC$.',
+      ],
+      solution: `**Bước 1:** Vì $EF$ cắt $BI$ tại $M$, xét $\\triangle AEF$ cân tại $A$ ($AE = AF$): $\\widehat{AEF} = 90^\\circ - \\frac{\\widehat{A}}{2}$, nên $\\widehat{MEC} = 180^\\circ - \\widehat{AEF} = 90^\\circ + \\frac{\\widehat{A}}{2}$.
+Mặt khác, $\\widehat{MIC}$ là góc ngoài tại $I$ của $\\triangle BIC$: $\\widehat{MIC} = \\frac{\\widehat{B} + \\widehat{C}}{2} = 90^\\circ - \\frac{\\widehat{A}}{2}$.
+Suy ra $\\widehat{MEC} + \\widehat{MIC} = 180^\\circ$? Kiểm tra vị trí: $M$ nằm trên đoạn $EF$ (hoặc tia $EF$), trong tứ giác $MECI$, $\\widehat{MIC} = \\widehat{IB C} + \\widehat{ICB} = \\frac{\\widehat{B} + \\widehat{C}}{2} = 90^\\circ - \\frac{\\widehat{A}}{2}$ và $\\widehat{MEC} = 90^\\circ + \\frac{\\widehat{A}}{2}$. Vậy tứ giác $MECI$ nội tiếp!
+
+**Bước 2:** Từ tứ giác $MECI$ nội tiếp, hai góc kề bù hoặc góc nội tiếp cùng chắn cung $IC$: $\\widehat{IMC} = \\widehat{IEC} = 90^\\circ$ (do $IE \\perp AC$).
+Vậy $\\widehat{BMC} = 90^\\circ$.
+
+**Bước 3:** Chứng minh hoàn toàn tương tự cho $N = CI \\cap EF$, ta có $\\widehat{BNC} = 90^\\circ$.
+Trong hai tam giác vuông $\\triangle BMC$ và $\\triangle BNC$ có chung cạnh huyền $BC$ với trung điểm $K$, trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền: $KM = KN = \\frac{1}{2}BC$. Vậy $\\triangle KMN$ cân tại $K$.`,
+    },
+    {
+      id: 'hh5-bt2',
+      title: 'Bài 2 (Tính đoạn tiếp tuyến & Diện tích tam giác)',
+      source: 'Bài tập rèn luyện chuẩn KHTN',
+      statement: `Cho $\\triangle ABC$ vuông tại $A$ có đường tròn nội tiếp $(I; r)$ tiếp xúc cạnh huyền $BC$ tại $D$. Chứng minh rằng diện tích $\\triangle ABC$ bằng $BD \\cdot CD$.`,
+      hints: [
+        'Gọi $E, F$ là tiếp điểm của $(I)$ trên $AC, AB$. Chứng minh $AEIF$ là hình vuông cạnh $r$, từ đó $AE = AF = r$.',
+        'Viết $AB = BF + r = BD + r$ và $AC = CE + r = CD + r$, rồi dùng định lý Pythagore $AB^2 + AC^2 = (BD + CD)^2$.',
+      ],
+      solution: `**Bước 1:** Gọi $E, F$ lần lượt là tiếp điểm của $(I)$ với $AC, AB$. Tứ giác $AEIF$ có $\\widehat{A} = \\widehat{AEI} = \\widehat{AFI} = 90^\\circ$ và $IE = IF = r$ nên là hình vuông, suy ra $AE = AF = r$.
+
+**Bước 2:** Theo tính chất hai tiếp tuyến cắt nhau: $BF = BD$ và $CE = CD$.
+Do đó $AB = BD + r$, $AC = CD + r$, và $BC = BD + CD$.
+
+**Bước 3:** Áp dụng định lý Pythagore trong $\\triangle ABC$ vuông tại $A$:
+$$(BD + r)^2 + (CD + r)^2 = (BD + CD)^2$$
+$$\\iff BD^2 + 2BD \\cdot r + r^2 + CD^2 + 2CD \\cdot r + r^2 = BD^2 + 2BD \\cdot CD + CD^2$$
+$$\\iff 2r^2 + 2r(BD + CD) = 2BD \\cdot CD \\iff r^2 + r(BD + CD) = BD \\cdot CD$$
+Mặt khác, $S_{ABC} = \\frac{1}{2}AB \\cdot AC = \\frac{1}{2}(BD + r)(CD + r) = \\frac{1}{2}\\big[BD \\cdot CD + r(BD + CD) + r^2\\big] = BD \\cdot CD$ (đpcm).`,
     },
   ],
   mindMap: {

@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookMarked,
@@ -20,19 +20,6 @@ import { getLocalDateString } from '../hooks/useProgress';
 
 const PART_THEMES = {
   1: {
-    label: 'Toán Chuyên KHTN',
-    colorHex: '#059669',
-    iconBgClass:
-      'bg-emerald-50 text-[#059669] dark:bg-emerald-950/70 dark:text-emerald-300',
-    badgeClass:
-      'bg-emerald-50/80 text-[#065F46] border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
-    barClass: 'bg-[#059669]',
-    textClass: 'text-[#059669] dark:text-emerald-300',
-    btnClass:
-      'text-[#065F46] hover:bg-emerald-50/80 dark:text-emerald-300 dark:hover:bg-emerald-950/50',
-    Icon: Compass,
-  },
-  2: {
     label: 'Toán Sở HN',
     colorHex: '#0284C7',
     iconBgClass:
@@ -45,7 +32,7 @@ const PART_THEMES = {
       'text-[#0284C7] hover:bg-sky-50/80 dark:text-sky-300 dark:hover:bg-sky-950/50',
     Icon: Calculator,
   },
-  3: {
+  2: {
     label: 'Ngữ văn 2018',
     colorHex: '#BE123C',
     iconBgClass:
@@ -57,6 +44,19 @@ const PART_THEMES = {
     btnClass:
       'text-[#BE123C] hover:bg-rose-50/80 dark:text-rose-300 dark:hover:bg-rose-950/50',
     Icon: BookOpen,
+  },
+  3: {
+    label: 'Toán Chuyên KHTN',
+    colorHex: '#059669',
+    iconBgClass:
+      'bg-emerald-50 text-[#059669] dark:bg-emerald-950/70 dark:text-emerald-300',
+    badgeClass:
+      'bg-emerald-50/80 text-[#065F46] border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
+    barClass: 'bg-[#059669]',
+    textClass: 'text-[#059669] dark:text-emerald-300',
+    btnClass:
+      'text-[#065F46] hover:bg-emerald-50/80 dark:text-emerald-300 dark:hover:bg-emerald-950/50',
+    Icon: Compass,
   },
   4: {
     label: 'Chiến thuật & Casio',
@@ -117,6 +117,9 @@ function getRecentExamHistory() {
 
 export function Dashboard({
   progressMap = {},
+  masteryMap = {},
+  targetMode = 'khtn-so',
+  onChangeTargetMode,
   mistakes = [],
   studyDates = [],
   streak = 0,
@@ -127,20 +130,42 @@ export function Dashboard({
   onOpenPart,
   onNavigateTab,
 }) {
-  const totalLessons = CURRICULUM.length;
+  const [masteryFilter, setMasteryFilter] = useState('red');
+  const visibleStages = useMemo(
+    () => (targetMode === 'so-hn' ? STAGES.filter((s) => s.id !== 3) : STAGES),
+    [targetMode]
+  );
+  const visibleCurriculum = useMemo(
+    () => (targetMode === 'so-hn' ? CURRICULUM.filter((c) => c.stage !== 3) : CURRICULUM),
+    [targetMode]
+  );
+  const totalLessons = visibleCurriculum.length;
   const daysToExam = useMemo(() => getDaysUntilEndOfMay(), []);
   const recentExams = useMemo(() => getRecentExamHistory(), []);
 
   const resumeLesson = useMemo(() => {
     if (lastLessonId) {
-      const found = CURRICULUM.find((item) => item.id === lastLessonId);
+      const found = visibleCurriculum.find((item) => item.id === lastLessonId);
       if (found) return found;
     }
-    return CURRICULUM[0];
-  }, [lastLessonId]);
+    return visibleCurriculum[0] || CURRICULUM[0];
+  }, [lastLessonId, visibleCurriculum]);
+
+  const masteryStats = useMemo(() => {
+    const red = [];
+    const yellow = [];
+    const green = [];
+    for (const item of visibleCurriculum) {
+      const m = masteryMap[item.id];
+      if (m === 'red') red.push(item);
+      else if (m === 'yellow') yellow.push(item);
+      else if (m === 'green') green.push(item);
+    }
+    return { red, yellow, green };
+  }, [visibleCurriculum, masteryMap]);
 
   const stats = useMemo(() => {
-    const stageStats = STAGES.map((stage) => {
+    const stageStats = visibleStages.map((stage) => {
       const lessons = CURRICULUM.filter((item) => item.stage === stage.id).sort((a, b) =>
         compareLessonId(a.id, b.id)
       );
@@ -176,7 +201,7 @@ export function Dashboard({
       completionPercent,
       stageStats,
     };
-  }, [progressMap, totalLessons]);
+  }, [progressMap, totalLessons, visibleStages]);
 
   const recent7Days = useMemo(() => getRecent7Days(studyDates), [studyDates]);
   const safeGoal = Math.max(1, dailyGoal || 2);
@@ -185,6 +210,37 @@ export function Dashboard({
 
   return (
     <div className="space-y-7 pb-14">
+      {/* TẦNG 0: Nút gạt 2 chế độ mục tiêu */}
+      <section className="card-hub px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">
+          Chế độ mục tiêu ôn thi:
+        </div>
+        <div className="inline-flex flex-wrap items-center gap-1.5 rounded-xl bg-slate-100 dark:bg-[#0B1311] p-1 border border-slate-200 dark:border-[#1E322C]">
+          <button
+            type="button"
+            onClick={() => onChangeTargetMode?.('so-hn')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              targetMode === 'so-hn'
+                ? 'bg-[#0284C7] text-white shadow-xs'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
+            }`}
+          >
+            🎯 Công lập Sở Hà Nội
+          </button>
+          <button
+            type="button"
+            onClick={() => onChangeTargetMode?.('khtn-so')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              targetMode === 'khtn-so'
+                ? 'bg-[#065F46] text-white shadow-xs'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
+            }`}
+          >
+            🚀 Chuyên KHTN + Sở Hà Nội
+          </button>
+        </div>
+      </section>
+
       {/* TẦNG 1: Hero Strip hiện đại với Lưới tọa độ Toán học tinh tế */}
       <section className="card-hub-elevated math-grid-bg p-6 lg:p-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -266,8 +322,12 @@ export function Dashboard({
         </div>
       </section>
 
-      {/* TẦNG 2: Lưới 4 Thẻ Học phần Gọn gàng (4-Column Subject Cards) */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {/* TẦNG 2: Lưới Thẻ Chặng học tập */}
+      <section
+        className={`grid grid-cols-1 sm:grid-cols-2 ${
+          visibleStages.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
+        } gap-5`}
+      >
         {stats.stageStats.map((stage) => {
           const theme = PART_THEMES[stage.id] || PART_THEMES[1];
           const PartIcon = theme.Icon;
@@ -287,7 +347,7 @@ export function Dashboard({
                     <span
                       className={`font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${theme.badgeClass}`}
                     >
-                      Phần {stage.id}
+                      Chặng {stage.id}
                     </span>
                   </div>
                   <span className="font-mono tabular-nums text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -326,13 +386,81 @@ export function Dashboard({
                   onClick={() => onOpenPart?.(stage.id)}
                   className={`w-full inline-flex items-center justify-between pt-3 border-t border-slate-100 dark:border-[#1E322C] px-1 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${theme.btnClass}`}
                 >
-                  <span>Vào lộ trình Phần {stage.id}</span>
+                  <span>Vào lộ trình Chặng {stage.id}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
             </article>
           );
         })}
+      </section>
+
+      {/* TẦNG 2.5: Tự đánh giá làm chủ 3 mức (🔴 / 🟡 / 🟢) */}
+      <section className="card-hub p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+              Mức độ làm chủ kiến thức (Tự đánh giá 3 mức)
+            </h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Chọn bộ lọc để mở lại ngay những bài còn vướng hoặc làm chậm.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {[
+              { id: 'red', label: `🔴 Chưa hiểu rõ (${masteryStats.red.length})`, activeClass: 'bg-rose-600 text-white border-rose-600' },
+              { id: 'yellow', label: `🟡 Hiểu nhưng chậm (${masteryStats.yellow.length})`, activeClass: 'bg-amber-500 text-white border-amber-500' },
+              { id: 'green', label: `🟢 Đã làm chủ (${masteryStats.green.length})`, activeClass: 'bg-emerald-600 text-white border-emerald-600' },
+            ].map((pill) => (
+              <button
+                key={pill.id}
+                type="button"
+                onClick={() => setMasteryFilter(pill.id)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                  masteryFilter === pill.id
+                    ? pill.activeClass
+                    : 'bg-slate-50 dark:bg-[#0B1311] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-[#1E322C]'
+                }`}
+              >
+                {pill.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {(masteryFilter === 'red'
+            ? masteryStats.red
+            : masteryFilter === 'yellow'
+              ? masteryStats.yellow
+              : masteryStats.green
+          ).length === 0 ? (
+            <span className="text-xs text-slate-500 dark:text-slate-400">
+              Chưa có bài nào được đánh dấu ở mức này. Hãy tự đánh giá ở Tab 4 trong mỗi bài học.
+            </span>
+          ) : (
+            (masteryFilter === 'red'
+              ? masteryStats.red
+              : masteryFilter === 'yellow'
+                ? masteryStats.yellow
+                : masteryStats.green
+            )
+              .slice(0, 12)
+              .map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onOpenLesson?.(item.id)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0B1311] border border-slate-200 dark:border-[#1E322C] hover:border-[#065F46] text-xs font-semibold text-slate-800 dark:text-slate-200 cursor-pointer"
+                >
+                  <span className="font-mono font-bold text-[#065F46] dark:text-emerald-300">
+                    {item.id}
+                  </span>
+                  <span className="truncate max-w-[220px]">{item.title}</span>
+                </button>
+              ))
+          )}
+        </div>
       </section>
 
       {/* TẦNG 3: Khu vực Theo dõi Nhịp độ & Sổ tay Lỗi sai (Bento 7 / 5) */}

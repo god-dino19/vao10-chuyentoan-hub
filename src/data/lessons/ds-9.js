@@ -1,12 +1,54 @@
 export default {
   id: 'ds-9',
   title: 'Phương trình vô tỉ nhân liên hợp & khóa phần trong ngoặc',
-  part: 1,
+  part: 3,
   subject: 'Đại số & BĐT',
   level: 'Nâng cao',
   examWeight: '1.5 – 2.0 điểm (Câu 1.1 Vòng 1 & Vòng 2 KHTN)',
   estimatedTime: '20 phút',
   isPlaceholder: false,
+  labId: 'conjugate-balancer',
+  labPrompt: 'Dùng thanh trượt thử nhanh $x_0$ làm triệt tiêu hai vế rồi quan sát biểu thức liên hợp và phần trong ngoặc đổi dấu như thế nào.',
+  summary30s: {
+    examTarget: 'Câu 1 Vòng 1 hoặc Vòng 2 Chuyên KHTN (1.5 – 2.0 điểm)',
+    coreIdea: 'Dò nghiệm $x_0$ trong 30 giây, trừ đúng $\\sqrt{A(x_0)}$ (nếu nghiệm hữu tỉ) hoặc biểu thức bậc nhất $ax+b$ (nếu nghiệm vô tỉ) rồi nhân liên hợp để kéo nhân tử chung $(x - x_0)$ hoặc $(x^2+px+q)$ ra ngoài và khóa chặt phần còn lại $> 0$.',
+  },
+  symbolGlossary: [
+    {
+      symbol: '$\\sqrt{A} - \\sqrt{B} = \\frac{A - B}{\\sqrt{A} + \\sqrt{B}}$',
+      meaning: 'Hằng đẳng thức nhân liên hợp bậc hai khi $\\sqrt{A} + \\sqrt{B} > 0$.',
+      example: '$\\sqrt{x+4} - 2 = \\frac{(x+4) - 4}{\\sqrt{x+4} + 2} = \\frac{x}{\\sqrt{x+4} + 2}$.',
+    },
+    {
+      symbol: 'Khóa phần trong ngoặc',
+      meaning: 'Chứng minh biểu thức $G(x)$ còn lại sau khi đặt nhân tử chung luôn dương ($> 0$) hoặc luôn âm ($< 0$) trên toàn bộ ĐKXĐ.',
+      example: 'Với $x \\ge 0$, $\\frac{1}{\\sqrt{x+4}+2} + \\frac{1}{\\sqrt{x+1}+1} > 0$ (tổng hai số dương nên vô nghiệm).',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Nhân liên hợp khi nhẩm được $x_0 = 0$',
+    statement: 'Giải phương trình $\\sqrt{x + 4} - 2 = x$.',
+    steps: [
+      'ĐKXĐ: $x \\ge -4$. Nhẩm nhanh thấy $x = 0$ là nghiệm vì $\\sqrt{4} - 2 = 0$.',
+      'Nhân liên hợp vế trái: $\\frac{(x + 4) - 4}{\\sqrt{x + 4} + 2} = x \\iff x\\left(\\frac{1}{\\sqrt{x + 4} + 2} - 1\\right) = 0$.',
+      'Với mọi $x \\ge -4$, ta có $\\sqrt{x + 4} \\ge 0 \\implies \\sqrt{x + 4} + 2 \\ge 2 \\implies \\frac{1}{\\sqrt{x + 4} + 2} \\le \\frac{1}{2} < 1$.',
+      'Vậy phần trong ngoặc luôn âm ($< 0$), nên phương trình chỉ có nghiệm $x = 0$.',
+    ],
+  },
+  mustProveBox: [
+    'Trước khi nhân liên hợp, phải chỉ rõ mẫu liên hợp $\\sqrt{A} + \\sqrt{B} > 0$ (hoặc khác $0$ trên ĐKXĐ).',
+    'Nếu đặt nhân tử chung ra ngoài được dạng $P(x) \\cdot G(x) = 0$, bắt buộc phải chứng minh chặt chẽ $G(x) > 0$ hoặc $G(x) < 0$ trên toàn bộ ĐKXĐ mới được suy ra $P(x) = 0$.',
+  ],
+  mistakeCompare: [
+    {
+      wrong: 'Thấy phần trong ngoặc toàn dấu cộng là kết luận luôn $> 0$ mà không kiểm tra dấu của các hạng tử còn lại.',
+      right: 'Tách thành tổng các phân thức có tử dương (ví dụ $1$, $2x + 1$ với $x \\ge 0$) và mẫu dương để chứng minh từng số hạng $> 0$.',
+    },
+    {
+      wrong: 'Trừ sai hằng số $x_0$: phương trình có nghiệm $x = 1$ nhưng lại lấy $\\sqrt{x+3} - 1$ thay vì $\\sqrt{x+3} - 2$.',
+      right: 'Thay $x_0$ vào từng căn để biết giá trị cần trừ: tại $x = 1$, $\\sqrt{1+3} = 2$ nên phải ghép $\\sqrt{x+3} - 2$.',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -56,6 +98,8 @@ export default {
         '$$\\iff 2x\\left(\\frac{1}{\\sqrt{x^2 + 2x + 4} + \\sqrt{x^2 + 4}} + \\frac{1}{\\sqrt{3x + 1} + \\sqrt{x + 1}}\\right) = 0.$$\n' +
         'Vì với mọi $x \\ge -\\frac{1}{3}$, cả hai phân thức trong ngoặc đều dương nên tổng của chúng luôn dương.\n' +
         'Do đó phương trình tương đương với $x = 0$ (thỏa mãn $x \\ge -\\frac{1}{3}$). Vậy tập nghiệm của phương trình là $S = \\{0\\}$.',
+      whyBox:
+        'Quy trình 30 giây dò nghiệm: thử ngay biên ĐKXĐ $x = -\\frac{1}{3}$ (không thỏa) và các số nguyên nhỏ $x = 0, 1, -1$ (hoặc bấm Casio `SHIFT` `SOLVE`). Thấy $x = 0$ thỏa mãn thì kiểm tra giá trị từng căn tại $x = 0$: $\\sqrt{3x+1} = 1$ và $\\sqrt{x+4} = 2$. Vì vậy ta thêm bớt $-1$ và $+2$ (chú ý dấu trừ ở $\\sqrt{x+4}$) để ép cả hai căn đều bằng $0$ tại $x = 0$ rồi mới nhân liên hợp.',
     },
     {
       id: 'ds9-ex2',
@@ -79,6 +123,8 @@ export default {
         '- Suy ra $\\sqrt{2x^2 + x + 2} + \\sqrt{x^2 + 3} > \\sqrt{x^2 + x + 1} + \\sqrt{2}$ với mọi $x \\in \\mathbb{R}$.\n' +
         '- Do đó $\\frac{1}{\\sqrt{2x^2 + x + 2} + \\sqrt{x^2 + 3}} - \\frac{1}{\\sqrt{x^2 + x + 1} + \\sqrt{2}} < 0$ với mọi $x \\in \\mathbb{R}$.\n\n' +
         'Vậy phương trình tương đương $x^2 + x - 1 = 0 \\iff x = \\frac{-1 \\pm \\sqrt{5}}{2}$ (cả hai đều thỏa mãn $\\mathbb{R}$).',
+      whyBox:
+        'Tại sao khi nghiệm vô tỉ (không nhẩm được số nguyên $x_0$) lại nghĩ ra trừ $(x + 1)$? Vì nếu nghiệm là nghiệm của tam thức bậc hai $x^2 + x - 1 = 0$ (bấm Casio ra $x_1 \\approx 0.618,\\; x_2 \\approx -1.618$, thấy $x_1 + x_2 = -1,\\; x_1 x_2 = -1$), ta biết căn thức $\\sqrt{x^2 + 3x + 3}$ phải triệt tiêu với một biểu thức bậc nhất $ax + b$. Đặt $x^2 + 3x + 3 - (ax+b)^2$ chia hết cho $x^2 + x - 1$ sẽ tìm ra ngay $ax + b = x + 1$!',
     },
   ],
   quickQuiz: {
@@ -109,8 +155,64 @@ export default {
         correctIndex: 1,
         explanation: 'Phải xét riêng $C = 0$ (hoặc chứng minh $\\sqrt{A} - \\sqrt{B} \\neq 0$) trước khi chia.',
       },
+      {
+        id: 'ds9-q3',
+        prompt: 'Muốn kéo nhân tử $(x - 2)$ ra khỏi biểu thức $\\sqrt{2x + 5} - \\dots$, số cần trừ đi là:',
+        options: ['$2$', '$3$', '$5$', '$9$'],
+        correctIndex: 1,
+        explanation: 'Thay $x = 2$ vào căn thức: $\\sqrt{2\\cdot 2 + 5} = \\sqrt{9} = 3$. Vậy phải trừ đi $3$.',
+      },
     ],
   },
+  exercises: [
+    {
+      id: 'ds9-bt1',
+      title: 'Bài 1 (Nhân liên hợp nghiệm hữu tỉ)',
+      source: 'Đề thi thử Chuyên KHTN',
+      statement: `Giải phương trình:
+$$\\sqrt{x + 3} - \\sqrt{5 - x} = 2x - 2$$`,
+      hints: [
+        'ĐKXĐ: $-3 \\le x \\le 5$. Nhẩm thử $x = 1$: vế trái $= 2 - 2 = 0$, vế phải $= 0$.',
+        'Ghép $(\\sqrt{x+3} - 2) + (2 - \\sqrt{5-x}) = 2(x - 1)$ rồi nhân liên hợp cho từng căn.',
+      ],
+      solution: `**Bước 1:** ĐKXĐ: $-3 \\le x \\le 5$.
+Thử tại $x = 1$ thấy thỏa mãn ($2 - 2 = 0$). Ta viết lại phương trình:
+$$(\\sqrt{x + 3} - 2) + (2 - \\sqrt{5 - x}) = 2(x - 1)$$
+
+**Bước 2:** Nhân liên hợp từng hạng tử (vì $\\sqrt{x+3} + 2 > 0$ và $2 + \\sqrt{5-x} > 0$):
+$$\\frac{x - 1}{\\sqrt{x + 3} + 2} + \\frac{x - 1}{2 + \\sqrt{5 - x}} - 2(x - 1) = 0$$
+$$(x - 1)\\left(\\frac{1}{\\sqrt{x + 3} + 2} + \\frac{1}{2 + \\sqrt{5 - x}} - 2\\right) = 0$$
+
+**Bước 3:** Khóa phần trong ngoặc:
+Với mọi $-3 \\le x \\le 5$, ta có $\\sqrt{x+3} \\ge 0 \\implies \\frac{1}{\\sqrt{x+3} + 2} \\le \\frac{1}{2}$ và $\\sqrt{5-x} \\ge 0 \\implies \\frac{1}{2 + \\sqrt{5-x}} \\le \\frac{1}{2}$.
+Cộng vế theo vế suy ra:
+$$\\frac{1}{\\sqrt{x + 3} + 2} + \\frac{1}{2 + \\sqrt{5 - x}} - 2 \\le \\frac{1}{2} + \\frac{1}{2} - 2 = -1 < 0$$
+Vậy phần trong ngoặc luôn âm, phương trình chỉ có nghiệm duy nhất $x = 1$ (thỏa mãn ĐKXĐ).`,
+    },
+    {
+      id: 'ds9-bt2',
+      title: 'Bài 2 (Nhân liên hợp chứa đa thức bậc hai)',
+      source: 'Đề ôn tập Chuyên KHTN',
+      statement: `Giải phương trình:
+$$\\sqrt{3x + 1} + \\sqrt{x + 4} = 3 - x^2$$`,
+      hints: [
+        'ĐKXĐ: $x \\ge -\\frac{1}{3}$. Nhẩm thấy $x = 0$ thỏa mãn ($1 + 2 = 3$).',
+        'Ghép $(\\sqrt{3x+1} - 1) + (\\sqrt{x+4} - 2) + x^2 = 0$, nhân liên hợp từng căn rồi chứng minh phần trong ngoặc $> 0$ trên $x \\ge -\\frac{1}{3}$.',
+      ],
+      solution: `**Bước 1:** ĐKXĐ: $x \\ge -\\frac{1}{3}$.
+Nhẩm thấy $x = 0$ là nghiệm ($1 + 2 = 3$). Ta viết lại phương trình:
+$$(\\sqrt{3x + 1} - 1) + (\\sqrt{x + 4} - 2) + x^2 = 0$$
+
+**Bước 2:** Nhân liên hợp từng căn (các mẫu $\\sqrt{3x+1}+1 > 0$, $\\sqrt{x+4}+2 > 0$):
+$$\\frac{3x}{\\sqrt{3x + 1} + 1} + \\frac{x}{\\sqrt{x + 4} + 2} + x^2 = 0$$
+$$x\\left(\\frac{3}{\\sqrt{3x + 1} + 1} + \\frac{1}{\\sqrt{x + 4} + 2} + x\\right) = 0$$
+
+**Bước 3:** Khóa phần trong ngoặc $G(x) = \\frac{3}{\\sqrt{3x+1}+1} + \\frac{1}{\\sqrt{x+4}+2} + x$ trên $x \\ge -\\frac{1}{3}$:
+- Nếu $x \\ge 0$: hiển nhiên cả 3 hạng tử đều không âm và 2 phân thức đầu $> 0$, nên $G(x) > 0$.
+- Nếu $-\\frac{1}{3} \\le x < 0$: ta có $0 \\le \\sqrt{3x + 1} < 1 \\implies \\sqrt{3x + 1} + 1 < 2 \\implies \\frac{3}{\\sqrt{3x+1}+1} > \\frac{3}{2}$. Trong khi $x \\ge -\\frac{1}{3}$ và $\\frac{1}{\\sqrt{x+4}+2} > 0$, nên $G(x) > \\frac{3}{2} - \\frac{1}{3} = \\frac{7}{6} > 0$.
+Vậy $G(x) > 0$ với mọi $x \\ge -\\frac{1}{3}$, phương trình chỉ có nghiệm duy nhất $x = 0$.`,
+    },
+  ],
   mindMap: {
     nodes: [
       { id: 'root', label: 'PT vô tỉ nhân liên hợp', level: 0, x: 340, y: 20 },

@@ -1,7 +1,7 @@
 export default {
   id: 'so-5',
   title: 'Kỹ thuật Kẹp khoảng giá trị tìm x thực (x ∈ ℝ) để P nguyên',
-  part: 2,
+  part: 1,
   subject: 'Toán Sở HN',
   level: 'Phân loại 8–10',
   examWeight: '0.5 điểm (Câu II.3 Đề chính thức Sở HN 2026 – Dạng 5)',
@@ -13,6 +13,48 @@ export default {
     subtitle: 'Từ −4/3 < P < 1, chỉ có đúng 2 số nguyên lọt vào khoảng là P = −1 và P = 0',
     caption: 'Bẫy chí tử năm 2026: Học sinh xét ước của 7 chỉ tìm ra x = 16 mà bỏ sót mất nghiệm phân số x = 1/4!',
   },
+  summary30s: {
+    targetQuestion: 'Câu II.3 (Đề chính thức Sở HN 2026 — Dạng 5)',
+    points: '0,5 điểm',
+    coreIdea: 'Đề hỏi **"tìm $x$"** (không có chữ nguyên) $\\implies$ chặn hai đầu $m < P < n$, liệt kê số nguyên trong khoảng rồi giải tìm $x \\in \\mathbb{R}$.',
+  },
+  symbolGlossary: [
+    {
+      symbol: '$x \\in \\mathbb{R}$ (Số thực)',
+      meaning: 'Mọi số thập phân, phân số, số nguyên hay số vô tỉ thỏa mãn ĐKXĐ (không bị ép phải là số nguyên).',
+      tinyExample: 'Nghiệm $x = \\frac{1}{4}$ là số thực hợp lệ (dù không phải số nguyên).',
+    },
+    {
+      symbol: 'Kẹp khoảng $m < P < n$',
+      meaning: 'Chặn được cả đầu dưới $m$ lẫn đầu trên $n$ của biểu thức $P$ để biết chỉ có hữu hạn số nguyên lọt vào giữa.',
+      tinyExample: '$-\\frac{4}{3} < P < 1$: giữa $-1,33$ và $1$ chỉ có $2$ số nguyên là $-1$ và $0$.',
+    },
+  ],
+  labPrompt: 'Di chuyển thanh trượt $x$ trên trục số ở sơ đồ kẹp khoảng để thấy dù $x$ tiến tới vô cùng, $P$ luôn nằm kẹp giữa $-\\frac{4}{3}$ và $1$, và đi qua đúng $2$ vạch nguyên $-1, 0$.',
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1 — Đối chiếu trực tiếp với Bài so-4)',
+    statement: 'Tìm **tất cả các giá trị của $x$** ($x \\ge 0$) để biểu thức $P = \\frac{4}{\\sqrt{x}+1}$ nhận giá trị nguyên.',
+    steps: [
+      'Bước 1: Đề KHÔNG nói "$x$ nguyên", nên ta dùng kỹ thuật kẹp khoảng giá trị.',
+      'Bước 2: Vì $x \\ge 0 \\implies \\sqrt{x}+1 \\ge 1 > 0 \\implies 0 < \\frac{1}{\\sqrt{x}+1} \\le 1 \\implies 0 < P \\le 4$.',
+      'Bước 3: Vì $P \\in \\mathbb{Z}$ nên $P \\in \\{1; 2; 3; 4\\}$.',
+      'Bước 4: Giải lần lượt: $P=1 \\implies x=9$; $P=2 \\implies x=1$; $P=3 \\implies \\sqrt{x}=\\frac{1}{3} \\implies x=\\frac{1}{9}$; $P=4 \\implies x=0$. Kết luận: $x \\in \\{0; \\frac{1}{9}; 1; 9\\}$!',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Đề hỏi *"Tìm tất cả các giá trị của $x$"* mà lại đi xét $\\sqrt{x}+3 \\in \\text{Ư}(7)$ (bỏ sót nghiệm phân số $x = \\frac{1}{4}$).',
+      right: 'Không có chữ **"$x$ nguyên"** thì bắt buộc kẹp khoảng $-\\frac{4}{3} < P < 1$ để lấy $P \\in \\{-1; 0\\}$.',
+    },
+    {
+      wrong: 'Chỉ viết $\\frac{7}{\\sqrt{x}+3} < \\frac{7}{3}$ mà quên viết $0 < \\frac{7}{\\sqrt{x}+3}$ (thiếu đầu chặn trên $P < 1$).',
+      right: 'Vì tử $7 > 0$ và mẫu $\\sqrt{x}+3 > 0$ nên phân số luôn dương: $0 < \\frac{7}{\\sqrt{x}+3} < \\frac{7}{3}$.',
+    },
+    {
+      wrong: 'Quên loại nghiệm trùng ĐKXĐ (ví dụ giải ra $x = 9$ trong khi ĐKXĐ là $x \\neq 9$).',
+      right: 'Mỗi nghiệm $x$ tìm được đều phải ghi rõ *(TMĐK)* hoặc *(Loại vì $x \\neq 9$)*.',
+    },
+  ],
   quickQuiz: {
     title: 'Phản xạ nhanh 1-chạm: Kẹp khoảng giá trị (x ∈ ℝ)',
     subtitle: 'Nhận diện dấu hiệu Dạng 5 và kiểm tra bước chặn hai đầu biểu thức',
@@ -40,6 +82,18 @@ export default {
         ],
         correctIndex: 1,
         explanation: 'Vì $\\sqrt{x} + 3 > 3 > 0$ (cùng dương) nên khi nghịch đảo ta đổi chiều: $0 < \\frac{1}{\\sqrt{x}+3} < \\frac{1}{3}$, nhân hai vế với $7 > 0$ được $0 < \\frac{7}{\\sqrt{x}+3} < \\frac{7}{3}$.',
+      },
+      {
+        id: 'so5-q3',
+        prompt: 'Nếu kẹp được $0 < P \\le \\frac{5}{2}$ với ĐKXĐ $x \\ge 0, x \\neq 9$, giá trị $P = 1$ cho ra $x = 9$. Ta xử lý thế nào?',
+        options: [
+          'Nhận cả $x = 9$',
+          'Loại $x = 9$ vì vi phạm ĐKXĐ $x \\neq 9$',
+          'Đổi dấu ĐKXĐ',
+          'Nhận $\\sqrt{x} = -3$',
+        ],
+        correctIndex: 1,
+        explanation: 'Dù $P = 1$ nằm trong khoảng nguyên, nhưng $x = 9$ làm mẫu ban đầu bằng $0$ nên bắt buộc phải **loại**!',
       },
     ],
   },
@@ -100,6 +154,16 @@ Vì $P \\in \\mathbb{Z}$ nên $P \\in \\{-1; 0\\}$.
 - **Trường hợp 2:** $P = 0 \\iff \\frac{\\sqrt{x}-4}{\\sqrt{x}+3} = 0 \\iff \\sqrt{x} = 4 \\iff x = 16$ (thỏa mãn ĐKXĐ).
 
 Vậy $x \\in \\left\\{\\frac{1}{4};\\; 16\\right\\}$.`,
+      whyBox: [
+        {
+          step: 'Tại sao phải chứng minh $0 < \\frac{7}{\\sqrt{x}+3} < \\frac{7}{3}$ trước rồi mới suy ra $P \\in \\{-1; 0\\}$?',
+          reason: 'Vì chỉ khi chặn được **cả hai đầu** ($-\\frac{4}{3} < P < 1$), ta mới chắc chắn $P$ chỉ có thể là $-1$ hoặc $0$. Nếu thiếu đầu $0 < \\frac{7}{\\sqrt{x}+3}$ thì $P$ có thể âm vô tận ($-2, -3, \\dots$), không liệt kê hết được!',
+        },
+        {
+          step: 'Mẹo bấm Casio kiểm chứng ngay trong phòng thi',
+          reason: 'Nhập `(√X - 4)/(√X + 3)` rồi bấm `CALC` với `X = 0.25` ra đúng `-1`, và `X = 16` ra đúng `0`. Nếu dùng `TABLE` (`MENU 8` / `HOME -> Table`) cho `X` chạy từ `0` đến `20`, sẽ thấy ngay đồ thị $P$ đi từ $-1,33$ tiến dần lên sát $1$.',
+        },
+      ],
     },
   ],
   exercises: [
@@ -108,16 +172,28 @@ Vậy $x \\in \\left\\{\\frac{1}{4};\\; 16\\right\\}$.`,
       title: 'Bài 1',
       source: 'Luyện Dạng 5 (Mẫu bậc nhất)',
       statement: `Cho $P = \\frac{5}{\\sqrt{x}+2}$ với $x \\ge 0, x \\neq 9$. Tìm tất cả các giá trị của $x$ để $P$ nhận giá trị nguyên.`,
-      hint: `Vì $x \\ge 0$ nên $\\sqrt{x} + 2 \\ge 2 > 0 \\implies 0 < P \\le \\frac{5}{2}$. Suy ra $P \\in \\{1; 2\\}$. Nhớ đối chiếu $x \\neq 9$!`,
-      answer: `$P = 1 \\implies \\sqrt{x} = 3 \\implies x = 9$ (**loại** vì ĐKXĐ $x \\neq 9$); $P = 2 \\implies \\sqrt{x} = \\frac{1}{2} \\implies x = \\frac{1}{4}$ (TMĐK). Vậy $x = \\frac{1}{4}$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Đề không yêu cầu $x$ nguyên $\\implies$ kẹp khoảng giá trị $P$ xuất phát từ $\\sqrt{x} \\ge 0$.',
+        'Gợi ý 2 (Nút thắt): $\\sqrt{x}+2 \\ge 2 \\implies 0 < P \\le \\frac{5}{2} \\implies P \\in \\{1; 2\\}$. Giải từng giá trị và nhớ loại $x = 9$.',
+      ],
+      solution: `- Vì $x \\ge 0$ nên $\\sqrt{x}+2 \\ge 2 > 0 \\implies 0 < \\frac{5}{\\sqrt{x}+2} \\le \\frac{5}{2} \\iff 0 < P \\le 2,5$.
+- Vì $P \\in \\mathbb{Z}$ nên $P \\in \\{1; 2\\}$.
+  - $P = 1 \\iff \\sqrt{x}+2 = 5 \\iff \\sqrt{x} = 3 \\iff x = 9$ (**loại** vì ĐKXĐ $x \\neq 9$).
+  - $P = 2 \\iff \\sqrt{x}+2 = \\frac{5}{2} \\iff \\sqrt{x} = \\frac{1}{2} \\iff x = \\frac{1}{4}$ (TMĐK).
+- Vậy $x = \\frac{1}{4}$.`,
     },
     {
       id: 'so5-bt2',
       title: 'Bài 2',
       source: 'Luyện Dạng 5 (Tách phần nguyên)',
       statement: `Cho $Q = \\frac{2\\sqrt{x}+7}{\\sqrt{x}+2}$ với $x > 0$. Tìm tất cả các giá trị của $x$ để $Q \\in \\mathbb{Z}$.`,
-      hint: `Tách $Q = 2 + \\frac{3}{\\sqrt{x}+2}$. Vì $x > 0$ nên $\\sqrt{x} + 2 > 2 \\implies 2 < Q < \\frac{7}{2}$, suy ra $Q = 3$.`,
-      answer: `$Q = 3 \\iff \\frac{3}{\\sqrt{x}+2} = 1 \\iff \\sqrt{x} = 1 \\iff x = 1$ (TMĐK).`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Tách phần nguyên $Q = 2 + \\frac{3}{\\sqrt{x}+2}$ để cô lập $\\sqrt{x}$ ở mẫu.',
+        'Gợi ý 2 (Nút thắt): Từ $x > 0 \\implies \\sqrt{x}+2 > 2 \\implies 0 < \\frac{3}{\\sqrt{x}+2} < \\frac{3}{2} \\implies 2 < Q < 3,5 \\implies Q = 3$.',
+      ],
+      solution: `- Ta có $Q = 2 + \\frac{3}{\\sqrt{x}+2}$.
+- Vì $x > 0 \\implies \\sqrt{x}+2 > 2 > 0 \\implies 0 < \\frac{3}{\\sqrt{x}+2} < \\frac{3}{2} \\implies 2 < Q < 3,5$.
+- Vì $Q \\in \\mathbb{Z}$ nên $Q = 3 \\iff \\frac{3}{\\sqrt{x}+2} = 1 \\iff \\sqrt{x} = 1 \\iff x = 1$ (TMĐK).`,
     },
   ],
   mindMap: {

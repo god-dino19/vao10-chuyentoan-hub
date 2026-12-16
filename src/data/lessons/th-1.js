@@ -1,12 +1,52 @@
 export default {
   id: 'th-1',
   title: 'Nguyên lý Dirichlet & Tam giác hóa đa giác',
-  part: 1,
+  part: 3,
   subject: 'Tổ hợp',
   level: 'Nền tảng',
   examWeight: '1.0 điểm (Câu IV Vòng 1 KHTN)',
   estimatedTime: '20 phút',
   isPlaceholder: false,
+  summary30s: {
+    examTarget: 'Câu IV Vòng 1 hoặc Vòng 2 Chuyên KHTN (1.0 điểm)',
+    coreIdea: 'Nếu xếp $n$ đối tượng vào $k$ chuồng thì có ít nhất $1$ chuồng chứa $\\ge \\lceil n/k \\rceil$ đối tượng (hoặc tổng $S$ gồm $n$ số thì có số $\\le S/n$); khi chia đa giác $k$ đỉnh có $n$ điểm trong thành các tam giác rời nhau, hãy đếm tổng góc theo $2$ cách.',
+  },
+  symbolGlossary: [
+    {
+      symbol: '$\\lceil x \\rceil$',
+      meaning: 'Hàm trần — số nguyên nhỏ nhất không bé hơn $x$.',
+      example: '$\\lceil 11/10 \\rceil = 2$; xếp $25$ viên bi vào $4$ hộp thì có hộp chứa ít nhất $\\lceil 25/4 \\rceil = 7$ viên.',
+    },
+    {
+      symbol: 'Tổng tiền tố $S_k$',
+      meaning: 'Tổng của $k$ phần tử đầu tiên trong dãy: $S_k = a_1 + a_2 + \\dots + a_k$.',
+      example: 'Với dãy $3, 5, 2$: $S_1 = 3,\\; S_2 = 8,\\; S_3 = 10$. Nếu $S_3 \\equiv S_1 \\pmod{7}$ thì $a_2 + a_3 = S_3 - S_1 \\vdots 7$.',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Chọn $5$ số nguyên bất kỳ',
+    statement: 'Chứng minh rằng trong $5$ số nguyên bất kỳ luôn chọn được $2$ số có hiệu chia hết cho $4$.',
+    steps: [
+      'Khi chia một số nguyên cho $4$, có đúng $4$ số dư có thể xảy ra là $0, 1, 2, 3$ (tạo thành $4$ "chuồng").',
+      'Ta có $5$ số nguyên (tương ứng $5$ "chim bồ câu") xếp vào $4$ chuồng số dư trên.',
+      'Theo nguyên lý Dirichlet, chắc chắn có ít nhất $2$ số rơi vào cùng một chuồng, tức là có cùng số dư khi chia cho $4$.',
+      'Hiệu của $2$ số có cùng số dư khi chia cho $4$ luôn chia hết cho $4$.',
+    ],
+  },
+  mustProveBox: [
+    'Công thức đếm số tam giác $T = 2n + k - 2$ KHÔNG có trong SGK — trong bài thi Chuyên KHTN bắt buộc phải viết 3 dòng đếm tổng góc theo hai cách ($T \\cdot 180^\\circ = n \\cdot 360^\\circ + (k - 2) \\cdot 180^\\circ$).',
+    'Với bài toán hình học tổ hợp hỏi diện tích tam giác $\\le S_0$, luôn phải xét riêng trường hợp có $3$ điểm thẳng hàng (tạo tam giác suy biến diện tích $0$) trước khi tam giác hóa.',
+  ],
+  mistakeCompare: [
+    {
+      wrong: 'Viết thẳng "Áp dụng công thức tam giác hóa $T = 2n + k - 2 = 2\\cdot 100 + 5 - 2 = 203$" mà không giải thích.',
+      right: 'Tính tổng số đo góc của $T$ tam giác theo 2 cách: $T \\cdot 180^\\circ = 100 \\cdot 360^\\circ + (5 - 2) \\cdot 180^\\circ \\implies T = 203$.',
+    },
+    {
+      wrong: 'Chia đa giác ngay khi đề chưa cho giả thiết "không có $3$ điểm nào thẳng hàng".',
+      right: 'Chia $2$ trường hợp: TH1 có $3$ điểm thẳng hàng ($S = 0 \\le 1$); TH2 không có $3$ điểm thẳng hàng mới tam giác hóa.',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -49,6 +89,8 @@ export default {
   - Sau $9$ điểm, tổng số tam giác rời nhau tạo thành là $2 + 2 \\cdot 9 = 20$ tam giác.
 - Tổng diện tích của $20$ tam giác này bằng diện tích hình chữ nhật $ABCD$, tức là $4 \\times 5 = 20\\text{ cm}^2$.
 - Theo nguyên lý Dirichlet dạng trung bình, tồn tại ít nhất một tam giác có diện tích không vượt quá $\\frac{20}{20} = 1\\text{ cm}^2$ (đpcm).`,
+      whyBox:
+        'Tại sao trong bài hình chữ nhật $4 \\times 5$ có $9$ điểm bên trong lại phải tách thành $20$ tam giác rời nhau? Vì diện tích hình chữ nhật là $20\\text{ cm}^2$: muốn nguyên lý Dirichlet dạng trung bình chốt ra $\\le 1\\text{ cm}^2$, ta cần tổng số tam giác rời nhau đúng bằng $\\frac{20}{1} = 20$! Cách nối dần từng điểm vào tam giác chứa nó (mỗi điểm tăng thêm $2$ tam giác) chứng minh cực chặt mà không cần nhắc công thức ngoài SGK.',
     },
     {
       id: 'th1-ex2',
@@ -66,24 +108,75 @@ $$S = T \\cdot 180^\\circ$$
 - Suy ra:
 $$T \\cdot 180^\\circ = 100 \\cdot 360^\\circ + 540^\\circ \\implies T = 200 + 3 = 203$$
 - Vậy số tam giác tạo thành là $203$ tam giác.`,
+      whyBox:
+        'Tại sao đề bài KHTN 2026 lại cho kỹ hai điều kiện (i) không có $2$ đoạn cắt nhau ngoài đầu mút và (ii) mỗi tam giác không chứa điểm nào bên trong? Đó chính là 2 điều kiện đảm bảo các tam giác **lát kín hoàn toàn** ngũ giác mà không chồng chéo, nhờ đó quanh mỗi điểm trong có tổng góc đúng $360^\\circ$ và tại $5$ đỉnh tổng góc đúng $540^\\circ$!',
     },
   ],
+  quickQuiz: {
+    title: 'Phản xạ nhanh: Dirichlet & Tam giác hóa đa giác',
+    questions: [
+      {
+        id: 'th1-q1',
+        prompt: 'Một đa giác lồi $6$ đỉnh (lục giác) chứa $10$ điểm bên trong sao cho không có $3$ điểm nào thẳng hàng. Khi chia kín thành các tam giác rời nhau, số tam giác tạo thành là:',
+        options: ['$20$', '$22$', '$24$', '$26$'],
+        correctIndex: 2,
+        explanation: '$T \\cdot 180^\\circ = 10 \\cdot 360^\\circ + (6 - 2) \\cdot 180^\\circ \\implies T = 20 + 4 = 24$ tam giác.',
+      },
+      {
+        id: 'th1-q2',
+        prompt: 'Để chứng minh trong dãy $a_1, a_2, \\dots, a_n$ luôn có một đoạn liên tiếp có tổng chia hết cho $n$, ta dùng Dirichlet cho tập nào?',
+        options: [
+          '$n$ phần tử $a_1, a_2, \\dots, a_n$',
+          '$n$ tổng tiền tố $S_1, S_2, \\dots, S_n$ khi chia cho $n$',
+          '$n + 1$ số tự nhiên đầu tiên',
+          'Các cặp $(a_i, a_j)$',
+        ],
+        correctIndex: 1,
+        explanation: 'Nếu không có $S_i \\vdots n$, thì $n$ tổng $S_1, \\dots, S_n$ chỉ nhận $n - 1$ số dư khác $0$, nên có $S_j - S_i \\vdots n$.',
+      },
+      {
+        id: 'th1-q3',
+        prompt: 'Cần chọn ít nhất bao nhiêu điểm từ một hình vuông cạnh $2\\text{ cm}$ để chắc chắn có $2$ điểm cách nhau không quá $\\sqrt{2}\\text{ cm}$?',
+        options: ['$3$', '$4$', '$5$', '$6$'],
+        correctIndex: 2,
+        explanation: 'Chia hình vuông $2 \\times 2$ thành $4$ hình vuông nhỏ $1 \\times 1$ (đường chéo $\\sqrt{2}$). Theo Dirichlet, cần $4 + 1 = 5$ điểm.',
+      },
+    ],
+  },
   exercises: [
     {
       id: 'th1-bt1',
-      title: 'Bài 1',
+      title: 'Bài 1 (KHTN 2025–2026 Vòng 1 Đợt 1 – Tổng tiền tố)',
       source: 'Đề khảo sát KHTN 2025–2026 Vòng 1 Đợt 1 – Câu IV',
       statement: `Cho $n \\ge 1$ nguyên dương và $a_1, a_2, \\dots, a_n$ là những số nguyên dương. Chứng minh rằng ta có thể tô xanh một số số trong dãy sao cho tổng các số được tô xanh chia hết cho $n$.`,
-      hint: `Xét $n$ tổng tiền tố $S_1 = a_1,\\; S_2 = a_1 + a_2,\\; \\dots,\\; S_n = a_1 + \\dots + a_n$ khi chia cho $n$. Nếu có $S_i \\vdots n$ thì xong; ngược lại, $n$ tổng nhận tối đa $n - 1$ số dư khác $0$, nên theo Dirichlet có $S_i \\equiv S_j \\pmod{n}$ ($i < j$), khi đó $S_j - S_i = a_{i+1} + \\dots + a_j \\vdots n$.`,
-      answer: `Tồn tại đoạn liên tiếp $a_{i+1} + \\dots + a_j$ (hoặc $S_i$) chia hết cho $n$.`,
+      hints: [
+        'Lập $n$ tổng tiền tố $S_1 = a_1,\\; S_2 = a_1 + a_2,\\; \\dots,\\; S_n = a_1 + \\dots + a_n$.',
+        'Xét số dư của $n$ tổng này khi chia cho $n$: nếu có $S_i \\vdots n$ thì tô xanh $a_1, \\dots, a_i$; ngược lại áp dụng Dirichlet cho $n - 1$ số dư khác $0$.',
+      ],
+      solution: `**Bước 1:** Xét $n$ tổng tiền tố sau:
+$$S_1 = a_1, \\quad S_2 = a_1 + a_2, \\quad \\dots, \\quad S_n = a_1 + a_2 + \\dots + a_n$$
+
+**Bước 2:** Xét hai trường hợp khi chia các tổng $S_1, S_2, \\dots, S_n$ cho $n$:
+- **Trường hợp 1:** Tồn tại một tổng $S_k$ chia hết cho $n$. Khi đó chỉ cần tô xanh $k$ số đầu tiên $a_1, a_2, \\dots, a_k$ là xong.
+- **Trường hợp 2:** Không có tổng nào chia hết cho $n$. Khi đó $n$ số $S_1, S_2, \\dots, S_n$ chỉ có thể nhận các số dư trong tập $\\{1, 2, \\dots, n - 1\\}$ gồm $n - 1$ giá trị. Theo nguyên lý Dirichlet, tồn tại hai chỉ số $1 \\le i < j \\le n$ sao cho $S_i$ và $S_j$ có cùng số dư khi chia cho $n$.
+
+**Bước 3:** Khi đó hiệu $S_j - S_i = a_{i+1} + a_{i+2} + \\dots + a_j$ chia hết cho $n$. Ta chỉ cần tô xanh các số $a_{i+1}, \\dots, a_j$ (đpcm).`,
     },
     {
       id: 'th1-bt2',
-      title: 'Bài 2',
+      title: 'Bài 2 (Dirichlet ghép cặp nguyên tố cùng nhau)',
       source: 'Đề kiểm tra KHTN – Dirichlet ghép cặp',
-      statement: `Chọn $n + 1$ số nguyên dương bất kỳ từ tập $\\{1, 2, \\dots, 2n\\}$. Chứng minh rằng trong các số đã chọn luôn tồn tại hai số nguyên tố cùng nhau (hoặc có tổng bằng $2n + 1$).`,
-      hint: `Chia tập $\\{1, 2, \\dots, 2n\\}$ thành $n$ cặp liên tiếp $\\{1, 2\\}, \\{3, 4\\}, \\dots, \\{2n-1, 2n\\}$ (để được $2$ số nguyên tố cùng nhau) hoặc $n$ cặp đối xứng $\\{1, 2n\\}, \\{2, 2n-1\\}, \\dots, \\{n, n+1\\}$ (để được tổng $2n+1$).`,
-      answer: `Có $n + 1$ số rơi vào $n$ cặp nên theo Dirichlet có ít nhất $2$ số cùng cặp.`,
+      statement: `Chọn $n + 1$ số nguyên dương bất kỳ từ tập $\\{1, 2, \\dots, 2n\\}$. Chứng minh rằng trong các số đã chọn luôn tồn tại hai số nguyên tố cùng nhau.`,
+      hints: [
+        'Chia tập $\\{1, 2, \\dots, 2n\\}$ thành $n$ cặp số tự nhiên liên tiếp: $\\{1, 2\\}, \\{3, 4\\}, \\dots, \\{2n-1, 2n\\}$.',
+        'Áp dụng nguyên lý Dirichlet cho $n + 1$ số rơi vào $n$ cặp, rồi chứng minh hai số nguyên liên tiếp luôn nguyên tố cùng nhau.',
+      ],
+      solution: `**Bước 1:** Chia tập $\\{1, 2, \\dots, 2n\\}$ thành $n$ nhóm (cặp) rời nhau gồm hai số nguyên liên tiếp:
+$$A_1 = \\{1, 2\\}, \\quad A_2 = \\{3, 4\\}, \\quad \\dots, \\quad A_n = \\{2n - 1, 2n\\}$$
+
+**Bước 2:** Ta chọn $n + 1$ số phân biệt từ $n$ nhóm trên. Theo nguyên lý Dirichlet, phải có ít nhất một nhóm $A_k = \\{2k - 1, 2k\\}$ bị chọn cả $2$ số.
+
+**Bước 3:** Gọi $d = \\gcd(2k - 1, 2k)$. Khi đó $d \\mid 2k - (2k - 1) = 1 \\implies d = 1$. Vậy hai số đó nguyên tố cùng nhau (đpcm).`,
     },
   ],
   mindMap: {

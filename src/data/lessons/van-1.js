@@ -7,6 +7,41 @@ export default {
   examWeight: 'Toàn đề 10.0 điểm (Sở HN & Chuyên KHTN)',
   estimatedTime: '10 phút',
   isPlaceholder: false,
+  summary30s: {
+    examTarget: 'Toàn đề Ngữ văn 120 phút (Sở HN & Chuyên KHTN)',
+    coreIdea: 'Đề Văn GDPT 2018 dùng 100% ngữ liệu ngoài SGK và chấm 3 năng lực thực chất: Đọc hiểu tín hiệu văn bản, Phân tích chặt ~200 chữ và NLXH có căn cứ — học sinh tự nhiên thắng nhờ viết trực diện, bỏ văn mẫu sáo rỗng.',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Ngữ liệu ngoài SGK',
+      meaning: 'Đoạn văn bản (Thơ, Truyện, Kí, Nghị luận, Thông tin) chưa từng học trên lớp, đòi hỏi kỹ năng đọc giải mã tại chỗ.',
+      example: 'Đề Sở HN 2026 chọn bài thơ "Trăng trong rừng và những đứa trẻ" của Thanh Thảo.',
+    },
+    {
+      symbol: 'Môn điều kiện (KHTN)',
+      meaning: 'Điểm Văn không cộng vào điểm xét tuyển lớp chuyên Toán/Tin, nhưng bắt buộc đạt từ 4,0 trở lên.',
+      example: 'Lấy chắc 1,0đ trắc nghiệm Tiếng Việt + 2,5đ Đọc hiểu + 2,0đ Viết là vượt mốc an toàn.',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Cắt bỏ cụm từ sáo rỗng trong 15 giây',
+    statement: 'Sửa câu sau cho hết sáo rỗng: *"Trong xã hội hiện đại ngày nay, tình cảm gia đình là ngọn hải đăng soi sáng bước chân ta trên đường đời."*',
+    steps: [
+      'Gạch bỏ phần rào đón thừa: *"Trong xã hội hiện đại ngày nay"* (tốn chữ, không mang thông tin).',
+      'Thay ẩn dụ mòn *"ngọn hải đăng soi sáng"* bằng cơ chế tác động thật: *"điểm tựa tinh thần giúp mỗi người giữ bình tĩnh trước áp lực"*.',
+      'Câu hoàn chỉnh sắc nét: *"Giữa nhịp sống nhiều áp lực, gia đình chính là điểm tựa tinh thần giúp mỗi người giữ vững sự bình tĩnh và lòng tự trọng."*',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Học tủ thể loại Thơ vì thấy Sở HN 2025 và 2026 đều ra Thơ.',
+      right: 'Ôn đủ cả 5 thể loại (Thơ, Truyện, Kí, Nghị luận, Thông tin) vì đề GDPT 2018 xoay vòng tự do (KHTN 2025 đã ra Truyện).',
+    },
+    {
+      wrong: 'Dùng các cụm từ sáo rỗng như "chạm đến trái tim người đọc", "chìa khóa vàng", "bức tranh muôn màu".',
+      right: 'Gọi thẳng sắc thái cảm xúc và cơ chế tác động cụ thể (VD: "giọng thơ trầm lắng, day dứt", "tự nhìn lại cách ứng xử với cha mẹ").',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -67,6 +102,77 @@ Câu 2: Bỏ "khúc ca tuyệt đẹp", "chạm đến trái tim", "dòng chảy
 
 2. *(Kết đoạn NLVH có dư âm thực chất):*
 > "Khép lại bài thơ, giọng thơ trầm lắng và những chi tiết mộc mạc không chỉ khắc sâu sự hy sinh thầm lặng của người mẹ mà còn **khiến người đọc tự nhìn lại cách mình quan tâm, chăm lo thiết thực hơn cho cha mẹ** giữa nhịp sống vội vã."`,
+      whyBox:
+        'Tại sao cách viết mới lại ăn điểm cao hơn dù ngắn hơn? Vì câu 1 đi thẳng vào nghịch lý thực tế của học sinh (dùng AI/lời giải sẵn) và nêu đúng cơ chế *"tự chủ tư duy"*, còn câu 2 thay lời khen chung chung bằng tác động nhận thức cụ thể (*"tự nhìn lại cách quan tâm cha mẹ"*).',
+    },
+  ],
+  quickQuiz: {
+    title: 'Phản xạ nhanh: Bản đồ đề Văn 2018 & Lọc ngôn ngữ',
+    questions: [
+      {
+        id: 'van1-q1',
+        prompt: 'Điểm khác biệt lớn nhất ở Phần I (4,0 điểm Đọc hiểu) giữa đề Sở GD&ĐT Hà Nội và đề Chuyên KHTN là gì?',
+        options: [
+          'Sở HN có 5 câu tự luận Đọc hiểu; KHTN có 4 câu Trắc nghiệm Tiếng Việt (1,0đ) + 4 câu tự luận Đọc hiểu (3,0đ)',
+          'KHTN không thi Đọc hiểu',
+          'Sở HN thi 150 phút, KHTN thi 90 phút',
+          'Sở HN dùng ngữ liệu trong SGK',
+        ],
+        correctIndex: 0,
+        explanation: 'Đề KHTN tách 1,0đ cho 4 câu Trắc nghiệm Tiếng Việt ở đầu bài; nắm chắc phần này giúp an toàn vượt mức điều kiện ≥ 4,0.',
+      },
+      {
+        id: 'van1-q2',
+        prompt: 'Cụm từ nào dưới đây thuộc nhóm sáo rỗng cần loại bỏ để bài văn sắc nét hơn?',
+        options: [
+          '"Giọng thơ trầm lắng, day dứt"',
+          '"Điểm tựa tinh thần khi đối mặt áp lực"',
+          '"Khúc ca tuyệt đẹp lắng đọng mãi theo dòng chảy thời gian"',
+          '"Khiến người đọc tự nhìn lại cách ứng xử với cha mẹ"',
+        ],
+        correctIndex: 2,
+        explanation: '"Khúc ca tuyệt đẹp", "dòng chảy thời gian" là lối khen mòn sáo, lắp vào bài nào cũng được nên không có giá trị phân tích.',
+      },
+      {
+        id: 'van1-q3',
+        prompt: 'Biên độ dung lượng bài NLXH (4,0 điểm) cần luyện tập linh hoạt cho cả Sở HN và Chuyên KHTN là:',
+        options: [
+          'Luôn viết đúng 200 chữ',
+          'Co giãn linh hoạt giữa ~400 chữ (Sở HN / đề thực tế KHTN) và 1,5–2 trang (phụ lục tham khảo KHTN)',
+          'Luôn viết 4 trang giấy thi',
+          'Chỉ cần viết 10 dòng gạch đầu dòng',
+        ],
+        correctIndex: 1,
+        explanation: 'Đọc kỹ yêu cầu số chữ/số trang trên đề thi để co giãn dung lượng khớp quy định, tránh thiếu chữ hoặc quá dài.',
+      },
+    ],
+  },
+  exercises: [
+    {
+      id: 'van1-bt1',
+      title: 'Bài 1 (Lọc ngôn ngữ sáo rỗng trong đoạn NLXH)',
+      source: 'Thực hành kỹ năng viết trực diện',
+      statement: `Viết lại câu văn sau cho trực diện, bỏ toàn bộ cụm từ rào đón và ẩn dụ mòn:
+*"Trong xã hội hiện đại ngày nay, khi công nghệ thông tin phát triển như vũ bão, đọc sách chính là chiếc chìa khóa vàng mở ra chân trời tri thức mới cho thế hệ trẻ."*`,
+      hints: [
+        'Cắt bỏ cụm rào đón "Trong xã hội hiện đại ngày nay..." và ẩn dụ mòn "chiếc chìa khóa vàng", "chân trời tri thức".',
+        'Thay bằng quan sát thực tế (ví dụ thói quen lướt video ngắn) và nêu cơ chế thật của việc đọc sách (rèn tập trung, tư duy phản biện).',
+      ],
+      solution: `**Câu viết lại chuẩn trực diện:**
+*"Giữa thói quen tiếp nhận thông tin chớp nhoáng qua video ngắn, **đọc sách sâu** là cách rèn luyện **năng lực tập trung** và **tư duy phản biện độc lập** cho người trẻ."*`,
+    },
+    {
+      id: 'van1-bt2',
+      title: 'Bài 2 (Phân biệt chiến thuật làm bài Sở HN vs KHTN)',
+      source: 'Tình huống phòng thi Văn 2018',
+      statement: `Một thí sinh thi Chuyên KHTN dành tới 45 phút cho 4 câu Trắc nghiệm Tiếng Việt + 4 câu Đọc hiểu, khiến phần NLXH chỉ còn 25 phút và viết chưa tới 200 chữ (bỏ dở giải pháp). Hãy chỉ ra 2 sai lầm phân bổ và cách sửa.`,
+      hints: [
+        '4 câu Trắc nghiệm Tiếng Việt (1,0đ) chỉ nên làm tối đa 4–5 phút; toàn bộ Phần I (4,0đ) tối đa 30–35 phút.',
+        'Bài NLXH (4,0đ) chiếm tới 40% tổng điểm nên bắt buộc phải giữ tối thiểu 40–45 phút.',
+      ],
+      solution: `**Hai sai lầm & Cách sửa:**
+1. **Sa lầy ở Phần I:** Làm 4 câu trắc nghiệm Tiếng Việt + 4 câu Đọc hiểu (tổng 4,0đ) trong 45 phút là quá chậm. Cần khóa cứng Phần I trong **30 phút** (5 phút trắc nghiệm + 25 phút đọc hiểu).
+2. **Cắt xén thời gian bài NLXH (4,0đ):** Dành tối thiểu **45 phút** cho NLXH để viết đủ 4 đoạn (Mở – Giải thích/Phân tích – Bằng chứng/Phản đề – Giải pháp/Kết) đạt chuẩn ~400 chữ.`,
     },
   ],
   mindMap: {

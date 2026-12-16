@@ -16,7 +16,7 @@ const ERROR_TYPES = [
   'Hình học phẳng (Ngộ nhận / Thiếu TH)',
   'Tổ hợp (Đếm thiếu / Lập luận)',
   'Toán Sở HN (Tính toán / Đơn vị)',
-  'Ngữ văn / Tiếng Anh (Diễn đạt / Ngữ pháp)',
+  'Ngữ văn 2018 (Đọc hiểu / Diễn đạt / Nghị luận)',
 ];
 
 const ERROR_BADGE_STYLES = {
@@ -25,7 +25,7 @@ const ERROR_BADGE_STYLES = {
   'Hình học phẳng (Ngộ nhận / Thiếu TH)': 'bg-rose-50 text-rose-700 border-rose-200',
   'Tổ hợp (Đếm thiếu / Lập luận)': 'bg-amber-50 text-amber-800 border-amber-200',
   'Toán Sở HN (Tính toán / Đơn vị)': 'bg-sky-50 text-sky-700 border-sky-200',
-  'Ngữ văn / Tiếng Anh (Diễn đạt / Ngữ pháp)': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  'Ngữ văn 2018 (Đọc hiểu / Diễn đạt / Nghị luận)': 'bg-emerald-50 text-emerald-700 border-emerald-200',
 };
 
 function getItemProblem(item) {

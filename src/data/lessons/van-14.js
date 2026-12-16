@@ -7,6 +7,41 @@ export default {
   examWeight: 'Bảo toàn 1.0 – 1.5 điểm kỹ thuật phòng thi',
   estimatedTime: '10 phút',
   isPlaceholder: false,
+  summary30s: {
+    examTarget: 'Toàn đề Ngữ văn 120 phút (Chốt cuối lộ trình Ngữ văn)',
+    coreIdea: 'Chia đồng hồ cứng theo 3 trạm khóa: 0–30p xong Phần I (4,0đ) → 30–55p xong Đoạn 200 chữ (2,0đ) → 55–112p viết Bài NLXH (4,0đ) → 112–120p rà soát 6 lỗi mất điểm oan; luôn dành 3 phút nháp trục từ khóa trước khi viết.',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Mốc khóa thời gian',
+      meaning: 'Thời điểm bắt buộc phải dừng phần đang làm để chuyển sang phần tiếp theo, tránh mất thời gian cho bài NLXH 4,0đ.',
+      example: 'Phút 30 khóa Phần I; Phút 55 dừng bút Đoạn NLVH 200 chữ.',
+    },
+    {
+      symbol: 'Nháp trục từ khóa 3 phút',
+      meaning: 'Gạch 3–6 dòng từ khóa ra nháp (không viết cả câu) để chống lạc đề và tăng tốc viết liên tục.',
+      example: 'Ghi 3 dòng: `LĐ1: "thuyền cau" (ẩn dụ) | LĐ2: điệp "rủ" + "chan" | NT: tự do, dân dã`.',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Gạch nháp 3 dòng trong 60 giây',
+    statement: 'Cho đề: *"Viết đoạn 200 chữ phân tích tình cảm người con trong bài Đêm mưa."* Hãy viết nháp trục từ khóa 3 dòng.',
+    steps: [
+      'Dòng 1 (LĐ1): *"mới hay"*, nhịp 4/2 + *"nhà dột, gió lùa"* $\\implies$ thảng thốt, xót xa.',
+      'Dòng 2 (LĐ2): đối lập *"đánh giặc suốt đời"* vs *"một nơi mẹ nằm"* + *"vẫn không"* $\\implies$ ân hận, day dứt.',
+      'Dòng 3 (NT & Hợp): lục bát mộc mạc + nhắc ta chăm lo cha mẹ thiết thực hơn.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Viết tắt trong bài thi Văn: "Qua BPTT nhân hóa, TG cho thấy HS cần..." hoặc dùng ký hiệu "=>", "+".',
+      right: 'Viết đầy đủ bằng chữ chuẩn mực: "biện pháp tu từ", "tác giả", "học sinh", "suy ra".',
+    },
+    {
+      wrong: 'Dùng bút xóa khi viết nhầm tên tác giả hoặc chép nguyên cả câu dài khi đề chỉ hỏi "ghi lại 2 từ ngữ".',
+      right: 'Dùng thước gạch 1 nét mảnh ngang qua chữ sai; đề hỏi đơn vị nào trích đúng đơn vị đó.',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -59,6 +94,79 @@ export default {
       hint: `Nhớ Mốc khóa 2 (phút 55 dừng bút dứt khoát) và quy tắc gạch 1 nét mảnh bằng thước (không dùng bút xóa).`,
       solution: `1. **Xử lý ở phút 52:** Không cố mở rộng thêm ví dụ phụ. Dùng 3 phút còn lại viết thật gọn **Câu 7 (1 câu đánh giá nghệ thuật)** và **Câu 8 (1 câu kết đoạn)** để đóng gọn đoạn văn ở khoảng 18–20 dòng đúng **phút 55**, dành trọn 57 phút cho bài NLXH 4,0 điểm.
 2. **Xử lý ở phút 114:** Dùng thước kẻ gạch **1 nét mảnh ngang qua** chỗ viết sai tên tác giả / chữ viết tắt, rồi viết chữ đúng đầy đủ (*học sinh*, *biện pháp tu từ*) gọn gàng ngay bên cạnh hoặc phía trên bằng cùng một màu mực. Tuyệt đối không dùng bút xóa hoặc tô đen đè lên chữ.`,
+      whyBox:
+        'Tại sao quy tắc "Phút 55 dừng bút NLVH" lại sống còn? Vì bài NLXH chiếm tới **4,0 điểm** (gấp đôi đoạn 200 chữ). Cố viết thêm 5–10 phút cho đoạn 200 chữ nhiều nhất chỉ vớt được +0,25đ, nhưng làm bài NLXH bị cụt kết bài hoặc thiếu giải pháp có thể mất tới 1,0–1,5đ!',
+    },
+  ],
+  quickQuiz: {
+    title: 'Phản xạ nhanh: Chiến thuật 120 phút phòng thi Văn',
+    questions: [
+      {
+        id: 'van14-q1',
+        prompt: 'Hai mốc khóa thời gian bắt buộc phải đóng gọn Phần I (4,0đ) và Đoạn NLVH 200 chữ (2,0đ) trong đề 120 phút là:',
+        options: [
+          'Phút 45 và Phút 90',
+          'Phút 30 (xong Phần I) và Phút 55 (dừng bút Đoạn NLVH 200 chữ)',
+          'Phút 60 và Phút 100',
+          'Phút 20 và Phút 40',
+        ],
+        correctIndex: 1,
+        explanation: 'Chốt Phần I ở phút 30 và NLVH ở phút 55 giúp giữ trọn 57 phút cho bài NLXH (4,0đ) và 8 phút rà soát cuối giờ.',
+      },
+      {
+        id: 'van14-q2',
+        prompt: 'Cách sửa lỗi viết nhầm từ trong bài thi Ngữ văn đúng quy chế là:',
+        options: [
+          'Dùng bút xóa trắng xóa sạch chữ sai',
+          'Dùng thước kẻ gạch một nét mảnh ngang qua chữ sai rồi viết chữ đúng bên cạnh bằng cùng màu mực',
+          'Tô đen kín chữ sai',
+          'Xin tờ giấy thi mới ở phút 118',
+        ],
+        correctIndex: 1,
+        explanation: 'Không được dùng bút xóa trong phòng thi; gạch một nét mảnh bằng thước vừa sạch vừa an toàn quy chế.',
+      },
+      {
+        id: 'van14-q3',
+        prompt: 'Khi đề Đọc hiểu hỏi *"ghi lại hai từ ngữ chỉ thiên nhiên"*, thí sinh nên làm thế nào?',
+        options: [
+          'Chép nguyên cả khổ thơ 4 dòng',
+          'Trích đúng 2 từ/cụm từ ngắn chỉ thiên nhiên đặt trong ngoặc kép',
+          'Viết một đoạn văn 100 chữ phân tích thiên nhiên',
+          'Chỉ ghi số lượng "có 2 từ"',
+        ],
+        correctIndex: 1,
+        explanation: 'Trả lời trúng đơn vị ngôn ngữ được hỏi giúp ăn trọn 0,5đ câu Nhận biết.',
+      },
+    ],
+  },
+  exercises: [
+    {
+      id: 'van14-bt1',
+      title: 'Bài 1 (Lập dàn ý nháp 3 phút cho đề NLXH)',
+      source: 'Thực hành nháp 3 phút',
+      statement: `Cho đề NLXH: *"Giải pháp cân bằng giữa việc học và sử dụng mạng xã hội ở học sinh lớp 9."* Hãy gạch ra **6 dòng từ khóa** dàn ý nháp trong 90 giây.`,
+      hints: [
+        'Gợi ý 1: Không viết cả câu dài — mỗi đoạn chỉ ghi 4–6 từ khóa.',
+        'Gợi ý 2: Đủ 6 dòng: Mở (nghịch lý) → Thực trạng/Hệ lụy → Nguyên nhân → Giải pháp + Dẫn chứng → Phản đề → Hành động.',
+      ],
+      solution: `**Dàn ý nháp 6 dòng chuẩn:**
+1. **Mở:** Nghịch lý *"học 30p – lướt 2h"* $\\implies$ cần cân bằng.
+2. **Thực trạng/Hậu quả:** Mất tập trung, ngủ muộn, giảm đọc sâu (PISA 2025: 59% yếu đọc hiểu).
+3. **Nguyên nhân:** Thuật toán video ngắn, thiếu kỷ luật cá nhân.
+4. **Giải pháp + DC:** Quy tắc *"tắt thông báo khi học"*, giới hạn 30p/ngày + DC Lê Kiến Thành (kỷ luật tự học).
+5. **Phản đề:** Không bài trừ mạng xã hội (vẫn dùng học tập, kết nối), tránh lạm dụng thụ động.
+6. **Kết:** Hành động: đặt điện thoại ngoài phòng ngủ sau 22h.`,
+    },
+    {
+      id: 'van14-bt2',
+      title: 'Bài 2 (Rà soát lỗi trình bày ở phút 112–120)',
+      source: 'Thực hành Checklist 6 lỗi',
+      statement: `Trong 8 phút cuối giờ, bạn rà thấy 3 lỗi sau trong bài làm của mình: (1) Câu 3 Đọc hiểu viết dính 1 khối không xuống dòng; (2) Trong đoạn NLVH có chữ viết tắt *"ND"* (nội dung); (3) Quên chưa ghi tên tác giả ở câu mở đoạn. Hãy nêu thứ tự ưu tiên xử lý.`,
+      hints: [
+        'Gợi ý 1: Lỗi (2) và (3) sửa ngay bằng thước gạch mảnh / bổ sung gọn bên lề.',
+        'Gợi ý 2: Lỗi (1) không cần gạch xóa viết lại cả câu, chỉ dùng mũi tên nhỏ / đánh dấu rõ ý nếu cần, ưu tiên kiểm tra chính tả và số tờ giấy thi.',
+      ],
+      solution: `1. **Sửa ngay Lỗi (2) (Viết tắt "ND"):** Gạch 1 nét mảnh qua *"ND"* và viết đầy đủ *"nội dung"* ngay phía trên.\n2. **Sửa ngay Lỗi (3) (Thiếu tên tác giả):** Chèn dấu móc nhỏ \`^\` ghi bổ sung tên tác giả rõ ràng ngay phía trên câu mở đoạn.\n3. **Xử lý Lỗi (1) & Rà tổng thể:** Không gạch bỏ viết lại cả đoạn vì sẽ bẩn bài và không kịp giờ; dành 3 phút cuối kiểm tra số tờ giấy thi và thông tin cá nhân.`,
     },
   ],
   mindMap: {

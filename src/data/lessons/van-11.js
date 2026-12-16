@@ -7,6 +7,41 @@ export default {
   examWeight: '4.0 điểm (40% tổng điểm — Khu vực phân hóa mạnh nhất)',
   estimatedTime: '15 phút',
   isPlaceholder: false,
+  summary30s: {
+    examTarget: 'Phần II Câu 2 (4,0đ) — Bài văn NLXH (Dạng 1 Tư tưởng & Dạng 2 Giải pháp)',
+    coreIdea: 'Phân biệt đúng Dạng 1 (Tư tưởng đạo lý — trọng tâm Bàn luận 2 tầng) với Dạng 2 (Vấn đề thực tế & Giải pháp — trọng tâm Giải pháp theo công thức [Chủ thể + Hành động + Cơ chế]), kết hợp đoạn Phản đề đặt ranh giới phân biệt.',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Công thức Giải pháp 3 thành phần',
+      meaning: 'Mỗi giải pháp ăn điểm phải đủ 3 yếu tố: `[Chủ thể] + [Hành động cụ thể] + [Cơ chế tác động]`.',
+      example: 'Học sinh (Chủ thể) + tắt thông báo, đọc sách giấy 30 phút/ngày (Hành động) + để hồi phục sức tập trung (Cơ chế).',
+    },
+    {
+      symbol: 'Đặt ranh giới phản đề',
+      meaning: 'Phân biệt khái niệm đang bàn với biểu hiện cực đoan gần giống nó để lập luận chặt chẽ.',
+      example: '*Dấn thân* khác *liều lĩnh*; *tự tin* khác *tự mãn*; *đọc sâu* không có nghĩa *bài trừ công nghệ*.',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Nâng cấp Giải pháp chung chung thành Giải pháp 3 thành phần',
+    statement: 'Sửa câu giải pháp yếu: *"Học sinh cần nâng cao ý thức sử dụng điện thoại hợp lý."*',
+    steps: [
+      'Chủ thể: *Học sinh*.',
+      'Hành động cụ thể, đo được: *quy ước cất điện thoại ngoài bàn học trong 45 phút tự học và tắt thông báo mạng xã hội sau 22 giờ*.',
+      'Cơ chế tác động: *nhờ đó tránh phân tán chú ý và bảo đảm giấc ngủ sâu cho ngày hôm sau*.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Lấy khung Dạng 1 lắp vào Dạng 2: viết 2/3 bài ca ngợi ý nghĩa rồi chỉ viết 2 dòng giải pháp cuối bài.',
+      right: 'Nếu đề hỏi "đề xuất giải pháp" (Dạng 2), dành trọn phần lớn dung lượng Thân bài cho Đoạn Giải pháp phân tầng.',
+    },
+    {
+      wrong: 'Đoạn Giải pháp viết sáo rỗng ("mỗi người cần nâng cao nhận thức", "nhà trường cần quan tâm hơn").',
+      right: 'Lắp đúng công thức [Chủ thể + Hành động cụ thể + Cơ chế tác động] gắn với từng nguyên nhân đã chỉ ra.',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -175,6 +210,75 @@ Sai lầm chí mạng là lấy khung Dạng 1 lắp vào Dạng 2: đề hỏi 
       solution: `**Phiên bản nâng cấp cụ thể, khả thi:**
 1. **Về phía bản thân người trẻ:** Thiết lập quy ước *"vùng không màn hình"* trong bữa cơm tối cùng gia đình và dành ít nhất 15 phút mỗi ngày trò chuyện trực tiếp với bố mẹ; tại trường học, chủ động tham gia tối thiểu 1 câu lạc bộ thể thao hoặc hoạt động nhóm trực tiếp mỗi tuần thay vì chỉ tương tác qua tin nhắn.
 2. **Về phía gia đình và nhà trường:** Cha mẹ làm gương bằng cách không vừa ăn cơm vừa lướt điện thoại và lắng nghe con thay vì chỉ hỏi điểm số; nhà trường tăng các dự án làm việc nhóm, hoạt động ngoại khóa trải nghiệm thực tế không chấm nặng thành tích để học sinh có không gian giao tiếp tự nhiên.`,
+      whyBox:
+        'Tại sao hai giải pháp nâng cấp lại ăn trọn điểm phần Thân bài Dạng 2? Vì mỗi giải pháp đều gắn đúng **Chủ thể** (người trẻ / cha mẹ / nhà trường), đi kèm **Hành động đo được** (*"vùng không màn hình"*, *"15 phút mỗi ngày"*, *"tối thiểu 1 câu lạc bộ mỗi tuần"*) và nhắm thẳng vào nguyên nhân gây mất kết nối.',
+    },
+  ],
+  quickQuiz: {
+    title: 'Phản xạ nhanh: Bài văn NLXH (Dạng 1 & Dạng 2)',
+    questions: [
+      {
+        id: 'van11-q1',
+        prompt: 'Khi gặp đề bài thuộc **Dạng 2 (Vấn đề đời sống – Đề xuất giải pháp)** như đề Sở HN 2026, sai lầm lớn nhất về bố cục là:',
+        options: [
+          'Viết đủ 6 đoạn mạch lạc',
+          'Dành 2/3 bài để ca ngợi ý nghĩa chung chung và chỉ lướt qua giải pháp trong 2–3 dòng cuối',
+          'Gắn nguyên nhân nào với giải pháp ấy',
+          'Đặt ranh giới phân biệt ở đoạn phản đề',
+        ],
+        correctIndex: 1,
+        explanation: 'Với đề giải pháp, Đoạn Giải pháp là trọng tâm chấm điểm của Thân bài.',
+      },
+      {
+        id: 'van11-q2',
+        prompt: 'Công thức chuẩn giúp mỗi giải pháp NLXH không bị sáo rỗng gồm 3 thành phần nào?',
+        options: [
+          '[Tên tác giả + Năm sáng tác + Thể thơ]',
+          '[Chủ thể + Hành động cụ thể đo được + Cơ chế tác động]',
+          '[Mở bài + Kết bài + Câu hỏi tu từ]',
+          '[Số liệu + Tên danh nhân + Khẩu hiệu]',
+        ],
+        correctIndex: 1,
+        explanation: 'Rõ ai làm, làm gì cụ thể và tác động ra sao là tiêu chí chấm tính khả thi của giải pháp.',
+      },
+      {
+        id: 'van11-q3',
+        prompt: 'Vai trò của **Đoạn 5 (Phản đề & Đặt ranh giới)** trong bài NLXH 6 đoạn là gì?',
+        options: [
+          'Kể lại một câu chuyện cổ tích',
+          'Thể hiện tư duy đa chiều, tránh lập luận cực đoan để ăn điểm Sáng tạo',
+          'Lặp lại đoạn giải thích',
+          'Thay thế cho kết bài',
+        ],
+        correctIndex: 1,
+        explanation: 'Đặt ranh giới (VD: tự tin khác tự mãn) giúp lập luận chặt chẽ, sắc bén.',
+      },
+    ],
+  },
+  exercises: [
+    {
+      id: 'van11-bt1',
+      title: 'Bài 1 (Xây dựng Giải pháp theo công thức 3 thành phần)',
+      source: 'Thực hành NLXH Dạng 2',
+      statement: `Cho nguyên nhân: *"Học sinh lớp 9 hay bị áp lực điểm số vì thường xuyên so sánh bản thân với thành tích của người khác trên mạng xã hội."* Hãy viết 2 giải pháp (1 của học sinh, 1 của gia đình) theo công thức **[Chủ thể + Hành động + Cơ chế]**.`,
+      hints: [
+        'Gợi ý 1 (Học sinh): Giảm theo dõi tài khoản gây áp lực, lập nhật ký tiến bộ của chính mình mỗi tuần.',
+        'Gợi ý 2 (Gia đình): Cha mẹ không so sánh con với "con nhà người ta", ghi nhận nỗ lực từng bước nhỏ.',
+      ],
+      solution: `- **Giải pháp từ học sinh:** Học sinh chủ động tắt theo dõi những trang mạng xã hội gây so sánh độc hại và lập sổ theo dõi sự tiến bộ của chính mình qua từng tuần, từ đó chuyển sự chú ý từ thành tích người khác sang mục tiêu tự cải thiện bản thân.
+- **Giải pháp từ gia đình:** Cha mẹ dừng việc so sánh con với bạn bè đồng trang lứa và dành thời gian ghi nhận từng nỗ lực nhỏ sau mỗi bài kiểm tra, giúp con hình thành tâm lý an toàn khi đối diện với kỳ thi.`,
+    },
+    {
+      id: 'van11-bt2',
+      title: 'Bài 2 (Viết đoạn Phản đề & Đặt ranh giới cho Dạng 1)',
+      source: 'Thực hành NLXH Dạng 1',
+      statement: `Viết 1 đoạn 3–4 câu cho **Đoạn 5 (Phản đề & Đặt ranh giới)** của đề bài: *"Sự cần thiết của tinh thần cạnh tranh lành mạnh trong học tập."*`,
+      hints: [
+        'Gợi ý 1 (Phê phán): Phê phán thái độ thụ động, an phận hoặc ngược lại là đố kỵ, ganh đua tiêu cực.',
+        'Gợi ý 2 (Đặt ranh giới): Cạnh tranh lành mạnh khác với hơn thua, dìm người khác xuống.',
+      ],
+      solution: `**Đoạn phản đề mẫu:**
+Tuy nhiên, cần phân biệt rõ **cạnh tranh lành mạnh** với tâm lý **hơn thua, đố kỵ**. Cạnh tranh tích cực lấy thành tích của bạn giỏi làm động lực tự rèn luyện và sẵn sàng hỗ trợ nhau cùng tiến; trái lại, sự ganh đua mù quáng chỉ gây căng thẳng, chia rẽ tập thể và đánh mất niềm vui học tập.`,
     },
   ],
   mindMap: {

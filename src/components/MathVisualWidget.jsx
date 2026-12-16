@@ -1,5 +1,67 @@
 import { useMemo, useState } from 'react';
-import { Eye, RotateCcw, Sliders } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Eye, ListChecks, RotateCcw, Sliders } from 'lucide-react';
+
+function StepByStepBar({ steps }) {
+  const [stepMode, setStepMode] = useState(false);
+  const [stepIdx, setStepIdx] = useState(0);
+
+  if (!steps || steps.length === 0) return null;
+
+  return (
+    <div className="rounded-xl border border-slate-200 dark:border-[#1E322C] bg-[#F6F7F4] dark:bg-[#0B1311] p-3 space-y-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => {
+            setStepMode((v) => !v);
+            setStepIdx(0);
+          }}
+          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border cursor-pointer transition-colors ${
+            stepMode
+              ? 'bg-[#065F46] text-white border-[#065F46]'
+              : 'bg-white dark:bg-[#111C19] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-[#1E322C]'
+          }`}
+        >
+          <ListChecks className="w-3.5 h-3.5" />
+          <span>{stepMode ? 'Đang bật: Chạy từng bước' : 'Chạy từng bước (Step-by-step)'}</span>
+        </button>
+
+        {stepMode && (
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              disabled={stepIdx === 0}
+              onClick={() => setStepIdx((i) => Math.max(0, i - 1))}
+              className="p-1 rounded-lg border border-slate-200 dark:border-slate-700 disabled:opacity-40 cursor-pointer"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+            </button>
+            <span className="text-xs font-mono font-bold text-slate-700 dark:text-slate-300 px-1.5">
+              Bước {stepIdx + 1}/{steps.length}
+            </span>
+            <button
+              type="button"
+              disabled={stepIdx === steps.length - 1}
+              onClick={() => setStepIdx((i) => Math.min(steps.length - 1, i + 1))}
+              className="p-1 rounded-lg border border-slate-200 dark:border-slate-700 disabled:opacity-40 cursor-pointer"
+            >
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+      </div>
+
+      {stepMode && (
+        <div className="rounded-lg bg-white dark:bg-[#111C19] border border-emerald-200 dark:border-emerald-800/60 p-3 text-xs text-slate-700 dark:text-slate-200 space-y-1">
+          <div className="font-extrabold text-[#065F46] dark:text-emerald-300">
+            Bước {stepIdx + 1}: {steps[stepIdx].title}
+          </div>
+          <div className="leading-relaxed">{steps[stepIdx].detail}</div>
+        </div>
+      )}
+    </div>
+  );
+}
 
 function extendedGcd(a, b) {
   if (b === 0) return { g: a, x: 1, y: 0 };
@@ -75,6 +137,14 @@ function EuclidBezoutVisual() {
           </div>
         </div>
       </div>
+
+      <StepByStepBar
+        steps={[
+          { title: 'Đặt phép chia có dư', detail: `Chia ${a} cho ${b} được thương q = ${q} và số dư r = ${r} (0 ≤ r < ${b}).` },
+          { title: 'Thuật toán Euclid', detail: `Ước chung lớn nhất giữ nguyên qua phép chia: gcd(${a}, ${b}) = gcd(${b}, ${r}) = ${bezout.g}.` },
+          { title: 'Thế ngược tìm Bézout', detail: `Biểu diễn ngược từ bước dư cuối cùng để tìm x = ${bezout.x}, y = ${bezout.y} sao cho ${a}x + ${b}y = ${bezout.g}.` },
+        ]}
+      />
     </div>
   );
 }
@@ -175,6 +245,14 @@ function ModuloClockVisual() {
         <div className="rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 p-3 text-sm font-bold text-[#065F46] dark:text-emerald-300">
           {a} ≡ {r} (mod {m})
         </div>
+
+        <StepByStepBar
+          steps={[
+            { title: 'Chọn đồng hồ mod m', detail: `Mặt đồng hồ có ${m} vạch từ 0 đến ${m - 1}.` },
+            { title: 'Quay hết các vòng tròn', detail: `Số ${a} quay đủ ${Math.floor(a / m)} vòng (${Math.floor(a / m) * m} bước) quay lại vạch 0.` },
+            { title: 'Dừng ở số dư', detail: `Đi thêm ${r} bước nữa nên kim dừng tại vạch ${r}: ${a} ≡ ${r} (mod ${m}).` },
+          ]}
+        />
       </div>
     </div>
   );
@@ -234,6 +312,14 @@ function QuadraticResidueVisual() {
         <span className="font-bold text-[#065F46] dark:text-emerald-400">Ô xanh:</span> số dư mà n² có thể nhận ({Array.from(residues).sort((x, y) => x - y).join(', ')}).{' '}
         <span className="font-bold text-rose-600 dark:text-rose-400">Ô gạch đỏ:</span> số dư bị cấm!
       </p>
+
+      <StepByStepBar
+        steps={[
+          { title: 'Chọn modulo m', detail: `Xét toàn bộ tập số dư từ 0 đến ${m - 1} khi chia cho ${m}.` },
+          { title: 'Bình phương từng số dư', detail: `Thử lần lượt n = 0, 1, ..., ${m - 1} và lấy n² mod ${m}.` },
+          { title: 'Loại trừ số dư cấm', detail: `Các ô gạch đỏ không bao giờ xuất hiện — đây là vũ khí chứng minh phương trình vô nghiệm!` },
+        ]}
+      />
     </div>
   );
 }
@@ -307,6 +393,14 @@ function SquareSqueezeVisual() {
           B={clampedB} {isSquare ? '(Chính phương!)' : '(Không CP)'}
         </text>
       </svg>
+
+      <StepByStepBar
+        steps={[
+          { title: 'Đánh giá hai đầu mút', detail: `Chứng minh được A² < B < (A+2)², tức là ${low} < ${clampedB} < ${high}.` },
+          { title: 'Xét các số chính phương ở giữa', detail: `Giữa A² và (A+2)² chỉ có duy nhất một số chính phương là (A+1)² = ${mid}.` },
+          { title: 'Chốt giá trị', detail: isSquare ? `Vì B = ${mid} = (${a + 1})² nên B là số chính phương!` : `B = ${clampedB} ≠ ${mid} nên không thể là số chính phương.` },
+        ]}
+      />
     </div>
   );
 }
@@ -345,6 +439,14 @@ function LteVpVisual() {
           → Dù y lẻ tăng lên bao nhiêu, v₂(7^y + 1) luôn bị khóa cứng ở {v2}!
         </div>
       </div>
+
+      <StepByStepBar
+        steps={[
+          { title: 'Kiểm tra điều kiện LTE', detail: `Số mũ y = ${oddY} là số lẻ nên viết được 7^${oddY} + 1 = 7^${oddY} - (-1)^${oddY}.` },
+          { title: 'Tách nhân tử', detail: `7^${oddY} + 1 = (7 + 1) × (7^${oddY - 1} - 7^${oddY - 2} + ... + 1).` },
+          { title: 'Chốt số mũ của 2', detail: `Tổng trong ngoặc có ${oddY} số hạng lẻ nên là số lẻ ⇒ v₂(7^${oddY} + 1) = v₂(8) = 3.` },
+        ]}
+      />
     </div>
   );
 }
@@ -400,6 +502,14 @@ function AmGmRectangleVisual() {
         >
           Diện tích ab = {area.toFixed(1)} / 25 {a === 5 ? '— Đạt cực đại khi thành hình vuông!' : '(Chưa đạt max 25)'}
         </div>
+
+        <StepByStepBar
+          steps={[
+            { title: 'Cố định tổng hai cạnh', detail: `Chu vi không đổi nên a + b = ${a} + ${b} = 10.` },
+            { title: 'Áp dụng AM-GM', detail: `ab ≤ ((a + b)/2)² = 5² = 25.` },
+            { title: 'Dấu bằng hình vuông', detail: `Diện tích đạt cực đại 25 đúng lúc a = b = 5.` },
+          ]}
+        />
       </div>
     </div>
   );
@@ -455,6 +565,14 @@ function ReverseAmGmVisual() {
           </div>
         </div>
       </div>
+
+      <StepByStepBar
+        steps={[
+          { title: 'Phát hiện bẫy ngược dấu', detail: `Mẫu số a² + b² ≥ 2ab làm phân thức đảo chiều thành ≤ (sai hướng tìm GTNN).` },
+          { title: 'Tách phần nguyên trước dấu trừ', detail: `Viết a³/(a²+b²) = a - ab²/(a²+b²) để đưa phân thức ra sau dấu trừ.` },
+          { title: 'Đánh giá mẫu sau dấu trừ', detail: `Vì a² + b² ≥ 2ab nên -ab²/(a²+b²) ≥ -ab²/(2ab) = -b/2 ⇒ ≥ a - b/2.` },
+        ]}
+      />
     </div>
   );
 }
@@ -526,6 +644,14 @@ function UctTangentVisual() {
         <span className="font-bold text-[#D97706]">x¹⁴ - x⁶ + 3 = {f(xVal).toFixed(3)}</span>
         <span className="font-bold text-[#065F46]">≥ 2x⁴ + 1 = {p(xVal).toFixed(3)}</span>
       </div>
+
+      <StepByStepBar
+        steps={[
+          { title: 'Xác định điểm rơi x₀ = 1', detail: `Tại x = 1, hai đồ thị chạm nhau tại (1; 3).` },
+          { title: 'Chốt đa thức hạ bậc bậc 4', detail: `Hiệu f(x) - (2x⁴ + 1) chia hết cho (x - 1)² nên luôn ≥ 0 quanh điểm rơi.` },
+          { title: 'Kiểm chứng trên đồ thị', detail: `Tại x = ${xVal.toFixed(2)}, đường cam (${f(xVal).toFixed(3)}) luôn nằm trên đường xanh (${p(xVal).toFixed(3)}).` },
+        ]}
+      />
     </div>
   );
 }
@@ -572,7 +698,7 @@ export default function MathVisualWidget({ visual }) {
             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>Đặt lại</span>
+            <span>Đặt lại mặc định</span>
           </button>
           <button
             type="button"

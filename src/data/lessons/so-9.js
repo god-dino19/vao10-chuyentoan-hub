@@ -1,7 +1,7 @@
 export default {
   id: 'so-9',
   title: 'Pha chế dung dịch, Mảnh vườn có lối đi & Cầu nối HPT Chuyên KHTN',
-  part: 2,
+  part: 1,
   subject: 'Toán Sở HN',
   level: 'Nâng cao',
   examWeight: '1.0 điểm (Câu III Sở HN) & 1.5–2.0 điểm (Câu I.2 Vòng 1 KHTN)',
@@ -13,6 +13,47 @@ export default {
     subtitle: 'Chuyển giữa hai kiểu thiết kế lối đi để không bao giờ trừ thiếu một đầu cạnh',
     caption: 'Bẫy kinh điển: Lối đi chạy bọc xung quanh 4 phía cắt cả 2 đầu mỗi cạnh nên điều kiện là x, y > 2d!',
   },
+  summary30s: {
+    targetQuestion: 'Câu III (Đề Sở HN) & Câu I.2 (Vòng 1 KHTN)',
+    points: '1,0 – 1,5 điểm',
+    coreIdea: 'Pha chế bảo toàn tổng khối lượng & chất tan; Mảnh vườn phân biệt lối đi bao quanh $(x-2d)(y-2d)$ với chữ thập $(x-d)(y-d)$.',
+  },
+  symbolGlossary: [
+    {
+      symbol: '$C\\%$ (Nồng độ phần trăm)',
+      meaning: 'Tỉ lệ khối lượng chất tan (muối/đường) trên tổng khối lượng dung dịch: $m_{\\text{chất tan}} = m_{\\text{dd}} \\cdot C\\%$.',
+      tinyExample: '$200\\text{ g}$ nước muối $10\\%$ chứa $200 \\cdot 10\\% = 20\\text{ g}$ muối.',
+    },
+    {
+      symbol: 'Lối đi bao quanh vs chữ thập',
+      meaning: 'Bao quanh viền cắt mất $2$ lần bề rộng $d$ trên mỗi chiều; chữ thập chỉ cắt mất $1$ lần bề rộng $d$ trên mỗi chiều.',
+      tinyExample: 'Vườn $20 \\times 10$, lối rộng $1\\text{ m}$: bao quanh còn $18 \\times 8$; chữ thập còn $19 \\times 9$.',
+    },
+  ],
+  labPrompt: 'Chuyển giữa 2 chế độ trên sơ đồ mảnh vườn để nhìn thấy phần đất trồng hoa còn lại $(x - 2d)(y - 2d)$ và $(x - d)(y - d)$.',
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1 — Pha chế dung dịch)',
+    statement: 'Trộn $x$ gam dung dịch muối $10\\%$ với $y$ gam dung dịch muối $30\\%$ để được $200$ gam dung dịch muối $15\\%$. Lập hệ phương trình tìm $x, y$.',
+    steps: [
+      'Bước 1: Bảo toàn tổng khối lượng dung dịch: $x + y = 200$.',
+      'Bước 2: Bảo toàn khối lượng muối nguyên chất: $0,10x + 0,30y = 200 \\cdot 0,15 = 30$.',
+      'Bước 3: Giải hệ $\\implies x = 150\\text{ g},\\; y = 50\\text{ g}$.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Lối đi rộng $d$ bao quanh vườn $x \\times y$ nhưng lại tính diện tích trồng là $(x - d)(y - d)$.',
+      right: 'Bao quanh có lối đi ở cả 2 bên chiều dài và 2 bên chiều rộng nên phải là $(x - 2d)(y - 2d)$.',
+    },
+    {
+      wrong: 'Pha dung dịch viết nhầm $10x + 30y = 15$ (quên nhân tổng khối lượng $200$ ở vế phải).',
+      right: 'Luôn lấy khối lượng $\\times$ nồng độ: $0,1x + 0,3y = 200 \\cdot 0,15$.',
+    },
+    {
+      wrong: 'Đặt $S = u + v, P = uv$ nhưng quên kiểm tra điều kiện tồn tại nghiệm thực $S^2 \\ge 4P$.',
+      right: 'Ghi rõ $S^2 \\ge 4P$ và kiểm tra lại trước khi lập phương trình bậc hai $t^2 - St + P = 0$.',
+    },
+  ],
   quickQuiz: {
     title: 'Phản xạ nhanh 1-chạm: Pha chế dung dịch & Mảnh vườn lối đi',
     subtitle: 'Kiểm tra công thức bảo toàn chất tan và điều kiện lối đi xung quanh',
@@ -40,6 +81,13 @@ export default {
         ],
         correctIndex: 1,
         explanation: 'Lượng chất tan $= m_{\\text{dd}} \\cdot C\\%$, nên tổng muối nguyên chất trước khi trộn bằng lượng muối sau khi trộn: $0,1x + 0,25y = 0,15 \\cdot 300 = 45$.',
+      },
+      {
+        id: 'so9-q3',
+        prompt: 'Khi đặt $S = u + v$ và $P = uv$ để giải hệ đối xứng, điều kiện bắt buộc để tồn tại hai số thực $u, v$ là gì?',
+        options: ['$S > 0$', '$P > 0$', '$S^2 \\ge 4P$', '$S^2 \\le 4P$'],
+        correctIndex: 2,
+        explanation: 'Theo định lý Viète đảo, $u, v$ là nghiệm của $t^2 - St + P = 0$, nên $\\Delta = S^2 - 4P \\ge 0 \\iff S^2 \\ge 4P$.',
       },
     ],
   },
@@ -107,6 +155,16 @@ $$\\iff S^3 + 3S^2 + 3S - 26 = 0 \\iff (S - 2)(S^2 + 5S + 13) = 0.$$
   - $2x = 2, 3y = 0 \\implies (x; y) = (1; 0)$.
   - $2x = 0, 3y = 2 \\implies (x; y) = \\left(0; \\frac{2}{3}\\right)$.
 - **Kết luận:** Hệ phương trình có hai nghiệm $(x; y) = (1; 0)$ hoặc $(x; y) = \\left(0; \\frac{2}{3}\\right)$.`,
+      whyBox: [
+        {
+          step: 'Tại sao lại đặt $u = 2x$ và $v = 3y$?',
+          reason: 'Quan sát đề thấy $2x + 3y$, $6xy = (2x)(3y)$ và $4x^2 + 9y^2 = (2x)^2 + (3y)^2$. Toàn bộ hệ thực chất là hệ đối xứng theo cặp ẩn mới $(u, v) = (2x, 3y)$!',
+        },
+        {
+          step: 'Kiểm tra nhanh bằng Casio',
+          reason: 'Thay $(x; y) = (1; 0)$ vào 2 phương trình: PT1 $2(1)+0+0 = 2$ (đúng), PT2 $3(4) = 0 + 0 + 12$ (đúng).',
+        },
+      ],
     },
   ],
   exercises: [
@@ -115,8 +173,27 @@ $$\\iff S^3 + 3S^2 + 3S - 26 = 0 \\iff (S - 2)(S^2 + 5S + 13) = 0.$$
       title: 'Bài 1',
       source: 'Ôn thi Sở Hà Nội – Cấu tạo số',
       statement: `Tìm một số tự nhiên có hai chữ số biết tổng hai chữ số của nó bằng $11$, và nếu đổi chỗ hai chữ số cho nhau thì được số mới lớn hơn số ban đầu $27$ đơn vị.`,
-      hint: `Gọi số cần tìm là $\\overline{ab} = 10a + b$ ($a, b \\in \\mathbb{N},\\; 1 \\le a, b \\le 9$). Lập hệ $a + b = 11$ và $(10b + a) - (10a + b) = 27$.`,
-      answer: `$b - a = 3$ kết hợp $a + b = 11 \\implies a = 4, b = 7$. Số cần tìm là $47$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Gọi số cần tìm là $\\overline{ab} = 10a + b$ với $a, b \\in \\mathbb{N},\\; 1 \\le a, b \\le 9$.',
+        'Gợi ý 2 (Nút thắt): Lập hệ $\\begin{cases} a + b = 11 \\\\ (10b + a) - (10a + b) = 27 \\end{cases}$, rút gọn phương trình sau được $b - a = 3$.',
+      ],
+      solution: `- Gọi số tự nhiên có hai chữ số là $\\overline{ab} = 10a + b$ ($a, b \\in \\mathbb{N}, 1 \\le a, b \\le 9$).
+- Ta có hệ: $\\begin{cases} a + b = 11 \\\\ (10b + a) - (10a + b) = 27 \\end{cases} \\iff \\begin{cases} a + b = 11 \\\\ 9(b - a) = 27 \\end{cases} \\iff \\begin{cases} a + b = 11 \\\\ b - a = 3 \\end{cases} \\iff \\begin{cases} a = 4 \\\\ b = 7 \\end{cases}$ (TMĐK).
+- Vậy số cần tìm là $47$.`,
+    },
+    {
+      id: 'so9-bt2',
+      title: 'Bài 2',
+      source: 'Ôn thi Sở Hà Nội – Mảnh vườn chữ thập',
+      statement: `Một mảnh vườn hình chữ nhật có chu vi $60\\text{ m}$. Người ta làm hai lối đi rộng $1\\text{ m}$ cắt nhau theo hình chữ thập (1 dọc, 1 ngang) thì diện tích đất trồng còn lại là $196\\text{ m}^2$. Tính các kích thước ban đầu của mảnh vườn.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Nửa chu vi là $x + y = 30$. Lối đi chữ thập cắt mỗi chiều 1 lần nên diện tích còn lại là $(x - 1)(y - 1) = 196$.',
+        'Gợi ý 2 (Nút thắt): Từ $x + y = 30$ và $xy - (x + y) + 1 = 196 \\implies xy = 225$. Giải ra $x = y = 15\\text{ m}$ (hình vuông vẫn là hình chữ nhật đặc biệt).',
+      ],
+      solution: `- Gọi chiều dài, chiều rộng mảnh vườn là $x, y$ (m; $x \\ge y > 1$).
+- Ta có hệ: $\\begin{cases} x + y = 30 \\\\ (x - 1)(y - 1) = 196 \\end{cases} \\iff \\begin{cases} x + y = 30 \\\\ xy - 30 + 1 = 196 \\end{cases} \\iff \\begin{cases} x + y = 30 \\\\ xy = 225 \\end{cases}$.
+- Suy ra $x, y$ là nghiệm của $t^2 - 30t + 225 = 0 \\iff (t - 15)^2 = 0 \\iff t = 15$.
+- Vậy mảnh vườn có kích thước $15\\text{ m} \\times 15\\text{ m}$.`,
     },
   ],
   mindMap: {

@@ -1,7 +1,7 @@
 export default {
   id: 'so-12',
   title: 'Hình trụ thực tế: Diện tích, Thể tích & Mực nước thay đổi',
-  part: 2,
+  part: 1,
   subject: 'Toán Sở HN',
   level: 'Nền tảng',
   examWeight: '1.0 điểm (Câu IV.1 Đề Sở Hà Nội 2025 & 2026)',
@@ -13,6 +13,47 @@ export default {
     subtitle: 'Kéo thanh trượt độ hạ mực nước Δh và bật/tắt khối nước đã dùng để thấy bản chất hình trụ',
     caption: 'Quy đổi vàng: 1 lít = 1 dm³ = 1.000 cm³; 1 m³ = 1.000 lít = 10⁶ cm³.',
   },
+  summary30s: {
+    targetQuestion: 'Câu IV.1 (Hình khối thực tế Sở GD&ĐT Hà Nội)',
+    points: '1,0 điểm',
+    coreIdea: 'Công thức $S_{xq} = 2\\pi Rh$, $V = \\pi R^2 h$; phân biệt cột nước đã dùng vs còn lại; $1\\text{ lít} = 1\\text{ dm}^3 = 1000\\text{ cm}^3$; giữ $\\pi$ đến bước cuối.',
+  },
+  symbolGlossary: [
+    {
+      symbol: '$R$ vs $d$ (Bán kính & Đường kính)',
+      meaning: 'Bán kính $R$ chỉ bằng **một nửa** đường kính $d$: $R = \\frac{d}{2}$.',
+      tinyExample: 'Đề cho đường kính $2\\text{ m} \\implies R = 1\\text{ m}$.',
+    },
+    {
+      symbol: '$1\\text{ lít} = 1\\text{ dm}^3 = 1000\\text{ cm}^3$',
+      meaning: 'Quy chuẩn đổi thể tích sang đơn vị lít: cứ $1000\\text{ cm}^3$ là $1$ lít; $1\\text{ m}^3 = 1000$ lít.',
+      tinyExample: '$150\\text{ lít} = 150 \\cdot 1000 = 150.000\\text{ cm}^3$.',
+    },
+  ],
+  labPrompt: 'Kéo thanh trượt độ hạ mực nước $\\Delta h$ trên mô hình hình trụ để thấy phần nước đã dùng chính là một hình trụ có chiều cao bằng đúng $\\Delta h$.',
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1 — Đổi đơn vị & Thể tích hình trụ)',
+    statement: 'Một lon nước ngọt hình trụ có bán kính đáy $3\\text{ cm}$ và chiều cao $10\\text{ cm}$. Tính thể tích của lon nước (lấy $\\pi \\approx 3,14$).',
+    steps: [
+      'Bước 1: Áp dụng công thức thể tích hình trụ: $V = \\pi R^2 h$.',
+      'Bước 2: Thay $R = 3\\text{ cm},\\; h = 10\\text{ cm}$: $V = \\pi \\cdot 3^2 \\cdot 10 = 90\\pi$.',
+      'Bước 3: Thay $\\pi \\approx 3,14$: $V \\approx 90 \\cdot 3,14 = 282,6\\text{ (cm}^3\\text{)}$ (gần $0,283$ lít).',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Thùng cao $150\\text{ cm}$, mực nước hạ $40\\text{ cm}$ lại lấy chiều cao cột nước đã dùng là $150 - 40 = 110\\text{ cm}$.',
+      right: 'Mực nước tụt bao nhiêu thì chiều cao cột nước đã dùng bằng đúng bấy nhiêu: $h\' = 40\\text{ cm}$.',
+    },
+    {
+      wrong: 'Chia ra $16,59$ xô rồi làm tròn bình thường thành $17$ (hoặc làm tròn xuống $16$ xô).',
+      right: 'Hỏi *"cần ít nhất bao nhiêu xô để ĐẦY bể"* thì luôn phải **làm tròn lên** ($17$ xô) dù kết quả là $16,1$ xô!',
+    },
+    {
+      wrong: 'Đề cho đường kính $d = 2\\text{ m}$ nhưng thay thẳng $R = 2$ vào công thức.',
+      right: 'Luôn ghi dòng đầu tiên: $R = \\frac{d}{2} = 1\\text{ m}$ trước khi tính diện tích và thể tích.',
+    },
+  ],
   quickQuiz: {
     title: 'Phản xạ nhanh 1-chạm: Hình trụ & Làm tròn thực tiễn',
     subtitle: 'Tránh bẫy đọc nhầm cột nước, nhầm đường kính và làm tròn ngược ý nghĩa thực tế',
@@ -30,6 +71,18 @@ export default {
         options: ['$16$ xô', '$17$ xô', '$16,5$ xô', '$15$ xô'],
         correctIndex: 1,
         explanation: 'Nếu chỉ múc $16$ xô thì được $144.691,2\\text{ cm}^3 < 150.000\\text{ cm}^3$ (chưa đầy bể). Hỏi *"cần ít nhất bao nhiêu xô"* bắt buộc **làm tròn lên** thành $17$ xô!',
+      },
+      {
+        id: 'so12-q3',
+        prompt: 'Đổi thể tích $V = 4,5\\text{ m}^3$ sang đơn vị lít và $\\text{cm}^3$, kết quả đúng là:',
+        options: [
+          '$450\\text{ lít}$',
+          '$4500\\text{ lít}$',
+          '$45\\,000\\text{ lít}$',
+          '$450\\text{ cm}^3$',
+        ],
+        correctIndex: 1,
+        explanation: 'Vì $1\\text{ m}^3 = 1000\\text{ dm}^3 = 1000\\text{ lít}$, nên $4,5\\text{ m}^3 = 4500\\text{ lít}$.',
       },
     ],
   },
@@ -76,6 +129,12 @@ $$S_{xq} = 2\\pi R h = 2\\pi \\cdot 50 \\cdot 150 = 15000\\pi \\approx 15000 \\c
 Vì mực nước còn lại thấp hơn $40\\text{ cm}$ so với mực nước ban đầu nên phần nước gia đình bạn Khánh đã sử dụng là một khối trụ có bán kính đáy $R = 50\\text{ cm}$ và chiều cao $h' = 40\\text{ cm}$.
 Thể tích nước đã sử dụng là:
 $$V = \\pi R^2 h' = \\pi \\cdot 50^2 \\cdot 40 = 100000\\pi \\approx 100000 \\cdot 3,14 = 314000\\text{ (cm}^3\\text{)} \\quad (\\text{tức } 314\\text{ lít}).$$`,
+      whyBox: [
+        {
+          step: 'Ý b: Tại sao chiều cao khối nước đã dùng là $40\\text{ cm}$ chứ không phải $150 - 40$?',
+          reason: 'Mực nước hạ xuống $40\\text{ cm}$ nghĩa là lớp nước ở trên cùng dày $40\\text{ cm}$ đã được lấy đi. Đừng nhầm với cột nước còn lại ở bên dưới ($110\\text{ cm}$)!',
+        },
+      ],
     },
     {
       id: 'so12-ex2',
@@ -96,16 +155,41 @@ $$V_{\\text{nước}} = 80\\% \\cdot V_{\\text{xô}} \\approx 0,8 \\cdot 11304 =
 - Xét tỉ số:
 $$\\frac{V_{\\text{bể}}}{V_{\\text{nước}}} \\approx \\frac{150000}{9043,2} \\approx 16,59.$$
 - Vì số lần múc phải là số nguyên dương và $16$ xô chỉ đổ được $16 \\cdot 9043,2 = 144691,2\\text{ cm}^3 < 150000\\text{ cm}^3$ (chưa đầy bể), nên cần múc **ít nhất $17$ xô** để đổ đầy bể.`,
+      whyBox: [
+        {
+          step: 'Tại sao phải viết câu giải thích $16$ xô chưa đầy bể rồi mới kết luận $17$ xô?',
+          reason: 'Barem Sở Hà Nội chấm rất chặt câu lập luận thực tế: chia ra $16,59$ phải giải thích vì số xô nguyên dương và $16$ xô chưa đủ $150\\text{ lít}$ nên mới lấy $17$ xô.',
+        },
+      ],
     },
   ],
   exercises: [
     {
       id: 'so12-bt1',
-      title: 'Bài 1',
-      source: 'Ôn thi Sở Hà Nội – Sơn bể hình trụ không nắp',
+      title: 'Bài 1 (Sơn bể hình trụ không nắp)',
+      source: 'Ôn thi Sở Hà Nội',
       statement: `Một bể nước hình trụ không nắp có đường kính đáy $2\\text{ m}$ và chiều cao $1,5\\text{ m}$. Tính diện tích mặt ngoài cần sơn (gồm mặt xung quanh và đáy ngoài) và dung tích tối đa của bể theo đơn vị lít (lấy $\\pi \\approx 3,14$).`,
-      hint: `Tính $R = \\frac{2}{2} = 1\\text{ m}$. Bể không nắp nên $S = 2\\pi Rh + \\pi R^2$. Tính $V$ theo $\\text{m}^3$ rồi nhân $1000$ để đổi ra lít.`,
-      answer: `$S = 4\\pi \\approx 12,56\\text{ m}^2$; $V = 1,5\\pi \\approx 4,71\\text{ m}^3 = 4710\\text{ lít}$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Đổi đường kính $d = 2\\text{ m} \\implies R = 1\\text{ m}$. Bể không nắp chỉ có $1$ đáy.',
+        'Gợi ý 2 (Nút thắt): $S = 2\\pi Rh + \\pi R^2$; tính $V = \\pi R^2 h$ theo $\\text{m}^3$ rồi nhân $1000$ để đổi sang lít.',
+      ],
+      solution: `- Bán kính đáy bể là $R = \\frac{2}{2} = 1\\text{ (m)}$.
+- Diện tích cần sơn (xung quanh + 1 đáy):
+$$S = 2\\pi R h + \\pi R^2 = 2\\pi \\cdot 1 \\cdot 1,5 + \\pi \\cdot 1^2 = 4\\pi \\approx 12,56\\text{ (m}^2\\text{)}.$$
+- Dung tích tối đa của bể: $V = \\pi \\cdot 1^2 \\cdot 1,5 = 1,5\\pi \\approx 4,71\\text{ (m}^3\\text{)} = 4710\\text{ lít}$.`,
+    },
+    {
+      id: 'so12-bt2',
+      title: 'Bài 2 (Trục lăn sơn tường)',
+      source: 'Ôn thi Sở Hà Nội',
+      statement: `Một con lăn sơn tường có dạng hình trụ đường kính $8\\text{ cm}$ và chiều dài $25\\text{ cm}$. Hỏi sau khi lăn trọn $20$ vòng trên tường phẳng, con lăn phủ được diện tích bao nhiêu $\\text{m}^2$ (lấy $\\pi \\approx 3,14$)?`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Mỗi vòng lăn phẳng tạo ra một hình chữ nhật có diện tích đúng bằng diện tích xung quanh $S_{xq} = 2\\pi Rh$ của hình trụ.',
+        'Gợi ý 2 (Nút thắt): Tính $S_{xq} \\cdot 20$ theo $\\text{cm}^2$ rồi chia $10\\,000$ để đổi sang $\\text{m}^2$.',
+      ],
+      solution: `- Bán kính con lăn là $R = \\frac{8}{2} = 4\\text{ (cm)}$.
+- Diện tích lăn được sau $1$ vòng: $S_{xq} = 2\\pi Rh = 2\\pi \\cdot 4 \\cdot 25 = 200\\pi\\text{ (cm}^2\\text{)}$.
+- Sau $20$ vòng: $S = 20 \\cdot 200\\pi = 4000\\pi \\approx 12560\\text{ (cm}^2\\text{)} = 1,256\\text{ (m}^2\\text{)}$.`,
     },
   ],
   mindMap: {

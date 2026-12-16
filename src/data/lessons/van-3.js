@@ -7,6 +7,41 @@ export default {
   examWeight: '4.0 điểm (Phần I Đọc hiểu — Thể loại Truyện)',
   estimatedTime: '15 phút',
   isPlaceholder: false,
+  summary30s: {
+    examTarget: 'Phần I Đọc hiểu (4,0đ) — Thể loại Truyện ngoài SGK',
+    coreIdea: 'Đọc truyện không tóm tắt cốt truyện mà bắt đúng 7 tín hiệu tự sự: Ngôi kể (lời người kể chứ không phải lời thoại), Điểm nhìn (toàn tri/hạn tri), Tình huống truyện, Chi tiết đắt giá và 2 lớp tâm lý nhân vật.',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Điểm nhìn trần thuật',
+      meaning: 'Góc quan sát của người kể chuyện: **toàn tri** (biết hết suy nghĩ mọi nhân vật) hoặc **hạn tri** (chỉ quan sát theo góc nhìn/nhận thức của một nhân vật).',
+      example: 'Trong *"Bát phở"*, người kể *"tôi"* đứng ở bàn bên quan sát bốn bố con nên mang điểm nhìn hạn tri.',
+    },
+    {
+      symbol: 'Chi tiết nghệ thuật đắt giá',
+      meaning: 'Một hành động nhỏ, đồ vật hoặc lời nói chứa đựng sức nặng tư tưởng của cả câu chuyện.',
+      example: 'Chi tiết người cha lẳng lặng moi ví vải đếm từng tờ tiền lẻ hai nghìn, năm nghìn trả tiền hai bát phở.',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Tránh bẫy Ngôi kể trong 15 giây',
+    statement: 'Xác định ngôi kể của đoạn: *"Lan bước vào phòng thi với bàn tay run nhẹ. Cô tự nhủ: \\"Tôi nhất định sẽ làm hết sức mình!\\""*',
+    steps: [
+      'Đừng thấy chữ *"Tôi"* trong ngoặc kép mà vội kết luận ngôi thứ nhất!',
+      'Chữ *"Tôi"* nằm trong **lời nói/suy nghĩ của nhân vật Lan**; còn **lời người kể chuyện** gọi nhân vật bằng tên riêng (*"Lan"*, *"Cô"*).',
+      'Vậy ngôi kể chính xác là **ngôi thứ ba**.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Nhầm lẫn ngôi kể vì thấy đại từ "tôi" xuất hiện trong lời thoại đặt trong ngoặc kép.',
+      right: 'Luôn kiểm tra đại từ ở PHẦN LỜI NGƯỜI KỂ CHUYỆN (ngoài ngoặc kép): không xưng "tôi" thì là ngôi thứ ba.',
+    },
+    {
+      wrong: 'Giải thích hành động im lặng của nhân vật chỉ bằng 1 ý ("vì hai bạn nhỏ biết nhà nghèo").',
+      right: 'Tách đủ 2 lớp tâm lý: (1) Thấu hiểu hoàn cảnh bên ngoài & sự hy sinh của cha + (2) Cảm giác xót xa, áy náy, áp lực bên trong.',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -96,6 +131,78 @@ export default {
   - Trình bày thái độ chín chắn, thực tế:
     1. Hiểu rằng sự chắt chiu và kỳ vọng của cha mẹ xuất phát từ tình thương chứ không phải để áp đặt, nên không tự ti hay né tránh (0,5đ).
     2. Biến lòng biết ơn thành kỷ luật học tập bền bỉ, đồng thời chủ động trao đổi thẳng thắn với cha mẹ về năng lực và khó khăn của mình để hai thế hệ cùng thấu hiểu, đồng hành (0,5đ).`,
+      whyBox:
+        'Bóc tách cách ăn trọn 4,0 điểm ở đề Truyện ngắn *"Bát phở"*:\n- **Câu 1 (0,5đ):** Kiểm tra phần ngoài ngoặc kép (*"Và tôi, không kìm nén được mình"*) để chốt Ngôi thứ nhất.\n- **Câu 2 (0,5đ):** Chọn 2 chi tiết đắt nhất về kinh tế khó khăn (gọi 2 bát cho 4 người, đếm tiền lẻ từ ví vải).\n- **Câu 3 (1,0đ):** Tách đủ 2 lớp tâm lý (nhìn thấy cha nhịn ăn + nỗi xót xa, áp lực thi cử).\n- **Câu 4 (1,0đ):** Đủ Nghệ thuật (điệp cấu trúc, đối lập *"Hôm nay"* – *"Cuộc đời này"*, dấu chấm lửng) + Nội dung (món nợ ân tình).',
+    },
+  ],
+  quickQuiz: {
+    title: 'Phản xạ nhanh: Đọc hiểu Truyện ngoài SGK',
+    questions: [
+      {
+        id: 'van3-q1',
+        prompt: 'Trong một truyện ngắn, lời người kể chuyện viết *"Minh lặng lẽ nhìn ra cửa sổ"*, nhưng trong lời thoại Minh nói *"Tôi sẽ không bỏ cuộc"*. Truyện được kể theo ngôi nào?',
+        options: [
+          'Ngôi thứ nhất',
+          'Ngôi thứ ba',
+          'Ngôi thứ hai',
+          'Kết hợp ngôi thứ nhất và thứ hai',
+        ],
+        correctIndex: 1,
+        explanation: 'Ngôi kể xác định dựa trên lời người kể chuyện (giấu mình, gọi nhân vật bằng tên "Minh") nên là ngôi thứ ba.',
+      },
+      {
+        id: 'van3-q2',
+        prompt: 'Điểm mạnh nổi bật nhất của **ngôi kể thứ nhất** (xưng *"tôi"*) là gì?',
+        options: [
+          'Bao quát được suy nghĩ của tất cả mọi nhân vật ở nhiều nơi',
+          'Bộc lộ chân thực cảm xúc chủ quan và tăng độ tin cậy của người chứng kiến trực tiếp',
+          'Không cần tình huống truyện',
+          'Chỉ dùng cho văn bản thông tin',
+        ],
+        correctIndex: 1,
+        explanation: 'Ngôi thứ nhất giúp câu chuyện chân thực, giàu cảm xúc chủ quan, nhưng bị giới hạn góc quan sát.',
+      },
+      {
+        id: 'van3-q3',
+        prompt: 'Để đạt trọn 1,0 điểm cho câu hỏi Thông hiểu *"Vì sao nhân vật hành động/im lặng như vậy?"*, cần trình bày theo cấu trúc nào?',
+        options: [
+          'Tóm tắt lại toàn bộ cốt truyện',
+          'Tách 2 lớp: (1) Nhận thức hoàn cảnh/sự việc bên ngoài + (2) Diễn biến tâm lý, xúc cảm bên trong',
+          'Chỉ chép lại 1 câu thoại',
+          'Nêu tên tác giả và năm sáng tác',
+        ],
+        correctIndex: 1,
+        explanation: 'Tách rõ nguyên nhân bên ngoài và tâm lý giằng xé bên trong giúp khớp hoàn toàn barem 2 ý (0,5 + 0,5đ).',
+      },
+    ],
+  },
+  exercises: [
+    {
+      id: 'van3-bt1',
+      title: 'Bài 1 (Xác định Ngôi kể & Chi tiết đắt giá)',
+      source: 'Thực hành Đọc hiểu Truyện ngắn',
+      statement: `Đọc đoạn trích ngắn:
+*"Suốt buổi tối mất điện, bà ngoại ngồi quạt nan cho Nam ngủ, còn bà thì mồ hôi ướt đẫm lưng áo. Khi Nam tỉnh dậy hỏi: \\"Sao bà không ngủ đi ạ?\\", bà chỉ cười hiền: \\"Bà già rồi, ít ngủ lắm.\\""*
+1) Xác định ngôi kể của đoạn trích.
+2) Phân tích ý nghĩa chi tiết *"bà chỉ cười hiền: Bà già rồi, ít ngủ lắm"*.`,
+      hints: [
+        'Gợi ý 1 (Từ khóa): Ngôi thứ ba (gọi nhân vật "bà ngoại", "Nam"); chi tiết lời nói dối ngọt ngào vì thương cháu.',
+        'Gợi ý 2 (Dàn ý): Chỉ ra sự đối lập giữa thực tế (mồ hôi ướt đẫm lưng áo) và lời nói ("ít ngủ lắm") để thấy tình thương hy sinh thầm lặng của bà.',
+      ],
+      solution: `1) **Ngôi kể:** Ngôi thứ ba (người kể giấu mình, gọi nhân vật là *"bà ngoại"*, *"Nam"*).
+2) **Ý nghĩa chi tiết:** Câu nói dối nhẹ nhàng của bà đặt bên cạnh chi tiết *"mồ hôi ướt đẫm lưng áo"* đã khắc họa sâu sắc **tình yêu thương bao la** và **sự hy sinh thầm lặng, không muốn cháu áy náy** của người bà dành cho cháu.`,
+    },
+    {
+      id: 'van3-bt2',
+      title: 'Bài 2 (Phân tích Tâm lý nhân vật 2 lớp)',
+      source: 'Thực hành câu Thông hiểu Truyện (1,0đ)',
+      statement: `Trong đoạn trích *"Bát phở"* (Ví dụ trên), vì sao người cha đợi các con ăn đến thìa nước cuối cùng rồi mới *"lẳng lặng moi cái ví bằng vải bông chần"* ra đếm từng tờ tiền lẻ?`,
+      hints: [
+        'Gợi ý 1 (Lớp 1 — Bên ngoài): Không muốn làm con mất ngon hay phân tâm khi đang ăn bát phở đắt tiền.',
+        'Gợi ý 2 (Lớp 2 — Tâm lý bên trong): Sự chắt chiu, lòng tự trọng và tình thương tinh tế của người cha nghèo dành cho con trước kỳ thi.',
+      ],
+      solution: `- **Lớp 1 (Hoàn cảnh & sự tinh tế):** Người cha cố ý đợi con ăn xong hẳn mới trả tiền để các con được thưởng thức trọn vẹn bữa ăn mà không phải ngại ngùng hay bận tâm đến số tiền chắt chiu.
+- **Lớp 2 (Tâm lý nội tâm):** Hành động *"lẳng lặng"* đếm từng tờ hai nghìn, năm nghìn thể hiện **cảnh ngộ túng thiếu**, **sự tần tảo chắt chiu** và **tình phụ tử sâu nặng, kín đáo** của người cha quê.`,
     },
   ],
   mindMap: {

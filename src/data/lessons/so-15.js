@@ -1,7 +1,7 @@
 export default {
   id: 'so-15',
   title: 'Trực tâm ẩn, 5 điểm đồng viên & Cầu nối Hình học Vòng 1 KHTN (Mô hình HN 2026)',
-  part: 2,
+  part: 1,
   subject: 'Toán Sở HN',
   level: 'Phân loại 8–10',
   examWeight: '3.0 điểm (Câu IV.2 Sở HN 2026 & Câu III Vòng 1 KHTN 2025)',
@@ -13,6 +13,52 @@ export default {
     subtitle: 'Bật/tắt từng lớp để thấy trực tâm ẩn H, 5 điểm E, M, F, H, A thuộc đường tròn (EH) và ΔHKM cân tại H',
     caption: 'Mẹo phát hiện trực tâm ẩn: Hễ thấy 2 đường cao BA ⊥ EC và ED ⊥ BC cắt tại H ⇒ CH ⊥ EB, kết hợp CF ⊥ BF ⇒ E, F, B thẳng hàng!',
   },
+  summary30s: {
+    targetQuestion: 'Câu IV.2 (Đề chính thức Sở HN 2026 & Câu III Vòng 1 KHTN)',
+    points: '3,0 điểm',
+    coreIdea: 'Phát hiện **trực tâm ẩn** từ 2 đường cao vuông góc để chứng minh 3 điểm thẳng hàng; dùng kỹ thuật **5 điểm đồng viên** suy ra góc vuông $90^\\circ$; chứng minh trùng tâm ngoại tiếp.',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Trực tâm ẩn',
+      meaning: 'Một điểm không được đề gọi tên là trực tâm, nhưng thực chất là giao điểm của 2 đường cao trong một tam giác mở rộng (như $H$ là trực tâm $\\triangle EBC$).',
+      tinyExample: 'Trong $\\triangle EBC$ có $BA \\perp EC$ và $ED \\perp BC$ cắt nhau tại $H \\implies CH \\perp EB$.',
+    },
+    {
+      symbol: '5 điểm đồng viên (thuộc 1 đường tròn)',
+      meaning: 'Đã có 3 hoặc 4 điểm nằm trên đường tròn đường kính $EH$, ta chứng minh thêm 1 điểm nữa cũng tạo tứ giác nội tiếp với 3 điểm cũ để kéo cả 5 điểm lên cùng đường tròn $(EH)$.',
+      tinyExample: '$E, A, F, H \\in (EH)$ và $EMFA$ nội tiếp $\\implies M \\in (EH) \\implies \\widehat{EMH} = 90^\\circ$.',
+    },
+  ],
+  labPrompt: 'Bật lớp Trực tâm ẩn và lớp 5 điểm đồng viên $(EH)$ trên hình vẽ chuẩn tọa độ Đề Sở HN 2026 để thấy rõ $E, F, B$ thẳng hàng và $E, M, F, H, A$ cùng nằm trên một đường tròn.',
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1 — Phát hiện trực tâm ẩn & 3 điểm thẳng hàng)',
+    statement: 'Cho $\\triangle ABC$ nhọn nội tiếp $(O)$ đường kính $BC$ (hoặc $\\widehat{A}=90^\\circ$), đường cao $AD$. Kéo dài $BA$ và $CE$... Tổng quát: Cho $\\triangle EBC$ có $BA \\perp EC$ ($A \\in EC$), $ED \\perp BC$ ($D \\in BC$), $BA$ cắt $ED$ tại $H$. Đường thẳng $CH$ cắt $EB$ tại $F$. Chứng minh $CF \\perp EB$.',
+    steps: [
+      'Bước 1: Xét $\\triangle EBC$, nhận thấy $BA \\perp EC$ nên $BA$ là đường cao thứ nhất.',
+      'Bước 2: Có $ED \\perp BC$ nên $ED$ là đường cao thứ hai; $BA$ cắt $ED$ tại $H \\implies H$ là trực tâm của $\\triangle EBC$.',
+      'Bước 3: Suy ra đường thẳng nối đỉnh thứ ba $C$ qua $H$ phải là đường cao thứ ba: $CH \\perp EB$ tại $F$.',
+    ],
+  },
+  drawingRules: [
+    'Đề cho $\\triangle ABC$ vuông tại $A$ với $AB < AC$: vẽ $AB$ ngắn rõ hơn $AC$ để điểm $A$ lệch hẳn sang bên trái của đường tròn đường kính $BC$.',
+    'Lấy $H$ trên đoạn $AB$ sao cho $HB > HA$: đặt $H$ gần phía $A$ hơn phía $B$ để điểm $M$ nằm rõ bên ngoài đường tròn $(O)$.',
+    'Chỉ vẽ đường tròn phụ $(EH)$ bằng nét đứt mảnh sau khi đã dựng xong $E, A, F, H, M$.',
+  ],
+  mustProveBox: [
+    '**Chuẩn GDPT 2018:** Khi chứng minh $A, H, D, C$ cùng thuộc một đường tròn, ghi rõ $A, D$ cùng thuộc đường tròn đường kính $HC$ (tránh viện dẫn "cung chứa góc $90^\\circ$").',
+    '**Tính chất trực tâm & 5 điểm đồng viên:** Không được mặc nhiên công nhận $5$ điểm đồng viên — phải chứng minh $EMFA$ nội tiếp (qua hai góc cùng chắn/cùng bằng $\\widehat{ACB}$) rồi mới suy ra $M \\in (EH) \\implies \\widehat{EMH} = 90^\\circ$.',
+  ],
+  mistakeCompare: [
+    {
+      wrong: 'Thấy $M$ ở ngoài $(O)$ và $K$ nằm trên đoạn $BM$ nhưng tự công nhận mà không kiểm tra điều kiện $HB > HA, AB < AC$.',
+      right: 'Ở câu c nâng cao, dùng hình chiếu hoặc góc để chỉ ra vị trí $M$ ngoài $(O)$ và $I, H$ cùng phía đối với $AM$.',
+    },
+    {
+      wrong: 'Viết tắt *"4 điểm $A, H, D, C$ nhìn $HC$ dưới góc $90^\\circ$"*.',
+      right: 'Viết chuẩn GDPT 2018: *"$\widehat{HAC} = 90^\\circ \\implies A$ thuộc đường tròn đường kính $HC$; $\\widehat{HDC} = 90^\\circ \\implies D$ thuộc đường tròn đường kính $HC$."*',
+    },
+  ],
   quickQuiz: {
     title: 'Phản xạ nhanh 1-chạm: Trực tâm ẩn & 5 điểm đồng viên',
     subtitle: 'Kiểm tra kỹ thuật chứng minh 3 điểm thẳng hàng và góc vuông qua đường tròn đường kính',
@@ -40,6 +86,18 @@ export default {
         ],
         correctIndex: 1,
         explanation: 'Kỹ thuật **5 điểm đồng viên**: khi $E, A, F$ đã nằm trên đường tròn đường kính $EH$, chỉ cần chứng minh thêm $EMFA$ nội tiếp là lập tức $M \\in (EH) \\implies \\widehat{EMH} = 90^\\circ$!',
+      },
+      {
+        id: 'so15-q3',
+        prompt: 'Để chứng minh $\\triangle HKM$ cân tại $H$ khi đã có $HA = HM$, hướng suy luận nào tự nhiên nhất?',
+        options: [
+          'Chứng minh $HK = HM$ bằng cách chỉ ra $H$ trùng với tâm đường tròn ngoại tiếp $I$ của $\\triangle AKM$',
+          'Chứng minh $HK \\perp KM$',
+          'Chứng minh $H$ là trung điểm $KM$',
+          'Chứng minh $HK \\parallel AM$',
+        ],
+        correctIndex: 0,
+        explanation: 'Vì đã có sẵn $HA = HM$, nếu chứng minh được $H$ là tâm ngoại tiếp $\\triangle AKM$ thì lập tức $HA = HM = HK \\implies \\triangle HKM$ cân tại $H$.',
       },
     ],
   },
@@ -73,6 +131,34 @@ a) Chứng minh bốn điểm $A, H, D, C$ cùng thuộc một đường tròn.
 b) Đường thẳng $CH$ cắt đường tròn $(O)$ tại điểm thứ hai $F$. Đường thẳng qua $A$ vuông góc với đường thẳng $ED$ cắt đường thẳng $DF$ tại điểm $M$. Chứng minh $AE \\cdot BC = EH \\cdot AB$ và $\\widehat{EMH} = 90^\\circ$.
 c) Đường thẳng $BM$ cắt đường tròn $(O)$ tại điểm thứ hai $K$. Chứng minh tam giác $HKM$ là tam giác cân.`,
       hint: `Ý a: hai tam giác vuông chung cạnh huyền $HC$. Ý b: $\\triangle EAH \\sim \\triangle BAC$ (g.g); phát hiện $H$ là trực tâm $\\triangle EBC \\implies E, F, B$ thẳng hàng, rồi chứng minh $EMFA$ nội tiếp để đưa $5$ điểm lên đường tròn $(EH)$. Ý c: chứng minh $H$ trùng tâm ngoại tiếp $I$ của $\\triangle AKM$.`,
+      parts: [
+        {
+          label: 'Ý a) Chứng minh 4 điểm $A, H, D, C$ cùng thuộc một đường tròn',
+          statement: 'Chứng minh $A, H, D, C$ cùng thuộc đường tròn đường kính $HC$.',
+          solution: `- $\\widehat{HAC} = 90^\\circ$ và $\\widehat{HDC} = 90^\\circ \\implies A, D$ cùng thuộc đường tròn đường kính $HC$.`,
+        },
+        {
+          label: 'Ý b) Chứng minh $AE \\cdot BC = EH \\cdot AB$ và $\\widehat{EMH} = 90^\\circ$',
+          statement: 'Dùng $\\triangle EAH \\sim \\triangle BAC$, trực tâm ẩn $H$ của $\\triangle EBC$ và 5 điểm đồng viên trên $(EH)$.',
+          solution: `- $\\triangle EAH \\sim \\triangle BAC$ (g.g) $\\implies AE \\cdot BC = EH \\cdot AB$.
+- $H$ là trực tâm $\\triangle EBC \\implies E, F, B$ thẳng hàng; chứng minh $EMFA$ nội tiếp $\\implies M \\in (EH) \\implies \\widehat{EMH} = 90^\\circ$.`,
+        },
+        {
+          label: 'Ý c) Chứng minh $\\triangle HKM$ cân tại $H$',
+          statement: 'Chứng minh $H$ trùng tâm ngoại tiếp $I$ của $\\triangle AKM$.',
+          solution: `- Chứng minh $\\triangle IAM = \\triangle HAM$ (g.c.g) và $I, H$ cùng phía bờ $AM \\implies I \\equiv H \\implies HK = HM$.`,
+        },
+      ],
+      whyBox: [
+        {
+          step: 'Ý b: Làm sao nhìn ra $E, F, B$ thẳng hàng?',
+          reason: 'Thấy $BA \\perp EC$ và $ED \\perp BC$ cắt tại $H$, hãy nhìn tam giác rộng $\\triangle EBC$: $H$ chính là **trực tâm ẩn**! Mà $CH$ (tức $CF$) lại vuông góc $BF$ (góc nội tiếp chắn nửa đường tròn), nên $EB$ và $FB$ cùng vuông góc $CH$ $\\implies E, F, B$ thẳng hàng!',
+        },
+        {
+          step: 'Ý b: Tại sao lại dùng 5 điểm đồng viên để chứng minh $\\widehat{EMH} = 90^\\circ$?',
+          reason: 'Chứng minh trực tiếp $EM \\perp MH$ rất khó vì $M$ là giao của $DF$. Nhưng ta thấy $E, A, F, H$ đã nằm trên đường tròn đường kính $EH$, nên chỉ cần kéo $M$ lên đường tròn này (qua $EMFA$ nội tiếp) là $\\widehat{EMH} = 90^\\circ$ tự rơi ra!',
+        },
+      ],
       solution: `**a) Chứng minh bốn điểm $A, H, D, C$ cùng thuộc một đường tròn:**
 - Vì $\\triangle ABC$ vuông tại $A$ và $H \\in AB$ nên $\\widehat{HAC} = 90^\\circ$, suy ra $A$ thuộc đường tròn đường kính $HC$.
 - Vì $HD \\perp BC$ tại $D$ nên $\\widehat{HDC} = 90^\\circ$, suy ra $D$ thuộc đường tròn đường kính $HC$.
@@ -124,11 +210,31 @@ $$\\widehat{KMN} = \\widehat{CME} = 90^\\circ - \\widehat{CEM} = 90^\\circ - \\w
   exercises: [
     {
       id: 'so15-bt1',
-      title: 'Bài 1',
-      source: 'Luyện kỹ thuật Trực tâm ẩn',
+      title: 'Bài 1 (Trực tâm ẩn)',
+      source: 'Ôn thi Sở Hà Nội GDPT 2018',
       statement: `Cho $\\triangle ABC$ có ba góc nhọn, hai đường cao $BE$ và $CF$ cắt nhau tại $H$. Chứng minh $4$ điểm $A, E, H, F$ cùng thuộc một đường tròn và $AH \\perp BC$.`,
-      hint: `$\\widehat{AEH} = \\widehat{AFH} = 90^\\circ \\implies A, E, H, F$ thuộc đường tròn đường kính $AH$. Vì $H$ là giao hai đường cao nên $H$ là trực tâm $\\triangle ABC \\implies AH \\perp BC$.`,
-      answer: `$A, E, H, F$ cùng thuộc đường tròn đường kính $AH$; $AH$ là đường cao thứ ba nên $AH \\perp BC$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Xét hai góc vuông $\\widehat{AEH} = 90^\\circ$ và $\\widehat{AFH} = 90^\\circ$ để đưa $E, F$ về đường tròn đường kính $AH$.',
+        'Gợi ý 2 (Nút thắt): $H$ là giao hai đường cao $BE, CF$ nên $H$ là trực tâm $\\triangle ABC \\implies$ đường thẳng $AH$ phải vuông góc với $BC$.',
+      ],
+      solution: `- Vì $BE \\perp AC$ tại $E$ nên $\\widehat{AEH} = 90^\\circ \\implies E$ thuộc đường tròn đường kính $AH$.
+- Vì $CF \\perp AB$ tại $F$ nên $\\widehat{AFH} = 90^\\circ \\implies F$ thuộc đường tròn đường kính $AH$.
+- Vậy $4$ điểm $A, E, H, F$ cùng thuộc đường tròn đường kính $AH$.
+- Trong $\\triangle ABC$, $BE$ và $CF$ là hai đường cao cắt nhau tại $H$ nên $H$ là trực tâm $\\triangle ABC \\implies AH \\perp BC$.`,
+    },
+    {
+      id: 'so15-bt2',
+      title: 'Bài 2 (3 điểm thẳng hàng qua trực tâm)',
+      source: 'Ôn thi Sở Hà Nội GDPT 2018',
+      statement: `Cho nửa đường tròn $(O)$ đường kính $BC$. Lấy điểm $A$ trên nửa đường tròn ($A \\neq B, C$). Trên tia đối của tia $BA$ lấy điểm $E$ sao cho $E$ nằm ngoài $(O)$, nối $EC$ cắt nửa đường tròn $(O)$ tại $D$ ($D \\neq C$). Gọi $H$ là giao điểm của $BD$ và $CA$. Chứng minh $EH \\perp BC$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Vì $A, D$ thuộc nửa đường tròn đường kính $BC$ nên $\\widehat{BAC} = \\widehat{BDC} = 90^\\circ$.',
+        'Gợi ý 2 (Nút thắt): Xét $\\triangle EBC$ có hai đường cao $CA \\perp EB$ và $BD \\perp EC$ cắt nhau tại $H \\implies H$ là trực tâm $\\triangle EBC \\implies EH \\perp BC$.',
+      ],
+      solution: `- Vì $A, D$ thuộc nửa đường tròn đường kính $BC$ nên $\\widehat{BAC} = 90^\\circ$ và $\\widehat{BDC} = 90^\\circ$ (góc nội tiếp chắn nửa đường tròn).
+- Suy ra $CA \\perp EB$ và $BD \\perp EC$.
+- Xét $\\triangle EBC$ có hai đường cao $CA$ và $BD$ cắt nhau tại $H$, nên $H$ là trực tâm của $\\triangle EBC$.
+- Vậy đường thẳng $EH$ là đường cao thứ ba, suy ra $EH \\perp BC$.`,
     },
   ],
   mindMap: {

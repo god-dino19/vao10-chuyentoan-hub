@@ -1,12 +1,52 @@
 export default {
   id: 'ds-10',
   title: 'Giải PT & HPT bằng đánh giá Bất đẳng thức hai vế',
-  part: 1,
+  part: 3,
   subject: 'Đại số & BĐT',
   level: 'Nâng cao',
   examWeight: '1.5 – 2.0 điểm (Câu 1 Vòng 1 & Vòng 2 KHTN)',
   estimatedTime: '20 phút',
   isPlaceholder: false,
+  summary30s: {
+    examTarget: 'Câu 1 Vòng 1 hoặc Vòng 2 Chuyên KHTN (1.5 – 2.0 điểm)',
+    coreIdea: 'Kẹp một vế $\\le c$ và vế còn lại $\\ge c$ bằng AM-GM hoặc Bunyakovsky (Cauchy-Schwarz). Phương trình chỉ có nghiệm khi cả hai vế cùng đạt dấu bằng tại cùng một giá trị $x$.',
+  },
+  symbolGlossary: [
+    {
+      symbol: '$VT \\le c \\le VP$',
+      meaning: 'Vế trái không vượt quá hằng số $c$, còn vế phải không nhỏ hơn $c$.',
+      example: 'Nếu $VT \\le 2$ và $VP \\ge 2$ thì $VT = VP \\iff VT = 2$ và $VP = 2$.',
+    },
+    {
+      symbol: 'Điểm rơi kép',
+      meaning: 'Giá trị $x_0$ (hoặc $(x_0; y_0)$) làm đồng thời tất cả các bất đẳng thức thành dấu bằng.',
+      example: 'Ở $\\sqrt{x-2} + \\sqrt{4-x} \\le 2$, dấu bằng xảy ra khi $x-2 = 4-x \\iff x = 3$.',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Kẹp qua hằng số $c = 2$',
+    statement: 'Giải phương trình $\\sqrt{x - 1} + \\sqrt{3 - x} = x^2 - 4x + 6$.',
+    steps: [
+      'ĐKXĐ: $1 \\le x \\le 3$.',
+      'Áp dụng BĐT Bunyakovsky (hoặc AM-GM) cho vế trái: $VT^2 \\le (1^2 + 1^2)(x - 1 + 3 - x) = 4 \\implies VT \\le 2$.',
+      'Vế phải: $VP = (x - 2)^2 + 2 \\ge 2$ với mọi $x$.',
+      'Suy ra $VT = VP \\iff \\begin{cases} x - 1 = 3 - x \\\\ x - 2 = 0 \\end{cases} \\iff x = 2$ (thỏa mãn ĐKXĐ).',
+    ],
+  },
+  mustProveBox: [
+    'Khi dùng BĐT Bunyakovsky $(a + b)^2 \\le 2(a^2 + b^2)$ hay AM-GM trong bài thi Chuyên KHTN, chỉ cần biến đổi tương đương $(a - b)^2 \\ge 0$ trong 1 dòng là đủ an toàn tuyệt đối.',
+    'Phải kiểm tra điều kiện xảy ra dấu bằng của TẤT CẢ các BĐT đã dùng xem chúng có giao nhau tại cùng một nghiệm hay không.',
+  ],
+  mistakeCompare: [
+    {
+      wrong: 'Thấy $VT \\le 2$ và $VP \\ge 2$ rồi chỉ giải $VP = 2$ mà không kiểm tra dấu bằng của $VT = 2$.',
+      right: 'Phải giải hệ điều kiện dấu bằng của cả hai vế ($VT = 2$ và $VP = 2$) và kiểm tra chúng khớp nhau.',
+    },
+    {
+      wrong: 'Dùng AM-GM tách $\\sqrt{x} \\le \\frac{x+1}{2}$ khi điểm rơi thực tế là $x = 4$, dẫn đến lệch hằng số.',
+      right: 'Thử nghiệm $x_0 = 4$ trước, ghép $\\sqrt{x \\cdot 4} \\le \\frac{x+4}{2} \\implies \\sqrt{x} \\le \\frac{x+4}{4}$ để dấu bằng rơi đúng tại $x = 4$.',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -58,6 +98,8 @@ export default {
         '$$x^2 - 6x + 11 = (x - 3)^2 + 2 \\ge 2.$$\n' +
         'Dấu bằng xảy ra khi và chỉ khi $x = 3$.\n\n' +
         'Do đó $VT \\le 2 \\le VP$, nên phương trình tương đương với cả hai dấu bằng cùng xảy ra tại $x = 3$ (thỏa mãn $2 \\le x \\le 4$). Vậy tập nghiệm là $S = \\{3\\}$.',
+      whyBox:
+        'Làm sao biết hằng số kẹp là $c = 2$? Nhìn hai căn $\\sqrt{x-2}$ và $\\sqrt{4-x}$ có tổng biểu thức dưới căn bằng $(x-2)+(4-x) = 2$ (hằng số!), nên trung điểm đối xứng là $x = 3$. Thay $x = 3$ vào hai vế đều ra $2$: đó chính là dấu hiệu kinh điển của nghiệm kép tiếp xúc $VT \\le 2 \\le VP$.',
     },
     {
       id: 'ds10-ex2',
@@ -76,6 +118,8 @@ export default {
         'Dấu bằng xảy ra khi và chỉ khi:\n' +
         '$$\\begin{cases} x = y \\\\ xy = 1 \\\\ x^2 + y^2 = 2 \\end{cases} \\iff x = y = 1 \\text{ hoặc } x = y = -1.$$\n' +
         'Thử lại cả hai cặp $(1; 1)$ và $(-1; -1)$ vào hệ ban đầu đều thỏa mãn. Vậy nghiệm của hệ là $(x; y) \\in \\{(1; 1), (-1; -1)\\}$.',
+      whyBox:
+        'Tại sao trong hệ đối xứng này lại nghĩ ra đánh giá $x^2 + y^2 \\ge 2|xy|$ rồi tách $x^3 + y^3$? Khi thấy bậc cao không phân tích nhân tử được nhưng thay $(1;1)$ và $(-1;-1)$ vào thỏa mãn, ta thử tính giá trị ở gần $(1;1)$ (ví dụ $x=1, y=0.9$) để xem một vế luôn lớn hơn hoặc bằng vế kia. Việc ghép $(x-y)^2 \\ge 0$ hoặc $(x^2-1)^2 \\ge 0$ chính là cách hợp thức hóa dấu bằng kép đó.',
     },
   ],
   quickQuiz: {
@@ -101,8 +145,59 @@ export default {
         correctIndex: 1,
         explanation: 'Muốn điểm rơi tại $x = 4$ phải ghép với hằng số $4$: $\\sqrt{x \\cdot 4} \\le \\frac{x + 4}{2}$, tức $\\sqrt{x} \\le \\frac{x + 4}{4}$.',
       },
+      {
+        id: 'ds10-q3',
+        prompt: 'Với mọi $x \\in [1; 5]$, giá trị lớn nhất của $A = \\sqrt{x - 1} + \\sqrt{5 - x}$ bằng:',
+        options: ['$2$', '$2\\sqrt{2}$', '$4$', '$\\sqrt{6}$'],
+        correctIndex: 1,
+        explanation: 'Theo Bunyakovsky: $A^2 \\le (1^2 + 1^2)(x - 1 + 5 - x) = 8 \\implies A \\le 2\\sqrt{2}$, dấu bằng tại $x = 3$.',
+      },
     ],
   },
+  exercises: [
+    {
+      id: 'ds10-bt1',
+      title: 'Bài 1 (Kẹp hằng số qua điểm rơi đối xứng)',
+      source: 'Đề ôn tập Chuyên KHTN',
+      statement: `Giải phương trình:
+$$\\sqrt{2x + 2} + \\sqrt{6 - 2x} = x^2 - 2x + 5$$`,
+      hints: [
+        'ĐKXĐ: $-1 \\le x \\le 3$. Thử trung điểm $x = 1$ thấy hai vế đều bằng $4$.',
+        'Dùng Bunyakovsky $(a+b)^2 \\le 2(a^2+b^2)$ đánh giá $VT \\le 4$, và viết $VP = (x - 1)^2 + 4 \\ge 4$.',
+      ],
+      solution: `**Bước 1:** ĐKXĐ: $-1 \\le x \\le 3$. Thử tại $x = 1$: $VT = 2 + 2 = 4$, $VP = 1 - 2 + 5 = 4$.
+
+**Bước 2:** Đánh giá vế trái bằng BĐT $(a + b)^2 \\le 2(a^2 + b^2)$:
+$$VT^2 = \\left(\\sqrt{2x + 2} + \\sqrt{6 - 2x}\\right)^2 \\le 2(2x + 2 + 6 - 2x) = 16 \\implies VT \\le 4$$
+Dấu bằng xảy ra khi $2x + 2 = 6 - 2x \\iff x = 1$.
+
+**Bước 3:** Đánh giá vế phải:
+$$VP = (x - 1)^2 + 4 \\ge 4$$
+Dấu bằng xảy ra khi $x = 1$.
+Vậy $VT \\le 4 \\le VP$, dấu bằng đồng thời xảy ra tại $x = 1$ (thỏa mãn ĐKXĐ). Tập nghiệm $S = \\{1\\}$.`,
+    },
+    {
+      id: 'ds10-bt2',
+      title: 'Bài 2 (Tiếp xúc cực tiểu tại điểm rơi $x = 4$)',
+      source: 'Đề luyện thi Chuyên KHTN',
+      statement: `Giải phương trình:
+$$x + \\frac{32}{x} + 4\\sqrt{x} = 20$$`,
+      hints: [
+        'ĐKXĐ: $x > 0$. Nhẩm thấy $x = 4$ thỏa mãn ($4 + 8 + 8 = 20$).',
+        'Đặt $t = \\sqrt{x} > 0$, quy đồng rồi phân tích thành nhân tử $(t - 2)^2(t^2 + 8t + 8) = 0$.',
+      ],
+      solution: `**Bước 1:** ĐKXĐ: $x > 0$. Đặt $t = \\sqrt{x} > 0 \\implies x = t^2$.
+Phương trình trở thành:
+$$t^2 + \\frac{32}{t^2} + 4t - 20 = 0 \\iff \\frac{t^4 + 4t^3 - 20t^2 + 32}{t^2} = 0$$
+
+**Bước 2:** Phân tích tử thức thành nhân tử tại điểm tiếp xúc $t = 2$:
+$$t^4 + 4t^3 - 20t^2 + 32 = (t - 2)^2(t^2 + 8t + 8)$$
+*(Hoặc đánh giá trực tiếp bằng BĐT: $x + \\frac{16}{x} + \\frac{16}{x} + 2\\sqrt{x} + 2\\sqrt{x} \\ge 20$).*
+
+**Bước 3:** Vì $t > 0$ nên $t^2 + 8t + 8 > 0$, suy ra $(t - 2)^2 = 0 \\iff t = 2 \\iff x = 4$ (thỏa mãn ĐKXĐ).
+Vậy phương trình có nghiệm duy nhất $x = 4$.`,
+    },
+  ],
   mindMap: {
     nodes: [
       { id: 'root', label: 'Đánh giá BĐT hai vế', level: 0, x: 340, y: 20 },

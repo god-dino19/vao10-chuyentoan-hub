@@ -1,12 +1,52 @@
 export default {
   id: 'so-10',
   title: 'Định lý Viète: Biểu thức đối xứng & Kỹ thuật Hạ bậc không đối xứng',
-  part: 2,
+  part: 1,
   subject: 'Toán Sở HN',
   level: 'Nâng cao',
   examWeight: '0.5 – 0.75 điểm (Câu III.3 Đề Sở Hà Nội)',
   estimatedTime: '15 phút',
   isPlaceholder: false,
+  summary30s: {
+    targetQuestion: 'Câu III.3 (Đề Toán Sở GD&ĐT Hà Nội)',
+    points: '0,5 – 0,75 điểm',
+    coreIdea: 'Luôn kiểm tra $\\Delta > 0$ (hoặc $ac < 0$) trước khi dùng Viète; gặp biểu thức lệch $x_1^2$ thì hạ bậc $x_1^2 = sx_1 - p$, gặp $x_1x_2 = 1$ thì đổi $\\frac{1}{x_1} = x_2$.',
+  },
+  symbolGlossary: [
+    {
+      symbol: '$S = x_1 + x_2 = -\\frac{b}{a},\\; P = x_1 x_2 = \\frac{c}{a}$',
+      meaning: 'Tổng và tích hai nghiệm của phương trình bậc hai $ax^2 + bx + c = 0$ ($\\Delta \\ge 0$).',
+      tinyExample: '$x^2 - 3x + 1 = 0$ có $S = 3$, $P = 1$.',
+    },
+    {
+      symbol: 'Biểu thức không đối xứng (lệch vai)',
+      meaning: 'Biểu thức mà nếu đổi chỗ $x_1$ và $x_2$ cho nhau thì nó bị thay đổi (ví dụ $x_1^2 + 5x_2$ hoặc $\\frac{3x_2-1}{x_1}$).',
+      tinyExample: 'Cần hạ bậc $x_1^2 = sx_1 - p$ hoặc thay $\\frac{1}{x_1} = x_2$ để đưa về đối xứng.',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1 — Hạ bậc $x_1^2 = sx_1 - p$ bằng số cụ thể)',
+    statement: 'Biết phương trình $x^2 - 5x + 3 = 0$ có hai nghiệm $x_1, x_2$. Không giải phương trình, hãy tính $M = x_1^2 + 5x_2$.',
+    steps: [
+      'Bước 1: Kiểm tra $\\Delta = (-5)^2 - 4 \\cdot 1 \\cdot 3 = 13 > 0$, theo Viète có $S = x_1 + x_2 = 5$, $P = x_1 x_2 = 3$.',
+      'Bước 2: Vì $x_1$ là nghiệm của $x^2 - 5x + 3 = 0$ nên $x_1^2 - 5x_1 + 3 = 0 \\implies x_1^2 = 5x_1 - 3$ (hạ bậc!).',
+      'Bước 3: Thay vào $M$: $M = (5x_1 - 3) + 5x_2 = 5(x_1 + x_2) - 3 = 5 \\cdot 5 - 3 = 22$.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Viết ngay $x_1 + x_2 = -\\frac{b}{a}$ mà quên kiểm tra $\\Delta > 0$ (hoặc $ac < 0$).',
+      right: 'Luôn tính $\\Delta$ (hoặc chỉ ra $ac < 0$) để khẳng định phương trình có 2 nghiệm phân biệt trước khi gọi Viète.',
+    },
+    {
+      wrong: 'Nhầm dấu tổng Viète: từ $x^2 + 8x - 6 = 0$ lại viết $x_1 + x_2 = 8$.',
+      right: 'Luôn nhớ $S = -\\frac{b}{a} = -8$, $P = \\frac{c}{a} = -6$.',
+    },
+    {
+      wrong: 'Nhân khử mẫu $x_1, x_2$ mà không chứng minh $x_1 \\neq 0, x_2 \\neq 0$.',
+      right: 'Ghi rõ *"Vì $x_1 x_2 = \\frac{c}{a} \\neq 0$ nên $x_1 \\neq 0, x_2 \\neq 0$"* rồi mới nhân/quy đồng.',
+    },
+  ],
   quickQuiz: {
     title: 'Phản xạ nhanh 1-chạm: Định lý Viète & Hạ bậc không đối xứng',
     subtitle: 'Kiểm tra phản xạ tận dụng tích x₁x₂ = 1 và điều kiện trước khi khử mẫu',
@@ -34,6 +74,18 @@ export default {
         ],
         correctIndex: 1,
         explanation: 'Nghiệm nằm ở mẫu phải được khẳng định khác $0$ tường minh từ $x_1 x_2 = \\frac{c}{a} \\neq 0$ (hoặc $ac < 0$).',
+      },
+      {
+        id: 'so10-q3',
+        prompt: 'Cho phương trình $x^2 - 7x + 5 = 0$ có hai nghiệm $x_1, x_2$. Đẳng thức hạ bậc đúng cho $x_1^2$ là gì?',
+        options: [
+          '$x_1^2 = -7x_1 - 5$',
+          '$x_1^2 = 7x_1 - 5$',
+          '$x_1^2 = 7x_1 + 5$',
+          '$x_1^2 = 5x_1 - 7$',
+        ],
+        correctIndex: 1,
+        explanation: 'Vì $x_1$ là nghiệm nên $x_1^2 - 7x_1 + 5 = 0 \\iff x_1^2 = 7x_1 - 5$.',
       },
     ],
   },
@@ -82,6 +134,12 @@ $$70 - mx_1^2 = x_1 x_2 + mx_2^2 \\iff m(x_1^2 + x_2^2) = 70 - x_1 x_2.$$
 - Thay vào phương trình trên:
 $$76m = 70 - (-6) \\iff 76m = 76 \\iff m = 1.$$
 - **Kết luận:** Vậy $m = 1$.`,
+      whyBox: [
+        {
+          step: 'Tại sao biết nhân hai vế với $x_2$?',
+          reason: 'Để làm mất mẫu $x_2$ và chuyển toàn bộ sang dạng đối xứng $m(x_1^2 + x_2^2) = 70 - x_1x_2$. Nhờ $ac = -6 < 0$, ta vừa chứng minh được có 2 nghiệm phân biệt, vừa có ngay $x_2 \\neq 0$ để nhân thoải mái!',
+        },
+      ],
     },
     {
       id: 'so10-ex2',
@@ -97,6 +155,12 @@ $$Q = (3x_2 - 1) \\cdot \\frac{1}{x_1} + 3x_1 \\cdot \\frac{1}{x_2} - x_1 = (3x_
 - Mà $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1 x_2 = 3^2 - 2 \\cdot 1 = 7$.
 - Do đó $Q = 3 \\cdot 7 - 3 = 18$.
 - **Kết luận:** Vậy $Q = 18$. *(Mẹo Casio: giải PT lưu $x_1, x_2$ vào biến A, B rồi bấm trực tiếp biểu thức $Q$ kiểm chứng ra đúng $18$!)*`,
+      whyBox: [
+        {
+          step: 'Tại sao không quy đồng mẫu chung $x_1 x_2$ mà lại thay $\\frac{1}{x_1} = x_2$?',
+          reason: 'Quy đồng cũng ra nhưng phải tính $x_1^3 + x_2^3$ dễ nhầm dấu. Nhận ra $x_1 x_2 = 1$ giúp biến phép chia thành phép nhân gọn nhẹ chỉ trong 2 dòng!',
+        },
+      ],
     },
   ],
   exercises: [
@@ -105,8 +169,27 @@ $$Q = (3x_2 - 1) \\cdot \\frac{1}{x_1} + 3x_1 \\cdot \\frac{1}{x_2} - x_1 = (3x_
       title: 'Bài 1',
       source: 'Ôn thi Sở Hà Nội – Hạ bậc không đối xứng',
       statement: `Cho phương trình $x^2 - 5x + 3 = 0$ có hai nghiệm phân biệt $x_1, x_2$. Không giải phương trình, hãy tính giá trị của biểu thức $A = x_1^2 + 5x_2 - 3$.`,
-      hint: `Vì $x_1$ là nghiệm nên $x_1^2 = 5x_1 - 3$. Thay vào $A$ ta được $A = 5(x_1 + x_2) - 6$.`,
-      answer: `$x_1 + x_2 = 5 \\implies A = 5 \\cdot 5 - 6 = 19$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Dùng hệ thức Viète tìm $x_1 + x_2 = 5$, và thay $x_1$ vào phương trình gốc để hạ bậc $x_1^2$.',
+        'Gợi ý 2 (Nút thắt): Từ $x_1^2 = 5x_1 - 3$, thay vào $A$ sẽ gom được $5(x_1 + x_2) - 6$.',
+      ],
+      solution: `- Phương trình có $\\Delta = 25 - 12 = 13 > 0$, theo Viète có $x_1 + x_2 = 5$.
+- Vì $x_1$ là nghiệm nên $x_1^2 = 5x_1 - 3$.
+- Thay vào $A$: $A = (5x_1 - 3) + 5x_2 - 3 = 5(x_1 + x_2) - 6 = 5 \\cdot 5 - 6 = 19$.`,
+    },
+    {
+      id: 'so10-bt2',
+      title: 'Bài 2',
+      source: 'Ôn thi Sở Hà Nội – Hệ thức lệch hệ số',
+      statement: `Cho phương trình $x^2 - (m + 2)x + m + 1 = 0$ ($m$ là tham số). Tìm $m$ để phương trình có hai nghiệm phân biệt $x_1, x_2$ thỏa mãn $2x_1 + 3x_2 = 7$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Tính $\\Delta = (m+2)^2 - 4(m+1) = m^2 > 0 \\iff m \\neq 0$.',
+        'Gợi ý 2 (Nút thắt): Ghép $2x_1 + 3x_2 = 7$ với $x_1 + x_2 = m + 2$ thành hệ bậc nhất giải $x_1, x_2$ theo $m$, rồi thế vào $x_1 x_2 = m + 1$.',
+      ],
+      solution: `- $\\Delta = m^2 > 0 \\iff m \\neq 0$. Theo Viète: $x_1 + x_2 = m + 2$ và $x_1 x_2 = m + 1$.
+- Giải hệ $\\begin{cases} x_1 + x_2 = m + 2 \\\\ 2x_1 + 3x_2 = 7 \\end{cases} \\implies \\begin{cases} x_2 = 3 - 2m \\\\ x_1 = 3m - 1. \\end{cases}$
+- Thế vào $x_1 x_2 = m + 1$: $(3m - 1)(3 - 2m) = m + 1 \\iff -6m^2 + 10m - 4 = 0 \\iff 3m^2 - 5m + 2 = 0$.
+- Giải ra $m = 1$ hoặc $m = \\frac{2}{3}$ (cả hai đều thỏa mãn $m \\neq 0$).`,
     },
   ],
   mindMap: {

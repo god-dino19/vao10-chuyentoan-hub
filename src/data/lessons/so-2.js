@@ -1,7 +1,7 @@
 export default {
   id: 'so-2',
   title: 'Xác suất 1 bước & 2 bước: Có hoàn lại vs Không hoàn lại',
-  part: 2,
+  part: 1,
   subject: 'Toán Sở HN',
   level: 'Nền tảng',
   examWeight: '0.75 điểm (Câu I.2 Đề Sở Hà Nội)',
@@ -13,6 +13,58 @@ export default {
     subtitle: 'Bấm chuyển giữa 3 chế độ rút bi để thấy sự khác biệt giữa có hoàn lại, lần lượt và đồng thời',
     caption: 'Lưu ý: Ở hai chế độ không hoàn lại, xác suất P(N) cùng bằng 2/3 nhưng mô tả không gian mẫu Ω khác nhau hoàn toàn!',
   },
+  summary30s: {
+    targetQuestion: 'Câu I.2 (Đề Toán Sở GD&ĐT Hà Nội)',
+    points: '0,75 điểm',
+    coreIdea: 'Luôn khẳng định **đồng khả năng**, tách rõ tập $\\Omega$ và số $n(\\Omega)$, phân biệt 3 kiểu bốc (hoàn lại / lần lượt / đồng thời).',
+  },
+  symbolGlossary: [
+    {
+      symbol: '$\\Omega$ (Không gian mẫu)',
+      meaning: 'Tập hợp liệt kê **tất cả các kết quả có thể xảy ra** của phép thử (viết trong dấu ngoặc nhọn $\\{\\dots\\}$).',
+      tinyExample: 'Tung đồng xu 1 lần: $\\Omega = \\{\\text{S}; \\text{N}\\}$.',
+    },
+    {
+      symbol: '$n(\\Omega)$',
+      meaning: '**Số lượng phần tử** đếm được trong $\\Omega$ (là một số tự nhiên, KHÔNG phải tập hợp).',
+      tinyExample: '$\\Omega = \\{1; 2; 3; 4\\} \\implies n(\\Omega) = 4$.',
+    },
+    {
+      symbol: 'Biến cố đồng khả năng',
+      meaning: 'Mọi kết quả đều có cơ hội xảy ra như nhau (vì các thẻ/bi cùng kích thước, khối lượng và bốc ngẫu nhiên).',
+      tinyExample: 'Xúc xắc cân đối, đồng chất: mỗi mặt $1..6$ đều có cơ hội $\\frac{1}{6}$.',
+    },
+    {
+      symbol: '$\\overline{A}$ (Biến cố đối)',
+      meaning: 'Biến cố "ngược lại" với $A$: $\\overline{A}$ xảy ra khi và chỉ khi $A$ không xảy ra. Công thức: $P(A) = 1 - P(\\overline{A})$.',
+      tinyExample: '$A$: "Ít nhất 1 mặt 6 chấm" $\\implies \\overline{A}$: "Cả 2 lần đều không ra 6 chấm".',
+    },
+  ],
+  labPrompt: 'Chuyển qua lại 3 nút chế độ trong bảng hai chiều phía trên để thấy đường chéo $(a; a)$ bị gạch bỏ khi không hoàn lại và nửa dưới bị bỏ khi lấy đồng thời.',
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1 — Siêu dễ)',
+    statement: 'Trong hộp có $5$ chiếc thẻ cùng loại ghi các số $1, 2, 3, 4, 5$. Rút ngẫu nhiên $1$ thẻ. Tính xác suất biến cố $A$: *"Số trên thẻ là số nguyên tố"*.',
+    steps: [
+      'Bước 1: Khẳng định các kết quả **đồng khả năng** vì 5 thẻ cùng loại và rút ngẫu nhiên.',
+      'Bước 2: Liệt kê $\\Omega = \\{1; 2; 3; 4; 5\\} \\implies n(\\Omega) = 5$.',
+      'Bước 3: Các số nguyên tố trong tập là $2, 3, 5$ (chú ý số $1$ KHÔNG phải số nguyên tố!) $\\implies n(A) = 3$.',
+      'Bước 4: $P(A) = \\frac{3}{5}$.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Viết $n(\\Omega) = \\{1; 2; 3; 4; 5; 6\\}$ hoặc bỏ qua câu lập luận đồng khả năng.',
+      right: 'Viết câu *"Các kết quả có thể xảy ra là đồng khả năng"* rồi tách 2 dòng: $\\Omega = \\{1; 2; 3; 4; 5; 6\\}$ và $n(\\Omega) = 6$.',
+    },
+    {
+      wrong: 'Đề ghi *"lấy đồng thời 2 viên bi"* nhưng lại đếm $n(\\Omega) = 4 \\cdot 3 = 12$.',
+      right: 'Lấy đồng thời không phân biệt thứ tự $\\{a; b\\}$ ($a < b$), nên $n(\\Omega) = \\frac{4 \\cdot 3}{2} = 6$.',
+    },
+    {
+      wrong: 'Quên rút gọn kết quả xác suất, để nguyên $P(A) = \\frac{2}{8}$ hoặc $P(A) = \\frac{8}{12}$.',
+      right: 'Luôn rút gọn về phân số tối giản: $\\frac{2}{8} = \\frac{1}{4}$, $\\frac{8}{12} = \\frac{2}{3}$.',
+    },
+  ],
   quickQuiz: {
     title: 'Phản xạ nhanh 1-chạm: Xác suất thực tế',
     subtitle: 'Kiểm tra kỹ năng đếm không gian mẫu n(Ω) và nhận diện lỗi ký hiệu phòng thi',
@@ -94,6 +146,12 @@ $$\\Omega = \\{1; 2; 3; 4; 5; 6; 7; 8\\} \\implies n(\\Omega) = 8.$$
 - Các kết quả thuận lợi cho biến cố $A$ là $3$ và $6$, suy ra $n(A) = 2$.
 - Vậy xác suất của biến cố $A$ là:
 $$P(A) = \\frac{n(A)}{n(\\Omega)} = \\frac{2}{8} = \\frac{1}{4}.$$`,
+      whyBox: [
+        {
+          step: 'Tại sao phải viết câu "đồng khả năng" ngay dòng đầu tiên?',
+          reason: 'Theo barem Sở GD&ĐT Hà Nội, công thức $P(A) = \\frac{n(A)}{n(\\Omega)}$ chỉ đúng khi các kết quả đồng khả năng. Thiếu câu này thường bị trừ $0,25$ điểm lập luận.',
+        },
+      ],
     },
     {
       id: 'so2-ex2',
@@ -105,6 +163,12 @@ $$P(A) = \\frac{n(A)}{n(\\Omega)} = \\frac{2}{8} = \\frac{1}{4}.$$`,
 - Các kết quả thuận lợi cho biến cố $A$ là $2, 4, 6$, suy ra $n(A) = 3$.
 - Vậy xác suất của biến cố $A$ là:
 $$P(A) = \\frac{n(A)}{n(\\Omega)} = \\frac{3}{6} = \\frac{1}{2}.$$`,
+      whyBox: [
+        {
+          step: 'Kiểm tra nhanh không gian mẫu & rút gọn',
+          reason: 'Gạch chân các số chẵn $\{2, 4, 6\}$ để không đếm sót, sau đó rút gọn $\\frac{3}{6} = \\frac{1}{2}$ (trên Casio nhập `3/6=` là ra ngay phân số tối giản).',
+        },
+      ],
     },
     {
       id: 'so2-ex3',
@@ -137,6 +201,16 @@ Suy ra $n(\\Omega_2) = 12$.
 - Các kết quả thuận lợi cho biến cố $N$ (tổng hai số là số lẻ) là $(1; 2), (1; 4), (2; 1), (2; 3), (3; 2), (3; 4), (4; 1), (4; 3)$, suy ra $n(N) = 8$.
 - Vậy xác suất của biến cố $N$ là:
 $$P(N) = \\frac{8}{12} = \\frac{2}{3}.$$`,
+      whyBox: [
+        {
+          step: 'Ý b: Tại sao bảng $4 \\times 4$ lại gạch bỏ đường chéo $(1;1), (2;2), (3;3), (4;4)$?',
+          reason: 'Vì đề nói *"viên bi lấy ra lần đầu không trả lại vào túi"*, nên lần 2 không thể bốc trúng lại đúng viên bi ở lần 1.',
+        },
+        {
+          step: 'Tại sao vẫn giữ cả $(1; 2)$ và $(2; 1)$?',
+          reason: 'Vì đề nói *"lấy lần lượt"* (có phân biệt lần 1 và lần 2), nên bốc số 1 trước số 2 khác với bốc số 2 trước số 1.',
+        },
+      ],
     },
   ],
   exercises: [
@@ -145,16 +219,27 @@ $$P(N) = \\frac{8}{12} = \\frac{2}{3}.$$`,
       title: 'Bài 1',
       source: 'Biến thể Ví dụ 3 – Lấy đồng thời',
       statement: `Một túi đựng $4$ viên bi cùng khối lượng và kích thước, được đánh số $1, 2, 3, 4$. Lấy ngẫu nhiên **đồng thời** $2$ viên bi từ túi đó. Mô tả không gian mẫu $\\Omega$ và tính xác suất của biến cố $K$: *"Tích hai số ghi trên hai viên bi là số chẵn"*.`,
-      hint: `Vì lấy đồng thời nên liệt kê cặp không thứ tự $\\{a; b\\}$ ($a < b$) được $6$ kết quả. Dùng biến cố đối $\\overline{K}$: *"Cả hai số đều lẻ"* chỉ có đúng $1$ cặp $\\{1; 3\\}$.`,
-      answer: `$\\Omega = \\{\\{1;2\\}, \\{1;3\\}, \\{1;4\\}, \\{2;3\\}, \\{2;4\\}, \\{3;4\\}\\}$, $n(\\Omega) = 6$; $n(\\overline{K}) = 1 \\implies P(K) = 1 - \\frac{1}{6} = \\frac{5}{6}$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Vì lấy **đồng thời** nên liệt kê cặp không thứ tự $\\{a; b\\}$ với quy ước $a < b$.',
+        'Gợi ý 2 (Nút thắt): Tích hai số là số chẵn $\\iff$ ít nhất 1 số chẵn. Dùng biến cố đối $\\overline{K}$: *"Cả hai số đều lẻ"* chỉ có đúng $1$ cặp $\\{1; 3\\}$.',
+      ],
+      solution: `- Các kết quả xảy ra là đồng khả năng.
+- Không gian mẫu: $\\Omega = \\{\\{1;2\\}, \\{1;3\\}, \\{1;4\\}, \\{2;3\\}, \\{2;4\\}, \\{3;4\\}\\} \\implies n(\\Omega) = 6$.
+- Biến cố đối $\\overline{K}$ (*"Cả hai số đều lẻ"*) chỉ có cặp $\\{1; 3\\} \\implies n(\\overline{K}) = 1$.
+- Suy ra $n(K) = 6 - 1 = 5 \\implies P(K) = \\frac{5}{6}$.`,
     },
     {
       id: 'so2-bt2',
       title: 'Bài 2',
       source: 'Ôn thi vào 10 Sở Hà Nội',
       statement: `Gieo một con xúc xắc cân đối, đồng chất hai lần liên tiếp. Tính xác suất của biến cố $B$: *"Có ít nhất một lần xuất hiện mặt $6$ chấm"*.`,
-      hint: `Đếm biến cố đối $\\overline{B}$: *"Cả hai lần đều không xuất hiện mặt $6$ chấm"*, mỗi lần có $5$ cách nên $n(\\overline{B}) = 5 \\cdot 5 = 25$.`,
-      answer: `$n(\\Omega) = 36$, $n(\\overline{B}) = 25 \\implies n(B) = 36 - 25 = 11 \\implies P(B) = \\frac{11}{36}$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Gieo $2$ lần độc lập nên $n(\\Omega) = 6 \\cdot 6 = 36$.',
+        'Gợi ý 2 (Nút thắt): Dùng biến cố đối $\\overline{B}$: *"Cả hai lần đều không xuất hiện mặt $6$ chấm"* (mỗi lần chỉ chọn từ $1..5$, nên $n(\\overline{B}) = 5 \\cdot 5 = 25$).',
+      ],
+      solution: `- Xúc xắc cân đối, đồng chất nên các kết quả đồng khả năng, $n(\\Omega) = 6 \\cdot 6 = 36$.
+- Xét biến cố đối $\\overline{B}$ (*"Không lần nào xuất hiện mặt 6 chấm"*): mỗi lần có $5$ khả năng $\\{1;2;3;4;5\\}$, nên $n(\\overline{B}) = 5 \\cdot 5 = 25$.
+- Vậy $n(B) = 36 - 25 = 11 \\implies P(B) = \\frac{11}{36}$.`,
     },
   ],
   mindMap: {

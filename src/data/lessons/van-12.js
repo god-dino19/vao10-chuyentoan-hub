@@ -7,6 +7,40 @@ export default {
   examWeight: '4.0 điểm (Phần II Câu 2 — Sở HN & Chuyên KHTN)',
   estimatedTime: '15 phút',
   isPlaceholder: false,
+  summary30s: {
+    examTarget: 'Phần II Câu 2 (4,0đ) — Co giãn NLXH: 400 chữ (Sở HN) ↔ 1,5–2 trang (KHTN)',
+    coreIdea: 'Không kéo dài bài bằng cách lặp ý; giữ nguyên bộ khung 6 đoạn và chỉ bật 3 đòn bẩy: Tầng lập luận (1 → 2 tầng sâu), Dẫn chứng (1 gọn → 2 đối sánh), Phản biện (phản đề ngắn → phản biện biện chứng).',
+  },
+  symbolGlossary: [
+    {
+      symbol: '2 tầng lập luận',
+      meaning: 'Tầng 1 phân tích tác động trực tiếp với cá nhân hiện tại; Tầng 2 soi chiếu cơ chế tâm lý – xã hội dài hạn.',
+      example: 'Dấn thân vừa rèn bản lĩnh hôm nay (tầng 1), vừa bảo vệ sức khỏe tinh thần tránh cô lập lâu dài (tầng 2).',
+    },
+    {
+      symbol: 'Phản biện biện chứng',
+      meaning: 'Chủ động nêu 1 ý kiến trái chiều có lý (*"Có ý kiến cho rằng..."*), công nhận phần đúng của nó rồi hóa giải để bảo vệ lập trường.',
+      example: 'Công nhận người hướng nội cần khoảng lặng, nhưng hướng nội vẫn dấn thân bằng chiều sâu chuyên môn (nhóm Skyline).',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Mở rộng 1 luận điểm từ 1 tầng lên 2 tầng',
+    statement: 'Từ ý ngắn (bản 400 chữ): *"Đọc sách giúp học sinh rèn khả năng tập trung."* Hãy viết thêm 1 câu mở tầng thứ 2 (cơ chế dài hạn).',
+    steps: [
+      'Tầng 1 (Trực tiếp): *"Đọc sách giấy mỗi ngày giúp học sinh rèn khả năng tập trung bền bỉ."* ',
+      'Tầng 2 (Cơ chế dài hạn): *"Sâu hơn, thói quen tiếp nhận thông tin chậm rãi còn bảo vệ bộ não trước sự phân mảnh chú ý do video ngắn gây ra, hình thành năng lực tư duy độc lập."* ',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Khi viết bản 1,5–2 trang (700 chữ) lại lặp đi lặp lại cùng 1 ý bằng từ ngữ khác nhau.',
+      right: 'Mở rộng đúng 3 đòn bẩy: 2 tầng lập luận + 2 dẫn chứng đối sánh + phản biện biện chứng.',
+    },
+    {
+      wrong: 'Viết bài ~400 chữ cho đề Sở HN nhưng lại sa đà 600–700 chữ, làm mất thời gian rà soát cuối giờ.',
+      right: 'Giữ chuẩn ~400–450 chữ (tối đa ~1 mặt giấy thi) bằng đúng 1 tầng lập luận trực diện và 1 dẫn chứng 3 câu.',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -48,6 +82,8 @@ Giải pháp cốt lõi phải bắt đầu từ kỷ luật của chính học 
 Tất nhiên, đề cao đọc sâu không có nghĩa là bài trừ công nghệ. AI vẫn là trợ thủ hữu ích nếu người học giữ quyền kiểm soát thay vì giao phó tư duy cho phần mềm.
 
 Tóm lại, máy móc có thể tra cứu thay nhưng không thể học hộ ta. Với riêng mình, tôi bắt đầu từ việc tự viết nháp mọi bài tập trước khi mở công cụ tra cứu và đọc 15 trang sách mỗi tối. Giữ được thói quen đọc chậm, nghĩ sâu hôm nay chính là cách để người trẻ làm chủ công nghệ mai sau.`,
+      whyBox:
+        'Giải phẫu bài mẫu ~445 chữ:\n- Đủ 6 đoạn rõ ràng (Mở → Thực trạng/Hậu quả + số liệu PISA 2025 → Nguyên nhân → Giải pháp phân tầng + dẫn chứng Lê Kiến Thành → Phản đề → Kết hành động).\n- Mỗi đoạn chỉ 3–5 câu, không có chữ thừa.',
     },
     {
       id: 'van12-ex2',
@@ -70,6 +106,76 @@ Sức mạnh của lựa chọn dấn thân đã hiện rõ qua nhiều người
 Tuy nhiên, bàn về dấn thân cũng cần sự tỉnh táo. Có ý kiến cho rằng người hướng nội cần khoảng lặng riêng nên không hợp với các hoạt động cộng đồng sôi nổi. Lập luận này có phần hợp lý: dấn thân không đồng nghĩa với việc ép mình hướng ngoại, càng không phải chạy theo thiện nguyện phô trương hay liều lĩnh bất chấp hậu quả. Một người trầm tính vẫn có thể dấn thân bằng chiều sâu chuyên môn và kết nối bằng sự tận tâm lặng lẽ — như cách nhóm Skyline kiên trì phục dựng miễn phí 12.000 bức ảnh liệt sĩ suốt năm năm qua. Điều đáng phê phán không phải sự trầm lặng, mà là thái độ thờ ơ và nỗi sợ va vấp khiến người trẻ tự thu hẹp cuộc đời mình.
 
 Nói cho cùng, tuổi trẻ không dài để ta chỉ đứng bên lề nhìn thế giới qua màn hình. Với bản thân mình, tôi rèn tinh thần dấn thân từ hai nguyên tắc nhỏ: mỗi học kỳ thử sức ở ít nhất một hoạt động tập thể ngoài sở trường và cất điện thoại trong mỗi bữa cơm để lắng nghe bố mẹ. Chỉ khi bước ra khỏi sự tiện lợi bằng những lựa chọn chân thành mỗi ngày, người trẻ mới tạo dựng được cả năng lực tự chủ lẫn điểm tựa tình cảm bền vững.`,
+      whyBox:
+        'Giải phẫu bản mở rộng ~750 chữ (1,5–2 trang KHTN):\n- Vẫn giữ đúng 6 đoạn nhưng nâng cấp ở 3 vị trí: Đoạn 3 đi sâu 2 tầng (bản lĩnh cá nhân + sức khỏe tinh thần); Đoạn 4 đối sánh vùng cao – đô thị (Mùa A Thi + Hà Nội Xanh); Đoạn 5 dùng phản biện biện chứng (hóa giải ý kiến về người hướng nội qua nhóm Skyline).',
+    },
+  ],
+  quickQuiz: {
+    title: 'Phản xạ nhanh: Kỹ thuật co giãn NLXH',
+    questions: [
+      {
+        id: 'van12-q1',
+        prompt: 'Ba đòn bẩy để mở rộng bài NLXH từ 400 chữ lên 1,5–2 trang (~700 chữ) mà không bị lặp ý là:',
+        options: [
+          'Kéo dài mở bài và chép thơ vào kết bài',
+          'Mở rộng 2 tầng lập luận + 2 dẫn chứng đối sánh + Phản biện biện chứng',
+          'Viết chữ to và cách dòng rộng',
+          'Thêm 5 câu hỏi tu từ liên tiếp',
+        ],
+        correctIndex: 1,
+        explanation: 'Giữ nguyên 6 đoạn và tăng chiều sâu ở đúng 3 đòn bẩy lập luận – dẫn chứng – phản biện.',
+      },
+      {
+        id: 'van12-q2',
+        prompt: 'Cách viết **Phản biện biện chứng** đạt điểm Sáng tạo là:',
+        options: [
+          'Chê bai gay gắt mọi ý kiến khác mình',
+          'Chủ động nêu 1 ý kiến đối lập có lý, thừa nhận phần hợp lý rồi hóa giải bằng góc nhìn toàn diện hơn',
+          'Bỏ qua đoạn phản đề',
+          'Đồng ý hoàn toàn với ý kiến trái chiều',
+        ],
+        correctIndex: 1,
+        explanation: 'Tư duy biện chứng công nhận phần hợp lý của góc nhìn đối lập giúp bài viết sâu sắc, thuyết phục.',
+      },
+      {
+        id: 'van12-q3',
+        prompt: 'Khi đề Sở HN yêu cầu bài NLXH *"khoảng 400 chữ"*, hệ thống dẫn chứng hợp lý nhất là:',
+        options: [
+          'Kể tiểu sử 4 danh nhân thật dài',
+          '1 dẫn chứng tiêu biểu viết gọn trong đúng 3 câu (~65 chữ)',
+          'Không cần dẫn chứng',
+          'Chép lại 1 đoạn truyện ngắn',
+        ],
+        correctIndex: 1,
+        explanation: 'Trong 400 chữ, 1 dẫn chứng xác thực viết theo công thức 3 câu là tối ưu nhất.',
+      },
+    ],
+  },
+  exercises: [
+    {
+      id: 'van12-bt1',
+      title: 'Bài 1 (Viết đoạn Phản biện biện chứng 3–4 câu)',
+      source: 'Thực hành đòn bẩy Phản biện',
+      statement: `Viết 1 đoạn ngắn (3–4 câu) phản biện biện chứng cho đề tài *"Đọc sách sâu trong thời đại AI"* (thừa nhận tiện ích tra cứu nhanh của AI nhưng hóa giải sự lệ thuộc).`,
+      hints: [
+        'Gợi ý 1 (Khung): "Có ý kiến cho rằng..." (AI tóm tắt nhanh tiết kiệm thời gian) → "Điều này đúng ở khía cạnh..." → "Tuy nhiên, ... mới là..."',
+        'Gợi ý 2 (Từ khóa): "trợ thủ đắc lực", "cung cấp dữ liệu thô", "không thể học hộ quá trình tư duy".',
+      ],
+      solution: `**Đoạn mẫu phản biện biện chứng:**
+Có ý kiến cho rằng trong thời đại tốc độ, dùng AI tóm tắt tài liệu giúp tiết kiệm thời gian hơn hẳn việc đọc sách chậm rãi. Quan điểm này hợp lý ở khía cạnh tra cứu thông tin thô hoặc kiểm tra nhanh một khái niệm mới. Tuy nhiên, AI chỉ cung cấp kết quả cuối cùng chứ không thể thay thế quá trình bộ não tự phân tích, phản biện và ghi nhớ sâu — vốn là năng lực quyết định bản lĩnh của người học trong phòng thi thực tế.`,
+    },
+    {
+      id: 'van12-bt2',
+      title: 'Bài 2 (Co giãn 1 đoạn Bàn luận từ ~60 chữ lên ~120 chữ)',
+      source: 'Thực hành co giãn dung lượng',
+      statement: `Mở rộng luận điểm sau thành đoạn bàn luận 2 tầng (~110–120 chữ):
+*"Tinh thần trung thực giúp học sinh nhận ra lỗ hổng kiến thức thật của mình để kịp thời sửa chữa trước kỳ thi."*`,
+      hints: [
+        'Gợi ý 1 (Tầng 1): Cá nhân (biết đúng trình độ thật, tránh ảo tưởng điểm số ảo).',
+        'Gợi ý 2 (Tầng 2): Lâu dài / Xã hội (rèn chữ tín, lòng tự trọng và môi trường thi cử công bằng).',
+      ],
+      solution: `**Đoạn mở rộng 2 tầng:**
+Giá trị trực tiếp nhất của sự trung thực trong học tập là giúp học sinh nhìn thẳng vào năng lực thật của bản thân. Khi không quay cóp hay sao chép lời giải có sẵn, mỗi lỗi sai trên giấy nháp trở thành tín hiệu chính xác để ta kịp thời lấp lỗ hổng kiến thức trước khi bước vào kỳ thi quyết định. Sâu hơn ở tầng thứ hai, thói quen chính trực học thuật còn nuôi dưỡng lòng tự trọng và chữ tín lâu dài. Một người trẻ quen chịu trách nhiệm với từng con chữ mình viết ra hôm nay sẽ trở thành công dân đáng tin cậy và góp phần xây dựng môi trường học đường công bằng, lành mạnh.`,
     },
   ],
   mindMap: {

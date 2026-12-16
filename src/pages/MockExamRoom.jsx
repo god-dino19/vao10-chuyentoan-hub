@@ -26,6 +26,7 @@ import {
   Timer,
 } from 'lucide-react';
 import MathMarkdown from '../components/MathMarkdown';
+import Reflex30sDrill from '../components/Reflex30sDrill';
 import {
   KHTN_EIGHT_LEMMAS,
   KHTN_TIME_ALLOCATION,
@@ -122,7 +123,7 @@ function saveExamToHistory(exam, score, elapsedMinutes) {
   }
 }
 
-export default function MockExamRoom() {
+export default function MockExamRoom({ onOpenLesson }) {
   const [section, setSection] = useState('exams'); // 'strategy' | 'exams'
   const [strategyPaceTab, setStrategyPaceTab] = useState('khtn'); // 'khtn' | 'so-hn'
   const [openLemmas, setOpenLemmas] = useState({});
@@ -761,9 +762,24 @@ export default function MockExamRoom() {
               <Compass className="w-4 h-4" />
               <span>Phân khu A: Chiến Thuật KHTN</span>
             </button>
+            <button
+              type="button"
+              onClick={() => setSection('reflex30s')}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                section === 'reflex30s'
+                  ? 'bg-[#D97706] text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
+              }`}
+            >
+              <Sparkles className="w-4 h-4" />
+              <span>Phản xạ 30s — Chọn chìa khóa</span>
+            </button>
           </div>
         </div>
       </section>
+
+      {/* PHÂN KHU C — PHẢN XẠ 30s ĐỌC ĐỀ CHỌN CHÌA KHÓA */}
+      {section === 'reflex30s' && <Reflex30sDrill onOpenLesson={onOpenLesson} />}
 
       {/* PHÂN KHU A — CHIẾN THUẬT PHÒNG THI CHUYÊN KHTN */}
       {section === 'strategy' && (

@@ -1,12 +1,58 @@
 export default {
   id: 'so-4',
   title: 'Tìm x nguyên (x ∈ ℤ) để biểu thức P nhận giá trị nguyên',
-  part: 2,
+  part: 1,
   subject: 'Toán Sở HN',
   level: 'Nền tảng',
   examWeight: '0.5 điểm (Câu II.3 Đề Sở Hà Nội – Dạng 4)',
   estimatedTime: '15 phút',
   isPlaceholder: false,
+  summary30s: {
+    targetQuestion: 'Câu II.3 (Đề Toán Sở GD&ĐT Hà Nội — Dạng 4)',
+    points: '0,5 điểm',
+    coreIdea: 'Chỉ khi đề ghi rõ **$x \\in \\mathbb{Z}$** mới tách phần nguyên rồi lập luận $\\sqrt{x} \\in \\mathbb{N}$ để cho mẫu là **ước của tử**.',
+  },
+  symbolGlossary: [
+    {
+      symbol: '$x \\in \\mathbb{Z}$ (Số nguyên)',
+      meaning: 'Tập hợp các số nguyên âm, số $0$ và số nguyên dương: $\\{\\dots; -2; -1; 0; 1; 2; \\dots\\}$.',
+      tinyExample: '$x = 1, 9, 49$ là số nguyên; $x = \\frac{1}{4}$ KHÔNG phải số nguyên.',
+    },
+    {
+      symbol: '$\\sqrt{x} \\in \\mathbb{Q} \\text{ và } x \\in \\mathbb{Z} \\implies \\sqrt{x} \\in \\mathbb{N}$',
+      meaning: 'Căn bậc hai của một số nguyên chỉ có thể là số nguyên (nếu $x$ là số chính phương) hoặc số vô tỉ, KHÔNG bao giờ là phân số tối giản.',
+      tinyExample: '$\\sqrt{9} = 3 \\in \\mathbb{N}$; $\\sqrt{2} \\approx 1,414... \\notin \\mathbb{Q}$.',
+    },
+    {
+      symbol: '$\\text{Ư}(c)$ (Tập ước của $c$)',
+      meaning: 'Tất cả các số nguyên chia hết $c$ (bao gồm cả ước âm và ước dương).',
+      tinyExample: '$\\text{Ư}(5) = \\{-5; -1; 1; 5\\}$.',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1 — So sánh trực tiếp với Bài so-5)',
+    statement: 'Tìm các **số nguyên $x$** ($x \\ge 0$) để biểu thức $P = \\frac{4}{\\sqrt{x}+1}$ nhận giá trị nguyên.',
+    steps: [
+      'Bước 1: Vì đề yêu cầu **$x \\in \\mathbb{Z}$** và $P \\in \\mathbb{Z}$ nên $\\sqrt{x}+1 = \\frac{4}{P} \\in \\mathbb{Q} \\implies \\sqrt{x} \\in \\mathbb{Q} \\implies \\sqrt{x} \\in \\mathbb{N}$.',
+      'Bước 2: Do đó mẫu $\\sqrt{x}+1 \\in \\text{Ư}(4) = \\{-4; -2; -1; 1; 2; 4\\}$.',
+      'Bước 3: Vì $\\sqrt{x} \\ge 0 \\implies \\sqrt{x}+1 \\ge 1$, nên chỉ nhận $\\sqrt{x}+1 \\in \\{1; 2; 4\\} \\implies \\sqrt{x} \\in \\{0; 1; 3\\} \\implies x \\in \\{0; 1; 9\\}$.',
+      '*(Chú ý: Sang Bài so-5, vẫn biểu thức $P = \\frac{4}{\\sqrt{x}+1}$ này nhưng bỏ chữ "$x$ nguyên", ta sẽ tìm thêm được cả nghiệm phân số $x = \\frac{1}{9}$!)*',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Thấy $Q = 1 + \\frac{5}{\\sqrt{x}-2}$ liền kết luận ngay $\\sqrt{x}-2 \\in \\text{Ư}(5)$ mà quên chứng minh $\\sqrt{x} \\in \\mathbb{N}$.',
+      right: 'Lập luận đủ 2 dòng: $Q \\in \\mathbb{Z} \\implies \\sqrt{x} \\in \\mathbb{Q}$; kết hợp $x \\in \\mathbb{Z} \\implies \\sqrt{x} \\in \\mathbb{N} \\implies \\sqrt{x}-2 \\in \\text{Ư}(5)$.',
+    },
+    {
+      wrong: 'Đề hỏi *"Tìm $x$ để $P \\in \\mathbb{Z}$"* (không có chữ nguyên) nhưng vẫn giải bằng cách xét ước.',
+      right: 'Không có chữ **"$x$ nguyên"** thì **tuyệt đối không xét ước**, phải chuyển sang Kỹ thuật Kẹp khoảng (Bài `so-5`).',
+    },
+    {
+      wrong: 'Từ $\\sqrt{x}-2 \\ge -2$ suy ra $\\frac{3}{\\sqrt{x}-2} \\le -\\frac{3}{2}$.',
+      right: 'Mẫu đổi dấu qua $x = 4$, phải tách 2 miền $0 \\le x < 4$ ($P < 0$) và $x > 4$ ($P > 0$).',
+    },
+  ],
   quickQuiz: {
     title: 'Phản xạ nhanh 1-chạm: Tìm x nguyên để P nguyên',
     subtitle: 'Kiểm tra bước lập luận số chính phương và bẫy nghịch đảo qua điểm làm mẫu bằng 0',
@@ -34,6 +80,18 @@ export default {
         ],
         correctIndex: 1,
         explanation: 'Chỉ được nghịch đảo bất đẳng thức khi hai vế **cùng dấu**! Ở đây $\\sqrt{x}-2 < 0$ khi $0 \\le x < 4$ và $\\sqrt{x}-2 > 0$ khi $x > 4$. Phải tách riêng hai miền để tìm Min ($x = 3$) và Max ($x = 5$).',
+      },
+      {
+        id: 'so4-q3',
+        prompt: 'Vì sao khi $x \\in \\mathbb{Z}$ và $P = \\frac{4}{\\sqrt{x}+1} \\in \\mathbb{Z}$ thì $\\sqrt{x}$ bắt buộc phải là số tự nhiên?',
+        options: [
+          'Vì mọi số nguyên đều có căn bậc hai là số tự nhiên',
+          'Vì từ $P \\in \\mathbb{Z}$ suy ra $\\sqrt{x} \\in \\mathbb{Q}$, kết hợp $x \\in \\mathbb{Z}$ thì $x$ phải là số chính phương',
+          'Vì đề bài tự cho thế',
+          'Vì $\\sqrt{x} > 0$',
+        ],
+        correctIndex: 1,
+        explanation: 'Nếu $x$ không là số chính phương thì $\\sqrt{x}$ là số vô tỉ, khi đó $\\frac{4}{\\sqrt{x}+1}$ cũng vô tỉ, không thể bằng số nguyên $P$ được.',
       },
     ],
   },
@@ -85,6 +143,16 @@ $$Q = \\frac{(\\sqrt{x}-2) + 5}{\\sqrt{x}-2} = 1 + \\frac{5}{\\sqrt{x}-2}.$$
 | $x$ | $1$ (TMĐK) | $9$ (TMĐK) | $49$ (TMĐK) |
 
 - **Kết luận:** Vậy $x \\in \\{1; 9; 49\\}$.`,
+      whyBox: [
+        {
+          step: 'Tại sao phải đặt $k = \\frac{5}{\\sqrt{x}-2} \\in \\mathbb{Z}$ rồi rút $\\sqrt{x} = 2 + \\frac{5}{k}$?',
+          reason: 'Đây là cầu nối logic bắt buộc để chứng minh $\\sqrt{x}$ là số hữu tỉ, từ đó mới suy ra $x$ là số chính phương ($\\sqrt{x} \\in \\mathbb{N}$). Nếu nhảy thẳng sang $\\sqrt{x}-2 \\in \\text{Ư}(5)$, giám khảo có thể trừ $0,25$ điểm.',
+        },
+        {
+          step: 'Tại sao loại ngay ước $-5$?',
+          reason: 'Vì $\\sqrt{x} \\ge 0$ nên $\\sqrt{x}-2 \\ge -2$, ước $-5 < -2$ nên loại luôn không cần giải.',
+        },
+      ],
     },
     {
       id: 'so4-ex2',
@@ -108,6 +176,12 @@ $$P = \\frac{3}{\\sqrt{x}-2} \\le \\frac{3}{\\sqrt{5}-2} = 3(\\sqrt{5}+2).$$
   - Nếu $0 \\le x < 4$ (tức $x \\in \\{0; 1; 2; 3\\}$) thì $-2 \\le \\sqrt{x} - 2 \\le \\sqrt{3} - 2 < 0$. Vì mẫu âm và càng gần $0$ thì phân số càng âm, mẫu lớn nhất (âm gần $0$ nhất) tại $x = 3$, suy ra:
 $$P = \\frac{3}{\\sqrt{x}-2} \\ge \\frac{3}{\\sqrt{3}-2} = -3(\\sqrt{3}+2).$$
   - Vậy $\\min P = -3(\\sqrt{3}+2)$ khi $x = 3$.`,
+      whyBox: [
+        {
+          step: 'Ý b: Tại sao Max rơi vào $x = 5$ còn Min rơi vào $x = 3$?',
+          reason: 'Mẫu $\\sqrt{x}-2$ bằng $0$ tại $x = 4$. Ở bên phải ($x > 4$), mẫu dương nhỏ nhất tại $x = 5$ nên phân số dương lớn nhất. Ở bên trái ($0 \\le x < 4$), mẫu âm gần $0$ nhất tại $x = 3$ nên phân số âm sâu nhất!',
+        },
+      ],
     },
   ],
   exercises: [
@@ -116,16 +190,26 @@ $$P = \\frac{3}{\\sqrt{x}-2} \\ge \\frac{3}{\\sqrt{3}-2} = -3(\\sqrt{3}+2).$$
       title: 'Bài 1',
       source: 'Luyện Dạng 4 có hệ số a = 2',
       statement: `Tìm tất cả các số nguyên $x \\ge 0$ để biểu thức $K = \\frac{4\\sqrt{x}+5}{2\\sqrt{x}+1}$ nhận giá trị nguyên.`,
-      hint: `Chia tử cho mẫu: $K = \\frac{2(2\\sqrt{x}+1) + 3}{2\\sqrt{x}+1} = 2 + \\frac{3}{2\\sqrt{x}+1}$. Vì $2\\sqrt{x}+1 \\ge 1$ nên $2\\sqrt{x}+1 \\in \\{1; 3\\}$.`,
-      answer: `$2\\sqrt{x}+1 = 1 \\implies x = 0$; $2\\sqrt{x}+1 = 3 \\implies x = 1$. Vậy $x \\in \\{0; 1\\}$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Tách phần nguyên bằng cách viết $4\\sqrt{x}+5 = 2(2\\sqrt{x}+1) + 3$.',
+        'Gợi ý 2 (Nút thắt): Lập luận $\\sqrt{x} \\in \\mathbb{N}$, suy ra $2\\sqrt{x}+1 \\in \\text{Ư}(3)$ và $2\\sqrt{x}+1 \\ge 1$, nên chỉ nhận $2\\sqrt{x}+1 \\in \\{1; 3\\}$.',
+      ],
+      solution: `- Ta có $K = 2 + \\frac{3}{2\\sqrt{x}+1}$. Với $x \\in \\mathbb{Z}$ và $K \\in \\mathbb{Z}$ suy ra $\\sqrt{x} \\in \\mathbb{Q} \\implies \\sqrt{x} \\in \\mathbb{N}$.
+- Do đó $2\\sqrt{x}+1 \\in \\text{Ư}(3) = \\{-3; -1; 1; 3\\}$. Vì $2\\sqrt{x}+1 \\ge 1$ nên $2\\sqrt{x}+1 \\in \\{1; 3\\}$.
+- Giải ra $\\sqrt{x} \\in \\{0; 1\\} \\implies x \\in \\{0; 1\\}$ (TMĐK).`,
     },
     {
       id: 'so4-bt2',
       title: 'Bài 2',
       source: 'Ôn thi Sở Hà Nội',
       statement: `Tìm tất cả các số nguyên $x$ ($x > 0, x \\neq 9$) để biểu thức $H = \\frac{2\\sqrt{x}+1}{\\sqrt{x}-3}$ nhận giá trị nguyên.`,
-      hint: `Tách $H = 2 + \\frac{7}{\\sqrt{x}-3}$. Vì $x > 0$ nên $\\sqrt{x}-3 > -3$, chỉ lấy ước của $7$ lớn hơn $-3$ là $\\{-1; 1; 7\\}$.`,
-      answer: `$\\sqrt{x} \\in \\{2; 4; 10\\} \\implies x \\in \\{4; 16; 100\\}$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Tách $H = \\frac{2(\\sqrt{x}-3) + 7}{\\sqrt{x}-3} = 2 + \\frac{7}{\\sqrt{x}-3}$.',
+        'Gợi ý 2 (Nút thắt): Vì $x > 0$ nên $\\sqrt{x}-3 > -3$. Trong các ước của $7$ là $\\{-7; -1; 1; 7\\}$, chỉ giữ $\\{-1; 1; 7\\}$.',
+      ],
+      solution: `- Ta có $H = 2 + \\frac{7}{\\sqrt{x}-3}$. Lập luận tương tự, $\\sqrt{x} \\in \\mathbb{N}$ và $\\sqrt{x}-3 \\in \\text{Ư}(7)$.
+- Vì $x > 0 \\implies \\sqrt{x}-3 > -3$, nên $\\sqrt{x}-3 \\in \\{-1; 1; 7\\}$.
+- Suy ra $\\sqrt{x} \\in \\{2; 4; 10\\} \\iff x \\in \\{4; 16; 100\\}$ (đều TMĐK $x > 0, x \\neq 9$).`,
     },
   ],
   mindMap: {

@@ -15,11 +15,17 @@ import { STAGES, CURRICULUM, compareLessonId } from '../data/curriculum';
 
 const STAGE_TABS = [
   { id: 'all', label: 'Tất cả' },
-  { id: 1, label: 'Phần 1: KHTN' },
-  { id: 2, label: 'Phần 2: Sở HN' },
-  { id: 3, label: 'Phần 3: Văn 2018' },
-  { id: 4, label: 'Phần 4: Chiến thuật & Casio' },
+  { id: 1, label: 'Chặng 1: Toán Sở HN' },
+  { id: 2, label: 'Chặng 2: Ngữ văn 2018' },
+  { id: 3, label: 'Chặng 3: Toán Chuyên' },
+  { id: 4, label: 'Chặng 4: Chiến thuật & Casio' },
 ];
+
+const MASTERY_BADGES = {
+  red: { label: '🔴 Chưa hiểu rõ', cls: 'bg-rose-50 text-rose-700 border-rose-200' },
+  yellow: { label: '🟡 Còn chậm', cls: 'bg-amber-50 text-amber-800 border-amber-200' },
+  green: { label: '🟢 Đã làm chủ', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+};
 
 const STATUS_FILTERS = [
   { value: 'all', label: 'Mọi trạng thái' },
@@ -63,13 +69,20 @@ const STATUS_META = {
 };
 
 const PART_BADGE_STYLES = {
-  1: 'bg-[#059669] text-white',
-  2: 'bg-[#0284C7] text-white',
-  3: 'bg-[#BE123C] text-white',
+  1: 'bg-[#0284C7] text-white',
+  2: 'bg-[#BE123C] text-white',
+  3: 'bg-[#059669] text-white',
   4: 'bg-[#6D28D9] text-white',
 };
 
-export function Roadmap({ progressMap = {}, notesMap = {}, initialStage = 'all', onOpenLesson }) {
+export function Roadmap({
+  progressMap = {},
+  masteryMap = {},
+  targetMode = 'khtn-so',
+  notesMap = {},
+  initialStage = 'all',
+  onOpenLesson,
+}) {
   const [selectedStage, setSelectedStage] = useState(initialStage);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -77,8 +90,21 @@ export function Roadmap({ progressMap = {}, notesMap = {}, initialStage = 'all',
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
+  const visibleTabs = useMemo(
+    () => (targetMode === 'so-hn' ? STAGE_TABS.filter((t) => t.id !== 3) : STAGE_TABS),
+    [targetMode]
+  );
+
+  const visibleTotalCount = useMemo(
+    () => (targetMode === 'so-hn' ? CURRICULUM.filter((c) => c.stage !== 3).length : CURRICULUM.length),
+    [targetMode]
+  );
+
   const filteredLessons = useMemo(() => {
     return CURRICULUM.filter((lesson) => {
+      if (targetMode === 'so-hn' && lesson.stage === 3) {
+        return false;
+      }
       if (selectedStage !== 'all' && lesson.stage !== selectedStage) {
         return false;
       }
@@ -104,13 +130,14 @@ export function Roadmap({ progressMap = {}, notesMap = {}, initialStage = 'all',
 
       return true;
     }).sort((a, b) => compareLessonId(a.id, b.id));
-  }, [selectedStage, statusFilter, difficultyFilter, normalizedQuery, progressMap]);
+  }, [selectedStage, statusFilter, difficultyFilter, normalizedQuery, progressMap, targetMode]);
 
   const groupedStages = useMemo(() => {
+    const allowedStages = targetMode === 'so-hn' ? STAGES.filter((s) => s.id !== 3) : STAGES;
     const targetStages =
       selectedStage === 'all'
-        ? STAGES
-        : STAGES.filter((s) => s.id === selectedStage);
+        ? allowedStages
+        : allowedStages.filter((s) => s.id === selectedStage);
 
     return targetStages
       .map((stage) => {
@@ -134,7 +161,7 @@ export function Roadmap({ progressMap = {}, notesMap = {}, initialStage = 'all',
         };
       })
       .filter((group) => group.lessons.length > 0);
-  }, [selectedStage, filteredLessons, progressMap]);
+  }, [selectedStage, filteredLessons, progressMap, targetMode]);
 
   const hasActiveFilters =
     selectedStage !== 'all' ||
@@ -157,17 +184,17 @@ export function Roadmap({ progressMap = {}, notesMap = {}, initialStage = 'all',
           <div>
             <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5">
               <BookOpen className="w-6 h-6 text-[#065F46] dark:text-emerald-400" />
-              Lộ trình chi tiết <span className="font-mono text-[#065F46] dark:text-emerald-400">{CURRICULUM.length}</span> bài học
+              Lộ trình chi tiết <span className="font-mono text-[#065F46] dark:text-emerald-400">{visibleTotalCount}</span> bài học
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Chọn từng học phần hoặc tìm nhanh chuyên đề Toán Chuyên KHTN, Sở Hà Nội, Ngữ văn 2018 &amp; Chiến thuật Casio.
+              Sắp xếp theo thứ tự bậc thang từ gốc lên ngọn: Toán Sở HN → Ngữ văn 2018 → Toán Chuyên KHTN → Chiến thuật &amp; Casio.
             </p>
           </div>
 
           <div className="inline-flex items-center gap-2 self-start sm:self-auto rounded-xl bg-slate-100 dark:bg-[#0B1311] border border-slate-200 dark:border-[#1E322C] px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
             Hiển thị:{' '}
             <span className="font-mono text-[#065F46] dark:text-emerald-400">{filteredLessons.length}</span> /{' '}
-            <span className="font-mono">{CURRICULUM.length}</span> bài
+            <span className="font-mono">{visibleTotalCount}</span> bài
           </div>
         </div>
 
@@ -177,11 +204,11 @@ export function Roadmap({ progressMap = {}, notesMap = {}, initialStage = 'all',
           aria-label="Chọn chặng học"
           className="flex flex-wrap gap-2 p-1.5 rounded-xl bg-slate-100 dark:bg-[#0B1311] border border-slate-200 dark:border-[#1E322C]"
         >
-          {STAGE_TABS.map((tab) => {
+          {visibleTabs.map((tab) => {
             const isActive = selectedStage === tab.id;
             const count =
               tab.id === 'all'
-                ? CURRICULUM.length
+                ? visibleTotalCount
                 : STAGES.find((s) => s.id === tab.id)?.count ?? 0;
 
             return (
@@ -300,10 +327,10 @@ export function Roadmap({ progressMap = {}, notesMap = {}, initialStage = 'all',
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
                 <div className="flex items-center gap-2.5">
                   <span className={`font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg ${PART_BADGE_STYLES[stage.id] || 'bg-[#065F46] text-white'}`}>
-                    PHẦN {stage.id}
+                    CHẶNG {stage.id}
                   </span>
                   <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
-                    {stage.name.replace(/^Phần \d+:\s*/, '')}
+                    {stage.name.replace(/^Chặng \d+:\s*/, '')}
                   </h2>
                 </div>
 
@@ -348,7 +375,7 @@ export function Roadmap({ progressMap = {}, notesMap = {}, initialStage = 'all',
                           {/* Hàng nhãn độ khó + thời gian */}
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
-                              {lesson.subject}
+                              {lesson.group || lesson.subject}
                             </span>
                             <span
                               className={`text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${diffClass}`}
@@ -373,14 +400,23 @@ export function Roadmap({ progressMap = {}, notesMap = {}, initialStage = 'all',
                         </div>
                       </div>
 
-                      {/* Chân thẻ: Trạng thái hiện tại + Nút Vào học */}
-                      <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
-                        <span
-                          className={`inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg border ${statusInfo.badgeClass}`}
-                        >
-                          <StatusIcon className="w-3.5 h-3.5" />
-                          {statusInfo.label}
-                        </span>
+                      {/* Chân thẻ: Trạng thái hiện tại + Tự đánh giá + Nút Vào học */}
+                      <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span
+                            className={`inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg border ${statusInfo.badgeClass}`}
+                          >
+                            <StatusIcon className="w-3.5 h-3.5" />
+                            {statusInfo.label}
+                          </span>
+                          {masteryMap[lesson.id] && MASTERY_BADGES[masteryMap[lesson.id]] && (
+                            <span
+                              className={`text-[11px] font-bold px-2 py-1 rounded-lg border ${MASTERY_BADGES[masteryMap[lesson.id]].cls}`}
+                            >
+                              {MASTERY_BADGES[masteryMap[lesson.id]].label}
+                            </span>
+                          )}
+                        </div>
 
                         <button
                           type="button"

@@ -56,17 +56,6 @@ const TIMER_PRESETS = [
     ],
   },
   {
-    id: 'anh',
-    label: 'Tiếng Anh ĐK',
-    minutes: 60,
-    milestones: [
-      '0–15p: Ngữ âm + Trắc nghiệm ngữ pháp, từ vựng cốt lõi.',
-      '15–35p: Đọc điền từ & Đọc hiểu (gạch chân từ khóa trong đoạn văn).',
-      '35–50p: Viết lại câu & Ghép câu (câu điều kiện, bị động, gián tiếp).',
-      '50–60p: Tô lại phiếu trả lời, kiểm tra các câu dễ mất điểm liệt.',
-    ],
-  },
-  {
     id: 'hard-problem',
     label: 'Tự nghĩ bài khó',
     minutes: 45,
@@ -85,7 +74,6 @@ const SUBJECT_CATEGORIES = [
   'Tổ hợp (KHTN)',
   'Toán Sở HN',
   'Ngữ văn 2018',
-  'Tiếng Anh ĐK',
 ];
 
 function formatClock(totalSeconds) {
@@ -160,12 +148,10 @@ export function LabTools({ mistakes = [], onAddMistake, onDeleteMistake }) {
     toan1: '7.5',
     toan2: '7.0',
     van: '6.5',
-    anh: '6.0',
   });
   const [soScores, setSoScores] = useState({
     toan: '8.5',
     van: '8.0',
-    anh: '8.5',
   });
   const [examHistory, setExamHistory] = useState(loadExamHistory);
 
@@ -181,8 +167,7 @@ export function LabTools({ mistakes = [], onAddMistake, onDeleteMistake }) {
     const t1 = parseFloat(khtnScores.toan1);
     const t2 = parseFloat(khtnScores.toan2);
     const v = parseFloat(khtnScores.van);
-    const a = parseFloat(khtnScores.anh);
-    const valid = [t1, t2, v, a].every((n) => Number.isFinite(n) && n >= 0 && n <= 10);
+    const valid = [t1, t2, v].every((n) => Number.isFinite(n) && n >= 0 && n <= 10);
     if (!valid) return null;
 
     const total = Number((t1 + 2 * t2).toFixed(2));
@@ -190,7 +175,6 @@ export function LabTools({ mistakes = [], onAddMistake, onDeleteMistake }) {
     if (t1 < 4) failedSubjects.push(`Toán V1 (${t1})`);
     if (t2 < 4) failedSubjects.push(`Toán V2 (${t2})`);
     if (v < 4) failedSubjects.push(`Ngữ văn (${v})`);
-    if (a < 4) failedSubjects.push(`Tiếng Anh (${a})`);
 
     let status = 'warning';
     let badge = 'Cần tăng tốc';
@@ -210,19 +194,18 @@ export function LabTools({ mistakes = [], onAddMistake, onDeleteMistake }) {
       desc = 'Nằm trong vùng điểm chuẩn cạnh tranh; cần giữ chắc không sẩy chân môn điều kiện.';
     }
 
-    return { total, t1, t2, v, a, status, badge, desc };
+    return { total, t1, t2, v, status, badge, desc };
   }, [khtnScores]);
 
   const soResult = useMemo(() => {
     const t = parseFloat(soScores.toan);
     const v = parseFloat(soScores.van);
-    const a = parseFloat(soScores.anh);
-    const valid = [t, v, a].every((n) => Number.isFinite(n) && n >= 0 && n <= 10);
+    const valid = [t, v].every((n) => Number.isFinite(n) && n >= 0 && n <= 10);
     if (!valid) return null;
 
-    const total = Number((t + v + a).toFixed(2));
-    const hasZero = t === 0 || v === 0 || a === 0;
-    return { total, t, v, a, hasZero };
+    const total = Number((t + v).toFixed(2));
+    const hasZero = t === 0 || v === 0;
+    return { total, t, v, hasZero };
   }, [soScores]);
 
   const handleSaveExamHistory = () => {
@@ -232,7 +215,7 @@ export function LabTools({ mistakes = [], onAddMistake, onDeleteMistake }) {
         mode: 'KHTN',
         date: new Date().toLocaleDateString('vi-VN'),
         total: khtnResult.total,
-        detail: `V1: ${khtnResult.t1} · V2: ${khtnResult.t2} · Văn: ${khtnResult.v} · Anh: ${khtnResult.a}`,
+        detail: `V1: ${khtnResult.t1} · V2: ${khtnResult.t2} · Văn: ${khtnResult.v}`,
         status: khtnResult.badge,
       };
       setExamHistory((prev) => [entry, ...prev].slice(0, 20));
@@ -242,8 +225,8 @@ export function LabTools({ mistakes = [], onAddMistake, onDeleteMistake }) {
         mode: 'Sở HN',
         date: new Date().toLocaleDateString('vi-VN'),
         total: soResult.total,
-        detail: `Toán: ${soResult.t} · Văn: ${soResult.v} · Anh: ${soResult.a}`,
-        status: soResult.hasZero ? 'Có môn 0 điểm' : 'Hợp lệ (/30)',
+        detail: `Toán: ${soResult.t} · Văn: ${soResult.v}`,
+        status: soResult.hasZero ? 'Có môn 0 điểm' : 'Hợp lệ (/20)',
       };
       setExamHistory((prev) => [entry, ...prev].slice(0, 20));
     }
@@ -435,18 +418,17 @@ export function LabTools({ mistakes = [], onAddMistake, onDeleteMistake }) {
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                Công lập Sở Hà Nội (/30)
+                Công lập Sở Hà Nội (Toán + Văn /20)
               </button>
             </div>
 
             {calcTab === 'khtn' ? (
               <div className="space-y-4">
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {[
                     { key: 'toan1', label: 'Toán V1 (×1)' },
                     { key: 'toan2', label: 'Toán V2 (×2)' },
                     { key: 'van', label: 'Văn (ĐK ≥ 4)' },
-                    { key: 'anh', label: 'Anh (ĐK ≥ 4)' },
                   ].map((field) => (
                     <label key={field.key} className="block space-y-1">
                       <span className="text-xs font-bold text-slate-700">{field.label}</span>
@@ -496,11 +478,10 @@ export function LabTools({ mistakes = [], onAddMistake, onDeleteMistake }) {
               </div>
             ) : (
               <div className="space-y-4">
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-2 gap-3">
                   {[
                     { key: 'toan', label: 'Toán (×1)' },
                     { key: 'van', label: 'Ngữ văn (×1)' },
-                    { key: 'anh', label: 'Tiếng Anh (×1)' },
                   ].map((field) => (
                     <label key={field.key} className="block space-y-1">
                       <span className="text-xs font-bold text-slate-700">{field.label}</span>
@@ -523,14 +504,14 @@ export function LabTools({ mistakes = [], onAddMistake, onDeleteMistake }) {
                   <div className="rounded-2xl border-2 border-blue-200 bg-blue-50/70 p-5 space-y-1.5 text-slate-900">
                     <div className="flex items-center justify-between">
                       <span className="font-extrabold text-sm">
-                        Tổng điểm xét tuyển Sở Hà Nội (Hệ số 1)
+                        Tổng điểm Toán + Ngữ văn Sở Hà Nội (Hệ số 1)
                       </span>
                       <span className="font-mono text-2xl font-extrabold text-[#2563EB]">
-                        {soResult.total} / 30
+                        {soResult.total} / 20
                       </span>
                     </div>
                     <p className="text-xs text-slate-600">
-                      Công thức GDPT 2018: Toán + Văn + Anh (không có môn nào bị điểm 0).
+                      Công thức 2 môn trọng tâm: Toán + Ngữ văn (không có môn nào bị điểm 0).
                     </p>
                   </div>
                 )}

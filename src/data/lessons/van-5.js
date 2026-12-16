@@ -7,6 +7,40 @@ export default {
   examWeight: '1.0 điểm (Câu 3 Đọc hiểu Sở HN & Trắc nghiệm KHTN)',
   estimatedTime: '15 phút',
   isPlaceholder: false,
+  summary30s: {
+    examTarget: 'Câu 3 Đọc hiểu (1,0đ Sở HN) & Trắc nghiệm BPTT (KHTN)',
+    coreIdea: 'Mọi câu phân tích Biện pháp tu từ đều chấm theo 3 hộp điểm độc lập: (1) Gọi tên & trích dẫn nguyên văn (0,25đ) → (2) Tác dụng hình thức gắn đúng bản chất BPTT (0,25đ) → (3) Tác dụng nội dung + thái độ tác giả (0,50đ).',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Ẩn dụ vs Hoán dụ',
+      meaning: 'Cùng là gọi tên sự vật A bằng tên B, nhưng **Ẩn dụ** dựa trên nét **giống nhau** (tương đồng), còn **Hoán dụ** dựa trên quan hệ **đi liền nhau** (gần gũi).',
+      example: '*"Gương mặt dịu lành"* (trăng giống gương mặt người $\\implies$ Ẩn dụ/Nhân hóa); *"Bàn tay ta"* (bộ phận cơ thể chỉ người lao động $\\implies$ Hoán dụ).',
+    },
+    {
+      symbol: 'Điệp thanh & Điệp vần',
+      meaning: 'Hai biện pháp tu từ ngữ âm mới lớp 9 (GDPT 2018): lặp lại thanh điệu (bằng/trắc) hoặc lặp lại vần ở các âm tiết để tạo nhạc tính.',
+      example: 'Dòng thơ toàn thanh bằng (*"Sương nương theo trăng ngừng lưng trời"*) tạo cảm giác êm ái, nhẹ bỗng.',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Phân biệt nhanh Ẩn dụ vs Hoán dụ',
+    statement: 'Phân loại 2 hình ảnh sau: (1) *"Áo nâu liền với áo xanh"* (Tố Hữu); (2) *"Ngày ngày mặt trời đi qua trên lăng / Thấy một mặt trời trong lăng rất đỏ"* (Viễn Phương).',
+    steps: [
+      'Ở (1): *"Áo nâu"* chỉ nông dân, *"áo xanh"* chỉ công nhân — trang phục đi liền với nghề nghiệp (quan hệ gần gũi) $\\implies$ **Hoán dụ**.',
+      'Ở (2): *"Mặt trời"* thứ hai chỉ Bác Hồ dựa trên sự tương đồng về ánh sáng, sự vĩ đại và nguồn sống $\\implies$ **Ẩn dụ**.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Viết chung chung cho mọi biện pháp ở Bước 2: "Làm cho câu văn thêm sinh động, gợi hình, gợi cảm, hấp dẫn người đọc."',
+      right: 'Gắn đúng hiệu quả kỹ thuật của từng biện pháp (VD: Điệp ngữ tạo nhịp điệu dồn dập/tha thiết và tăng liên kết; Nhân hóa giúp sự vật có hồn, gần gũi như con người).',
+    },
+    {
+      wrong: 'Phân tích xong nội dung của sự vật nhưng quên chốt tình cảm, thái độ của tác giả ở Bước 3.',
+      right: 'Luôn thêm vế "...; qua đó bộc lộ tình cảm [yêu mến / xót xa / tự hào / trân trọng] của tác giả."',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -202,6 +236,74 @@ Học sinh thường mất điểm vì 2 lỗi quen thuộc:
 - **Bước 1 (0,25đ):** Biện pháp tu từ **tương phản / đối lập** giữa cụm từ *"đánh giặc suốt đời"* và *"một nơi mẹ nằm"*.
 - **Bước 2 (0,25đ):** Tạo sự cân xứng, sắc nét về cấu trúc, gia tăng kịch tính và sức nặng cảm xúc cho hai dòng kết.
 - **Bước 3 (0,5đ):** Làm nổi bật nghịch lý đau đáu của người lính — gánh vác việc lớn cho đất nước nhưng lại bất lực trước giấc ngủ yên của mẹ; qua đó bộc lộ nỗi xót xa, ân hận sâu sắc và tình thương mẹ chân thành.`,
+      whyBox:
+        'Tại sao hai lời giải mẫu trên đạt trọn 1,0 điểm?\n- Cả hai đều tách rạch ròi **3 bước** (không gộp chung).\n- Bước 2 dùng đúng từ khóa kỹ thuật riêng của Hoán dụ (*cô đọng, tạo hình*) và Đối lập (*cân xứng, gia tăng kịch tính*), tránh hoàn toàn câu sáo mòn *"sinh động, hấp dẫn"*.\n- Bước 3 có đủ 2 vế: đặc điểm đối tượng + thái độ tác giả.',
+    },
+  ],
+  quickQuiz: {
+    title: 'Phản xạ nhanh: Biện pháp tu từ (11+3)',
+    questions: [
+      {
+        id: 'van5-q1',
+        prompt: 'Trong hai câu *"Áo chàm đưa buổi phân ly / Cầm tay nhau biết nói gì hôm nay"*, hình ảnh *"Áo chàm"* sử dụng biện pháp tu từ nào?',
+        options: ['Ẩn dụ', 'Hoán dụ', 'Nhân hóa', 'Nói quá'],
+        correctIndex: 1,
+        explanation: 'Trang phục đặc trưng (*áo chàm*) đi liền với đồng bào Việt Bắc nên là quan hệ gần gũi $\\implies$ Hoán dụ.',
+      },
+      {
+        id: 'van5-q2',
+        prompt: 'Ba biện pháp tu từ nào được bổ sung mới ở chương trình Ngữ văn lớp 9 (GDPT 2018)?',
+        options: [
+          'So sánh, Nhân hóa, Ẩn dụ',
+          'Chơi chữ, Điệp thanh, Điệp vần',
+          'Điệp ngữ, Liệt kê, Đảo ngữ',
+          'Nói giảm, Nói quá, Câu hỏi tu từ',
+        ],
+        correctIndex: 1,
+        explanation: 'Chơi chữ, Điệp thanh và Điệp vần là 3 BPTT trọng tâm bổ sung ở lớp 9.',
+      },
+      {
+        id: 'van5-q3',
+        prompt: 'Trong công thức 3 bước phân tích BPTT (1,0 điểm), vế nào chiếm **0,5 điểm** (nửa số điểm)?',
+        options: [
+          'Chỉ gọi tên biện pháp tu từ',
+          'Chỉ chép lại câu thơ',
+          'Bước 3: Tác dụng nội dung (làm nổi bật điều gì) + thái độ, tình cảm của tác giả',
+          'Bước 2: Nói câu văn thêm sinh động',
+        ],
+        correctIndex: 2,
+        explanation: 'Bước 1 (0,25đ) + Bước 2 (0,25đ) + Bước 3 Nội dung & Thái độ tác giả (0,50đ).',
+      },
+    ],
+  },
+  exercises: [
+    {
+      id: 'van5-bt1',
+      title: 'Bài 1 (Phân tích BPTT theo công thức 3 bước)',
+      source: 'Thực hành Câu 3 Đọc hiểu (1,0đ)',
+      statement: `Chỉ ra và nêu tác dụng của biện pháp tu từ nổi bật trong hai dòng thơ:
+*"Dưới trăng quyên đã gọi hè / Đầu tường lửa lựu lập lòe đâm bông."* (Nguyễn Du)`,
+      hints: [
+        'Gợi ý 1 (Từ khóa): Chú ý cụm từ "lửa lựu" (màu hoa lựu đỏ rực như ngọn lửa) $\\implies$ Ẩn dụ.',
+        'Gợi ý 2 (Dàn ý 3 bước): B1 gọi tên Ẩn dụ + trích "lửa lựu"; B2 hàm súc, gợi hình ảnh rực rỡ; B3 làm nổi bật sức sống mãnh liệt của thiên nhiên đầu hạ và niềm rung cảm tinh tế của tác giả.',
+      ],
+      solution: `- **Bước 1 (0,25đ):** Biện pháp tu từ **ẩn dụ** qua hình ảnh *"lửa lựu"* (lấy ánh lửa đỏ rực để chỉ những đóa hoa lựu đang nở rộ).
+- **Bước 2 (0,25đ):** Tạo cách diễn đạt hàm súc, giàu sức gợi hình và sắc màu thị giác.
+- **Bước 3 (0,50đ):** Làm nổi bật sắc đỏ rực rỡ, sức sống mãnh liệt của thiên nhiên khi chuyển sang mùa hạ; qua đó thể hiện sự quan sát tinh tế và tâm hồn yêu thiên nhiên của tác giả.`,
+    },
+    {
+      id: 'van5-bt2',
+      title: 'Bài 2 (Nhận diện & phân tích BPTT lớp 9: Điệp thanh / Đảo ngữ)',
+      source: 'Thực hành đề phân loại',
+      statement: `Phân tích tác dụng của biện pháp tu từ **đảo ngữ** trong hai câu thơ:
+*"Lom khom dưới núi, tiều vài chú / Lác đác bên sông, chợ mấy nhà."* (Bà Huyện Thanh Quan)`,
+      hints: [
+        'Gợi ý 1 (Từ khóa): Vị ngữ ("Lom khom", "Lác đác") và trạng ngữ đảo lên trước chủ ngữ ("tiều vài chú", "chợ mấy nhà").',
+        'Gợi ý 2 (Dàn ý 3 bước): Nhấn mạnh dáng vẻ thưa thớt, nhỏ bé; bộc lộ nỗi cô đơn, hoài cổ của tác giả.',
+      ],
+      solution: `- **Bước 1 (0,25đ):** Biện pháp tu từ **đảo ngữ** khi đưa các từ láy *"Lom khom"*, *"Lác đác"* lên đầu câu trước chủ ngữ (*"tiều vài chú"*, *"chợ mấy nhà"*).
+- **Bước 2 (0,25đ):** Tạo âm điệu cân xứng, nhấn mạnh trực diện vào trạng thái, mật độ của cảnh vật.
+- **Bước 3 (0,50đ):** Làm nổi bật sự thưa thớt, nhỏ bé, hoang vắng của cảnh vật và cuộc sống con người nơi Đèo Ngang; qua đó bộc lộ nỗi buồn man mác, cô đơn của tác giả.`,
     },
   ],
   mindMap: {

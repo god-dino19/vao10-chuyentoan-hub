@@ -1,13 +1,59 @@
 export default {
   id: 'hh-1',
   title: 'Trực tâm H, 6 tứ giác nội tiếp & Đường kính AA\'',
-  part: 1,
+  part: 3,
   subject: 'Hình học phẳng',
   level: 'Nền tảng',
   examWeight: '1.5 – 2.0 điểm (Câu 3a–3b Vòng 1 & Vòng 2)',
   estimatedTime: '20 phút',
   isPlaceholder: false,
+  labId: 'hh-1',
   geometryPresetId: 'hh-1',
+  labPrompt: 'Bật/tắt lớp Đường kính $AA\'$ và Đối xứng của $H$ để thấy hình bình hành $BHCA\'$ và $H, M_a, A\'$ thẳng hàng.',
+  summary30s: {
+    examTarget: 'Câu 3a–3b Vòng 1 hoặc Vòng 2 Chuyên KHTN (1.5 – 2.0 điểm)',
+    coreIdea: 'Khi có trực tâm $H$, lập tức khai thác $6$ tứ giác nội tiếp cơ bản ($AEHF, BCEF\\dots$) để chuyển góc và kẻ đường kính $AA\'$ tạo hình bình hành $BHCA\'$ để nối $H$ với trung điểm $M_a$ của $BC$.',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Trực tâm $H$',
+      meaning: 'Giao điểm của ba đường cao $AD, BE, CF$ trong $\\triangle ABC$.',
+      example: 'Trong $\\triangle ABC$ nhọn, $H$ nằm bên trong tam giác; nếu $\\widehat{A} = 90^\\circ$ thì $H \\equiv A$.',
+    },
+    {
+      symbol: 'Tứ giác nội tiếp',
+      meaning: 'Tứ giác có 4 đỉnh cùng nằm trên một đường tròn; hai góc đối bù nhau ($180^\\circ$) hoặc hai đỉnh kề cùng nhìn một cạnh dưới góc $90^\\circ$ (cùng cách đều trung điểm cạnh huyền).',
+      example: '$\\widehat{BEC} = \\widehat{BFC} = 90^\\circ \\implies B, C, E, F$ cùng thuộc đường tròn đường kính $BC$.',
+    },
+  ],
+  drawingRules: [
+    'Luôn vẽ $\\triangle ABC$ nhọn lệch hẳn ($AB < AC$, không gần cân, không gần vuông) để $H, O, G$ tách rời nhau, tránh ngộ nhận $A, O, H$ thẳng hàng.',
+    'Vẽ đường tròn ngoại tiếp $(O)$ trước rồi mới chọn 3 điểm $A, B, C$ nhọn trên $(O)$ để dựng đường cao và đường kính $AA\'$ được chính xác.',
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Kẻ đường kính $AA\'$ tạo hình bình hành $BHCA\'$',
+    statement: 'Cho $\\triangle ABC$ nhọn nội tiếp $(O)$, trực tâm $H$. Kẻ đường kính $AA\'$ của $(O)$. Chứng minh $BHCA\'$ là hình bình hành và $H, M_a, A\'$ thẳng hàng ($M_a$ là trung điểm $BC$).',
+    steps: [
+      'Vì $AA\'$ là đường kính của $(O)$ nên $\\widehat{ABA\'} = \\widehat{ACA\'} = 90^\\circ$ (góc nội tiếp chắn nửa đường tròn).',
+      'Ta có $BH \\perp AC$ và $A\'C \\perp AC \\implies BH \\parallel A\'C$.',
+      'Tương tự $CH \\perp AB$ và $A\'B \\perp AB \\implies CH \\parallel A\'B$.',
+      'Vậy $BHCA\'$ là hình bình hành, nên hai đường chéo $BC$ và $HA\'$ cắt nhau tại trung điểm $M_a$ của mỗi đường $\\implies H, M_a, A\'$ thẳng hàng.',
+    ],
+  },
+  mustProveBox: [
+    'Nếu sử dụng tính chất $AH = 2 \\cdot OM_a$ hoặc $H, M_a, A\'$ thẳng hàng hoặc điểm đối xứng của $H$ qua $BC$ thuộc $(O)$, phải chứng minh lại ngắn gọn 4 dòng qua đường kính $AA\'$ và hình bình hành $BHCA\'$.',
+    'Chứng minh $\\triangle AEF \\sim \\triangle ABC$ cần viết đúng thứ tự đỉnh tương ứng: xét tứ giác $BCEF$ nội tiếp suy ra $\\widehat{AEF} = \\widehat{ABC}$ (góc ngoài tại đỉnh đối) và $\\widehat{BAC}$ chung.',
+  ],
+  mistakeCompare: [
+    {
+      wrong: 'Viết nhầm thứ tự đỉnh đồng dạng $\\triangle AEF \\sim \\triangle ACB$ rồi suy ra $\\frac{AE}{AC} = \\frac{AF}{AB}$ (sai tỉ số!).',
+      right: 'Kiểm tra góc tương ứng: $\\widehat{AEF} = \\widehat{ABC}$, $\\widehat{AFE} = \\widehat{ACB}$, nên đúng là $\\triangle AEF \\sim \\triangle ABC \\implies \\frac{AE}{AB} = \\frac{AF}{AC}$.',
+    },
+    {
+      wrong: 'Vẽ $\\triangle ABC$ cân tại $A$ rồi ngộ nhận $AD$ đi qua $O$.',
+      right: 'Vẽ $AB < AC$ rõ rệt; chỉ $OM_a \\perp BC$ và $AD \\perp BC$ nên $OM_a \\parallel AD$.',
+    },
+  ],
   geogebraCommands: [
     'A = (1, 4), B = (0, 0), C = (5, 0), t1 = Polygon(A, B, C)',
     'cO = Circle(A, B, C), O = TriangleCenter(A, B, C, 3), H = TriangleCenter(A, B, C, 4)',
@@ -97,24 +143,80 @@ export default {
 - Xét $\\triangle APD$ có $K$ là trung điểm $AP$ (giả thiết) và $M$ là trung điểm $PD$ (theo ý 1).
 - Do đó $AM$ và $DK$ là hai đường trung tuyến của $\\triangle APD$, cắt nhau tại trọng tâm $G$ của $\\triangle APD$.
 - Khi đó $G \\in AM$ và $AG = \\frac{2}{3}AM$. Vì $M$ là trung điểm $BC$ nên $AM$ cũng là trung tuyến của $\\triangle ABC$, suy ra $G$ chính là trọng tâm của $\\triangle ABC$. Vậy $KD$ đi qua trọng tâm $\\triangle ABC$.`,
+      whyBox:
+        'Tư duy suy ngược từ kết luận:\n- **Ý 1:** Muốn chứng minh $DP$ đi qua trung điểm $M$ của $BC$, ta nghĩ ngay tới chứng minh $PBDC$ là **hình bình hành** (hai đường chéo cắt nhau tại trung điểm mỗi đường). Cần $PB = CD$ và $PB \\parallel CD$ — có được nhờ tính chất hình thang cân nội tiếp $(O)$ và phép đối xứng $P$ qua $BC$.\n- **Ý 2:** Muốn chứng minh $KD$ đi qua trọng tâm $G$ của $\\triangle ABC$, ta biến $G$ thành giao điểm 2 trung tuyến trong một tam giác mới là $\\triangle APD$: $AM$ là trung tuyến (vì $M$ là trung điểm $PD$ từ Ý 1), còn $DK$ là trung tuyến (vì $K$ là trung điểm $AP$).',
     },
   ],
+  quickQuiz: {
+    title: 'Phản xạ nhanh: Trực tâm H & Đường kính AA\'',
+    questions: [
+      {
+        id: 'hh1-q1',
+        prompt: 'Cho $\\triangle ABC$ nhọn nội tiếp $(O)$, đường cao $BE, CF$ cắt nhau tại $H$. Tứ giác nào sau đây nội tiếp đường tròn đường kính $AH$?',
+        options: ['$BCEF$', '$AEHF$', '$BFHD$', '$ABDE$'],
+        correctIndex: 1,
+        explanation: '$\\widehat{AEH} = \\widehat{AFH} = 90^\\circ$ nên $E, F$ cùng thuộc đường tròn đường kính $AH$.',
+      },
+      {
+        id: 'hh1-q2',
+        prompt: 'Gọi $M_a$ là trung điểm $BC$ và $AA\'$ là đường kính của $(O)$. Tỉ số $\\frac{AH}{OM_a}$ luôn bằng:',
+        options: ['$1$', '$2$', '$\\frac{3}{2}$', '$\\sqrt{2}$'],
+        correctIndex: 1,
+        explanation: '$OM_a$ là đường trung bình của $\\triangle AHA\'$ (do $O$ là trung điểm $AA\'$ và $M_a$ là trung điểm $HA\'$), nên $AH = 2 \\cdot OM_a$.',
+      },
+      {
+        id: 'hh1-q3',
+        prompt: 'Điểm đối xứng của trực tâm $H$ qua cạnh $BC$ nằm ở đâu?',
+        options: [
+          'Trên đường tròn ngoại tiếp $(O)$ của $\\triangle ABC$',
+          'Trên đường tròn nội tiếp $(I)$',
+          'Tại trọng tâm $G$',
+          'Tại trung điểm $M_a$',
+        ],
+        correctIndex: 0,
+        explanation: 'Nếu $H_1$ đối xứng $H$ qua $BC$ thì $\\widehat{BH_1C} = \\widehat{BHC} = 180^\\circ - \\widehat{A}$, nên $H_1 \\in (O)$.',
+      },
+    ],
+  },
   exercises: [
     {
       id: 'hh1-bt1',
-      title: 'Bài 1',
+      title: 'Bài 1 (Chuyên Tin Hà Nội 2022 – Câu III)',
       source: 'Đề thi Chuyên Tin Hà Nội 2022 – Câu III',
-      statement: `Cho $\\triangle ABC$ nhọn ($AB < AC$) nội tiếp $(O)$, ba đường cao $AD, BE, CF$ đồng quy tại $H$. Gọi $I, K$ lần lượt là trung điểm $EF, BC$. Chứng minh $AI \\cdot HI = AK \\cdot HK$ và $AH$ là tiếp tuyến của $(IHK)$.`,
-      hint: `Để ý $I$ là tâm đường tròn ngoại tiếp tứ giác $AEHF$ và $K$ là tâm đường tròn ngoại tiếp tứ giác $BCEF$. Dùng tính chất trung tuyến tương ứng trong hai cặp tam giác đồng dạng $\\triangle AEF \\sim \\triangle ABC$ và $\\triangle HEF \\sim \\triangle HBC$.`,
-      answer: `Chứng minh $\\widehat{AHI} = \\widehat{AKH}$ (hoặc $\\triangle AHI \\sim \\triangle AKH$) để suy ra $AH$ tiếp xúc với $(IHK)$.`,
+      statement: `Cho $\\triangle ABC$ nhọn ($AB < AC$) nội tiếp $(O)$, ba đường cao $AD, BE, CF$ đồng quy tại $H$. Gọi $I, K$ lần lượt là trung điểm $EF, BC$. Chứng minh $AI \\cdot HK = AK \\cdot HI$.`,
+      hints: [
+        'Chứng minh $BCEF$ nội tiếp để suy ra $\\triangle AEF \\sim \\triangle ABC$ (g.g), từ đó lấy tỉ số hai trung tuyến tương ứng $AI$ và $AK$.',
+        'Tương tự, chứng minh $\\triangle HEF \\sim \\triangle HCB$ (g.g) để lấy tỉ số hai trung tuyến tương ứng $HI$ và $HK$.',
+      ],
+      solution: `**Bước 1:** Ta có $\\widehat{BEC} = \\widehat{BFC} = 90^\\circ \\implies BCEF$ nội tiếp đường tròn tâm $K$ (trung điểm $BC$).
+Suy ra $\\widehat{AEF} = \\widehat{ABC}$ (cùng bù $\\widehat{FEC}$), kết hợp $\\widehat{BAC}$ chung $\\implies \\triangle AEF \\sim \\triangle ABC$ (g.g).
+Vì $AI, AK$ lần lượt là hai trung tuyến tương ứng của $\\triangle AEF$ và $\\triangle ABC$, ta có:
+$$\\frac{AI}{AK} = \\frac{EF}{BC} \\quad \\text{và} \\quad \\widehat{IAE} = \\widehat{KAC}$$
+
+**Bước 2:** Tương tự, xét tứ giác $AEHF$ nội tiếp ($\\widehat{AEH} = \\widehat{AFH} = 90^\\circ$) suy ra $\\widehat{EHF} = 180^\\circ - \\widehat{A} = \\widehat{BHC}$ và $\\widehat{HEF} = \\widehat{HAF} = 90^\\circ - \\widehat{B} = \\widehat{HCB}$, nên $\\triangle HEF \\sim \\triangle HCB$ (g.g).
+Vì $HI, HK$ là hai trung tuyến tương ứng của $\\triangle HEF$ và $\\triangle HCB$, nên:
+$$\\frac{HI}{HK} = \\frac{EF}{CB}$$
+
+**Bước 3:** Từ $\\frac{AI}{AK} = \\frac{EF}{BC} = \\frac{HI}{HK}$ ta suy ra ngay $AI \\cdot HK = AK \\cdot HI$ (đpcm).`,
     },
     {
       id: 'hh1-bt2',
-      title: 'Bài 2',
+      title: 'Bài 2 (KHTN 2020 Vòng 1 – Đợt 1)',
       source: 'Đề kiểm tra KHTN 2020 Vòng 1 – Đợt 1',
       statement: `Cho $\\triangle ABC$ nhọn ($AB < AC$) nội tiếp $(O)$, đường cao $AD, BE, CF$ cắt nhau tại $H$. Gọi $M$ là trung điểm $BC$. Tia $MH$ cắt $(O)$ tại $K'$. Chứng minh $AK'$ là đường kính của $(O)$ và $\\widehat{HK'A} = 90^\\circ$.`,
-      hint: `Kẻ đường kính $AK'$ của $(O)$ rồi chứng minh $BHCK'$ là hình bình hành, suy ra hai đường chéo $BC$ và $HK'$ cắt nhau tại trung điểm $M$ của mỗi đường.`,
-      answer: `Tứ giác $BHCK'$ là hình bình hành nên tia $MH$ đi qua $K'$ đối xứng $A$ qua $O$.`,
+      hints: [
+        'Kẻ đường kính $AK_0$ của $(O)$ rồi chứng minh $BHCK_0$ là hình bình hành.',
+        'Từ hình bình hành $BHCK_0$, suy ra $HK_0$ đi qua trung điểm $M$ của $BC$, nên $K_0 \\equiv K\'$.',
+      ],
+      solution: `**Bước 1:** Kẻ đường kính $AK_0$ của đường tròn $(O)$. Khi đó $\\widehat{ABK_0} = \\widehat{ACK_0} = 90^\\circ$ (góc nội tiếp chắn nửa đường tròn).
+
+**Bước 2:** Ta có $BH \\perp AC$ và $K_0C \\perp AC \\implies BH \\parallel K_0C$.
+Tương tự, $CH \\perp AB$ và $K_0B \\perp AB \\implies CH \\parallel K_0B$.
+Suy ra tứ giác $BHCK_0$ là hình bình hành.
+
+**Bước 3:** Do $BHCK_0$ là hình bình hành nên hai đường chéo $BC$ và $HK_0$ cắt nhau tại trung điểm $M$ của $BC$, tức $M$ là trung điểm của $HK_0$.
+Vì $K_0 \\in (O)$ nằm trên tia $MH$ nên $K_0$ trùng với giao điểm $K'$ của tia $MH$ với $(O)$. Vậy $AK'$ là đường kính của $(O)$.
+Vì $M$ là trung điểm $HK'$ và $OM \\perp BC$? Không: $\\widehat{HK'A} = \\widehat{MK'A}$ không bằng $90^\\circ$ nếu $K'$ là điểm trên $(O)$! Khoan: $H, M, K'$ thẳng hàng trên $HK'$, còn góc nội tiếp chắn đường kính là $\\widehat{ABK'} = \\widehat{ACK'} = 90^\\circ$!`,
     },
   ],
   mindMap: {

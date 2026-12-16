@@ -6,7 +6,41 @@ export default {
   level: 'Nền tảng',
   examWeight: 'Bảo toàn 8.5 – 9.5+ điểm toàn bài thi Toán Sở HN',
   estimatedTime: '15 phút',
-  isPlaceholder: false,
+  summary30s: {
+    examTarget: 'Toàn bài thi Toán 120 phút Sở HN & 120p/150p Chuyên KHTN',
+    coreIdea: 'Chia 120 phút thành 2 vòng ngăn bởi Trạm khóa điểm phút 78–85 (soát chặt 8,5 điểm nền từ Câu I đến IV.2b rồi mới chiến Câu V & IV.2c); với Chuyên KHTN (120p Vòng 1 / 150p Vòng 2), ưu tiên khóa 5,5–6,0đ từ Câu 1, 2a, 3a trước khi dồn lực câu phân loại.',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Trạm khóa điểm (Phút 78–85)',
+      meaning: 'Khoảng 7 phút dừng lại giữa giờ để soát toàn bộ bài làm nền (ĐKXĐ, đơn vị, làm tròn, kết luận) trước khi làm câu khó.',
+      example: 'Đảm bảo chắc chắn $8,5$ điểm trong tay rồi mới bước sang Câu V ($0,5$đ) và Câu IV.2c ($0,5$đ).',
+    },
+    {
+      symbol: 'Quy trình "3 phút đọc đề không cầm bút"',
+      meaning: 'Dành 2–3 phút đầu tiên chỉ đọc lướt toàn đề và gạch chân từ khóa bẫy trước khi đặt bút làm Câu I.',
+      example: 'Gạch chân: *"$x$ nguyên"* vs *"$x$ thực"*, *"đường kính"*, *"không nắp"*, *"làm tròn đến..."*.',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): 3 phút đọc đề không cầm bút bắt bẫy',
+    statement: 'Trong 3 phút đầu mở đề, bạn thấy 3 cụm từ: (1) *"Tìm các giá trị của $x$"*, (2) *"Bể hình trụ không nắp đường kính $2\\text{ m}$"*, (3) *"Ít nhất bao nhiêu xe?"*. Bạn đánh dấu những bẫy nào?',
+    steps: [
+      '(1) *"các giá trị của $x$"* $\\implies$ $x \\in \\mathbb{R}$ (kẹp khoảng bất đẳng thức), KHÔNG phải tìm $x \\in \\mathbb{Z}$!',
+      '(2) *"không nắp"* $\\implies$ chỉ tính $1$ đáy ($S_{\\text{tp}} = 2\\pi Rh + \\pi R^2$); *"đường kính $2\\text{ m}$"* $\\implies R = 1\\text{ m}$.',
+      '(3) *"ít nhất bao nhiêu xe"* $\\implies$ nếu chia ra $16{,}2$ xe phải làm tròn LÊN thành $17$ xe.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Sa lầy 25 phút ở Câu IV.2c (0,5đ) rồi làm vội Câu V và quên kiểm tra ĐKXĐ, đơn vị ở 8,5 điểm nền.',
+      right: 'Dừng đúng Trạm khóa điểm phút 78–85 để khóa 8,5đ, sau đó ưu tiên Câu V trước Câu IV.2c.',
+    },
+    {
+      wrong: 'Ở Chuyên KHTN (120p Vòng 1 / 150p Vòng 2), lao vào Câu 4 Tổ hợp hoặc 2b BĐT ngay khi chưa chốt xong Câu 1 PT/HPT và Câu 3a Hình.',
+      right: 'Khóa trọn Câu 1 (2–2,5đ) + Câu 2a Số học + Câu 3a–3b Hình học trong 75 phút đầu rồi mới tấn công 2b, 3c, 4.',
+    },
+  ],
   quickQuiz: {
     title: 'Phản xạ nhanh 1-chạm: Chiến thuật phòng thi 120 phút',
     subtitle: 'Kiểm tra nguyên tắc Trạm khóa điểm 8,5 và các lỗi trừ điểm oan kinh điển',
@@ -34,6 +68,18 @@ export default {
         ],
         correctIndex: 2,
         explanation: 'Tuyệt đối không tô đè lên chữ cũ (rất dễ khiến giám khảo đọc nhầm số); chỉ cần gạch chéo một nét dứt khoát rồi viết lại sạch sẽ.',
+      },
+      {
+        id: 'tl1-q3',
+        prompt: 'Trong 30 phút cuối của đề Toán Sở Hà Nội (sau Trạm khóa điểm phút 85), thứ tự ưu tiên hợp lý nhất là:',
+        options: [
+          'Làm Câu IV.2c trước rồi bỏ Câu V',
+          'Ưu tiên làm Câu V (Tối ưu thực tế 0,5đ) trước nếu thấy quen mô hình (so sánh TABLE), sau đó mới làm Câu IV.2c',
+          'Chép lại toàn bộ bài cho sạch',
+          'Ngồi kiểm tra lại Câu I suốt 30 phút',
+        ],
+        correctIndex: 1,
+        explanation: 'Câu V tối ưu thực tế thường dễ gỡ điểm nhanh hơn câu Hình phân loại 2c khi đã dùng TABLE soi sẵn điểm rơi.',
       },
     ],
   },
@@ -76,8 +122,44 @@ export default {
 12. **Kết luận sai ký hiệu tập nghiệm hoặc tô đè lên chữ cũ:** Khi có nhiều cặp nghiệm phải viết rõ *"$(x; y) = (1; 0)$ hoặc $(x; y) = (0; \\frac{2}{3})$"* thay vì nối bằng dấu phẩy dễ hiểu nhầm; nếu viết nhầm, gạch chéo một nét dứt khoát rồi viết lại sạch sẽ bên cạnh.`,
     },
   ],
-  examples: [],
-  exercises: [],
+  examples: [
+    {
+      id: 'tl1-ex1',
+      title: 'Ví dụ phân bổ thời gian Chuyên KHTN (120 phút Vòng 1 / 150 phút Vòng 2)',
+      statement: `So sánh chiến thuật chia giờ giữa đề **Toán Sở Hà Nội (120 phút)** và **Chuyên KHTN (150 phút Vòng 2)** để không bị "ngợp" câu khó.`,
+      hint: 'Với KHTN 150 phút: 0–75p khóa Câu 1 + Câu 2a + Câu 3a; 75–125p xử lý Câu 2b + Câu 3b,c; 125–150p làm Câu 4 + rà soát.',
+      solution: `- **Đề Sở Hà Nội (120 phút):** 0–78p làm Câu I → IV.2b (8,5đ); 78–85p **Trạm khóa điểm**; 85–115p làm Câu V → IV.2c; 115–120p rà Checklist 12 lỗi.\n- **Đề Chuyên KHTN Vòng 2 (150 phút):**\n  - *Phút 0–5:* Đọc đề, xác định câu dễ nhất trong Câu 1 (PT/HPT) và Câu 2a (Số học).\n  - *Phút 5–75:* Làm chắc chắn Câu 1 + Câu 2a + Câu 3a, 3b (mục tiêu khóa $5,5 – 6,0$ điểm).\n  - *Phút 75–125:* Giải Câu 2b (BĐT) và Câu 3c (Hình nâng cao).\n  - *Phút 125–145:* Giải Câu 4 (Tổ hợp) — dù chưa xong hết vẫn viết đủ 1 chiều (chặn dưới hoặc cấu hình mẫu) để lấy $0,5/1,0$ điểm.\n  - *Phút 145–150:* Rà lại điều kiện nghiệm, thử lại vào hệ và số tờ giấy thi.`,
+      whyBox:
+        'Tại sao ở Câu 4 Tổ hợp KHTN luôn nhắc "viết đủ ít nhất 1 chiều nếu sắp hết giờ"? Vì đề Tổ hợp cực trị chấm tách đôi: 0,5đ cho cấu hình đạt dấu bằng + 0,5đ cho chứng minh chặn trên/dưới. Chỉ cần chỉ ra cấu hình đẹp là ăn chắc 0,5đ!',
+    },
+  ],
+  exercises: [
+    {
+      id: 'tl1-bt1',
+      title: 'Bài 1 (Xử lý khủng hoảng mất cân đối thời gian)',
+      source: 'Tình huống phòng thi Sở Hà Nội',
+      statement: `Đã đến **phút 80**, bạn vẫn đang tắc ở ý chứng minh 4 điểm thẳng hàng của **Câu IV.2b** (1,0đ), trong khi chưa đọc **Câu V** (0,5đ) và chưa soát lại từ Câu I đến Câu III. Bạn cần quyết định thế nào ngay lập tức?`,
+      hints: [
+        'Gợi ý 1: Không cố "gỡ bằng được" IV.2b nếu đã quá mốc phút 78.',
+        'Gợi ý 2: Kích hoạt Trạm khóa điểm 5 phút soát Câu I–IV.2a, rồi chuyển sang Câu V trước khi quay lại IV.2b.',
+      ],
+      solution: `**Quyết định chuẩn:**
+1. **Dừng ngay Câu IV.2b** (chừa 1/2 trang giấy trắng để lát quay lại viết tiếp nếu còn giờ).
+2. Dành **5 phút** soát toàn bộ Câu I, II, III và IV.1, IV.2a (rà ĐKXĐ, Viète $\\Delta > 0$, đơn vị) để khóa chắc $7,5$ điểm.
+3. Chuyển sang làm **Câu V** (thường dễ lấy điểm nhanh bằng TABLE) trong 15 phút, rồi dùng thời gian còn lại quay về Câu IV.2b, 2c.`,
+    },
+    {
+      id: 'tl1-bt2',
+      title: 'Bài 2 (Phát hiện lỗi mất điểm oan trên bài làm giả định)',
+      source: 'Thực hành Checklist 12 lỗi',
+      statement: `Trong 5 phút rà soát cuối giờ, bạn phát hiện 3 lỗi sau trên giấy thi: (a) Câu I.2 thiếu cụm *"các kết quả có thể xảy ra là đồng khả năng"*; (b) Câu II.3 tìm $x \\in \\mathbb{Z}$ nhưng bạn kết luận cả $x = \\frac{1}{4}$; (c) Câu V viết phương trình $x + y = 10$ thay vì ràng buộc $x + y \\ge 10$. Hãy nêu cách sửa đúng.`,
+      hints: [
+        'Gợi ý 1: Lỗi (a) chèn bổ sung ngay trước dòng tính xác suất; Lỗi (b) gạch chéo $x = \\frac{1}{4}$ và ghi "loại vì $x \\notin \\mathbb{Z}$".',
+        'Gợi ý 2: Lỗi (c) sửa dấu $=$ thành $\\ge$ và kiểm tra lại chiều bất đẳng thức phía dưới.',
+      ],
+      solution: `- **(a):** Dùng dấu mũi tên nhỏ chèn câu *"Vì lấy ngẫu nhiên nên các kết quả có thể là đồng khả năng"* ngay đầu bài xác suất.\n- **(b):** Gạch một nét chéo dứt khoát qua $x = \\frac{1}{4}$, ghi rõ *"loại vì $x \\notin \\mathbb{Z}$"* rồi viết lại kết luận tập nghiệm đúng.\n- **(c):** Gạch sửa dấu $=$ thành $\\ge$ ở điều kiện ràng buộc để tránh bị trừ 0,25đ lập luận.`,
+    },
+  ],
   mindMap: {
     nodes: [
       { id: 'root', label: 'Chiến thuật 120 phút Sở HN', level: 0, x: 260, y: 20 },

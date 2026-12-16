@@ -1,7 +1,7 @@
 export default {
   id: 'sh-2',
   title: 'Đồng dư thức & Mẹo chia hết cho hợp số (30, 60)',
-  part: 1,
+  part: 3,
   subject: 'Số học',
   level: 'Nền tảng',
   examWeight: '1.0 – 1.5 điểm (Câu 2.1 Vòng 1 & Vòng 2)',
@@ -12,6 +12,42 @@ export default {
     title: 'Đồng hồ Modulo tương tác',
     subtitle: 'Chọn modulo m và trượt số a để xem kim đồng hồ chỉ đúng số dư',
   },
+  summary30s: {
+    targetQuestion: 'Câu 2.1 (Vòng 1 & Vòng 2 Toán Chuyên KHTN)',
+    points: '1,0 – 1,5 điểm',
+    coreIdea: 'Đồng dư $a \\equiv b \\pmod m$ nghĩa là $a - b$ chia hết cho $m$ (dư giống nhau khi chia $m$); muốn chứng minh chia hết cho hợp số $60$, tách thành $3 \\cdot 4 \\cdot 5$ **đôi một nguyên tố cùng nhau**.',
+  },
+  symbolGlossary: [
+    {
+      symbol: '$a \\equiv b \\pmod{m}$',
+      meaning: 'Đọc là *"$a$ đồng dư với $b$ theo mô-đun $m$"*, nghĩa là $a$ và $b$ có **cùng số dư** khi chia cho $m$, tức $(a - b) \\vdots m$.',
+      tinyExample: '$17 \\equiv 2 \\pmod{5}$ và $17 \\equiv -3 \\pmod{5}$ (dùng số âm nhỏ để nâng lũy thừa rất tiện!).',
+    },
+    {
+      symbol: 'Đôi một nguyên tố cùng nhau',
+      meaning: 'Mọi cặp 2 số chọn ra trong nhóm đều có ƯCLN bằng $1$ (bắt buộc khi tách hợp số!).',
+      tinyExample: '$30 = 2 \\cdot 3 \\cdot 5$ hợp lệ; $12 = 2 \\cdot 6$ KHÔNG hợp lệ vì $\\gcd(2, 6) = 2 \\neq 1$.',
+    },
+  ],
+  labPrompt: 'Chọn mô-đun $m = 5$ hoặc $m = 7$ trên đồng hồ đồng dư rồi kéo thanh $a$ để thấy mọi số rơi vào cùng một vạch kim đều cộng/trừ/nhân giống hệt nhau.',
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1 — Dùng số dư âm để nâng lũy thừa)',
+    statement: 'Tìm số dư của $2^{100}$ khi chia cho $3$ và chứng minh $n^3 - n$ chia hết cho $6$ với mọi $n \\in \\mathbb{Z}$.',
+    steps: [
+      'a) Vì $2 \\equiv -1 \\pmod{3}$ nên $2^{100} \\equiv (-1)^{100} = 1 \\pmod{3}$. Vậy $2^{100}$ chia $3$ dư $1$.',
+      'b) $n^3 - n = (n - 1)n(n + 1)$ là tích $3$ số nguyên liên tiếp nên chia hết cho $2$ và cho $3$. Vì $\\gcd(2, 3) = 1$ nên chia hết cho $2 \\cdot 3 = 6$.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Thấy $N \\vdots 4$ và $N \\vdots 6$ liền suy ra $N \\vdots 24$.',
+      right: 'Phải tách $24 = 3 \\cdot 8$ (vì $\\gcd(3, 8) = 1$, còn $\\gcd(4, 6) = 2 \\neq 1$ nên chỉ suy ra được $N \\vdots 12$).',
+    },
+    {
+      wrong: 'Từ $2a \\equiv 2b \\pmod{6}$ chia cả hai vế cho $2$ ra $a \\equiv b \\pmod{6}$.',
+      right: 'Chỉ được chia cho $c$ khi $\\gcd(c, m) = 1$; nếu không phải chia cả mô-đun: $a \\equiv b \\pmod{3}$.',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -61,16 +97,84 @@ $$p + q + r + s = p + (p+2) + (p+6) + (p+8) = 4(p+4)$$
   - **Chia hết cho $3$:** Vì $p \\equiv 2 \\pmod{3}$ nên $p + 4 \\equiv 0 \\pmod{3}$, suy ra $4(p+4) \\vdots 3$.
   - **Chia hết cho $5$:** Năm số lẻ liên tiếp trong $A$ có đủ cả $5$ số dư khi chia cho $5$. Vì $p, q, r, s > 5$ đều là số nguyên tố nên không số nào chia hết cho $5$. Vậy số duy nhất chia hết cho $5$ trong $A$ phải là số bị bỏ ra, tức $(p + 4) \\vdots 5$, suy ra $4(p+4) \\vdots 5$.
 - Vậy $p + q + r + s$ chia hết cho $3 \\cdot 4 \\cdot 5 = 60$ (đpcm).`,
+      whyBox: [
+        {
+          step: 'Tại sao chọn xét $\\pmod{3}$ đầu tiên cho 5 số lẻ liên tiếp?',
+          reason: 'Vì trong $3$ số lẻ liên tiếp bất kỳ ($p, p+2, p+4$) luôn có **đúng 1 số chia hết cho 3**. Mà $p > 5$ nên các số nguyên tố không thể chia hết cho $3$ — nhờ đó ta khóa chết vị trí số bị bỏ ra chính là $p + 4$!',
+        },
+        {
+          step: 'Tại sao tách $60 = 3 \\cdot 4 \\cdot 5$?',
+          reason: 'Vì $3, 4, 5$ đôi một nguyên tố cùng nhau và $p + 4$ tự động dính cả $\\vdots 3$ lẫn $\\vdots 5$, còn thừa số $4$ đứng ngay phía trước $4(p+4)$!',
+        },
+      ],
     },
   ],
+  quickQuiz: {
+    title: 'Phản xạ nhanh 1-chạm: Đồng dư thức & Hợp số',
+    subtitle: 'Kiểm tra phép toán đồng dư, tách hợp số và bẫy chia hai vế',
+    questions: [
+      {
+        id: 'sh2-q1',
+        prompt: 'Số dư của $7^{2026}$ khi chia cho $8$ là bao nhiêu?',
+        options: ['$7$', '$1$', '$0$', '$3$'],
+        correctIndex: 1,
+        explanation: 'Vì $7 \\equiv -1 \\pmod{8}$ nên $7^{2026} \\equiv (-1)^{2026} = 1 \\pmod{8}$.',
+      },
+      {
+        id: 'sh2-q2',
+        prompt: 'Để chứng minh $A$ chia hết cho $30$, ta nên chứng minh $A$ chia hết cho cặp bộ số nào sau đây?',
+        options: [
+          '$5$ và $6$ (hoặc $2, 3, 5$)',
+          '$3$ và $15$',
+          '$2$ và $10$',
+          '$6$ và $10$',
+        ],
+        correctIndex: 0,
+        explanation: 'Vì $\\gcd(5, 6) = 1$ và $2, 3, 5$ đôi một nguyên tố cùng nhau. Các cặp khác đều có ƯCLN $> 1$.',
+      },
+      {
+        id: 'sh2-q3',
+        prompt: 'Từ $3x \\equiv 3y \\pmod{10}$, ta có suy ra được $x \\equiv y \\pmod{10}$ không?',
+        options: [
+          'Có, vì $\\gcd(3, 10) = 1$',
+          'Không, phải chia mô-đun cho $3$',
+          'Chỉ đúng khi $x, y$ chẵn',
+          'Không bao giờ được chia trong đồng dư',
+        ],
+        correctIndex: 0,
+        explanation: 'Vì $\\gcd(3, 10) = 1$ nên $10 \\mid 3(x - y) \\implies 10 \\mid (x - y) \\iff x \\equiv y \\pmod{10}$.',
+      },
+    ],
+  },
   exercises: [
     {
       id: 'sh2-bt1',
-      title: 'Bài 1',
+      title: 'Bài 1 (Chia hết cho 30)',
       source: 'Đề kiểm tra KHTN 2023 Vòng 1 – Đợt 3',
       statement: `Với $a, b, c$ là các số nguyên thỏa mãn $a^5 + b^5 = 29c^5 + 30$, chứng minh rằng $a + b + c$ chia hết cho $30$.`,
-      hint: `Chứng minh $n^5 - n = n(n-1)(n+1)(n^2+1) \\vdots 30$ bằng cách tách $30 = 2 \\cdot 3 \\cdot 5$. Sau đó cộng $c^5$ vào hai vế để có $a^5 + b^5 + c^5 = 30(c^5 + 1) \\vdots 30$.`,
-      answer: `Từ $(a^5 - a) + (b^5 - b) + (c^5 - c) + (a + b + c) = 30(c^5 + 1)$ suy ra $(a + b + c) \\vdots 30$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Cộng $c^5$ vào hai vế để biến vế phải thành $30(c^5 + 1) \\vdots 30$.',
+        'Gợi ý 2 (Nút thắt): Chứng minh bổ đề $n^5 - n = n(n-1)(n+1)(n^2+1)$ luôn chia hết cho $30 = 2 \\cdot 3 \\cdot 5$ với mọi $n \\in \\mathbb{Z}$.',
+      ],
+      solution: `- Ta chứng minh $n^5 - n \\vdots 30$ với mọi $n \\in \\mathbb{Z}$:
+  - $n^5 - n = n(n^2-1)(n^2+1) = (n-1)n(n+1)(n^2+1)$.
+  - Tích $3$ số liên tiếp $(n-1)n(n+1) \\vdots 6$.
+  - Xét $\\pmod{5}$: $n \\equiv 0, \\pm 1 \\pmod 5 \\implies (n-1)n(n+1) \\vdots 5$; $n \\equiv \\pm 2 \\pmod 5 \\implies n^2+1 \\equiv 5 \\equiv 0 \\pmod 5$. Vậy $(n^5 - n) \\vdots 30$.
+- Cộng $c^5$ vào 2 vế giả thiết: $a^5 + b^5 + c^5 = 30(c^5 + 1) \\vdots 30$.
+- Do đó $(a+b+c) = (a^5+b^5+c^5) - (a^5-a) - (b^5-b) - (c^5-c) \\vdots 30$.`,
+    },
+    {
+      id: 'sh2-bt2',
+      title: 'Bài 2 (Đồng dư lũy thừa)',
+      source: 'Luyện tập Số học KHTN',
+      statement: `Tìm số dư của $A = 3^{2025} + 5^{2025}$ khi chia cho $8$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Nhận xét $3^2 = 9 \\equiv 1 \\pmod{8}$ và $5^2 = 25 \\equiv 1 \\pmod{8}$.',
+        'Gợi ý 2 (Nút thắt): Tách $2025 = 2 \\cdot 1012 + 1$ để hạ bậc $3^{2025} \\equiv 3 \\pmod{8}$ và $5^{2025} \\equiv 5 \\pmod{8}$.',
+      ],
+      solution: `- Ta có $3^2 = 9 \\equiv 1 \\pmod{8} \\implies 3^{2025} = (3^2)^{1012} \\cdot 3 \\equiv 1^{1012} \\cdot 3 = 3 \\pmod{8}$.
+- Tương tự, $5^2 = 25 \\equiv 1 \\pmod{8} \\implies 5^{2025} = (5^2)^{1012} \\cdot 5 \\equiv 5 \\pmod{8}$.
+- Vậy $A \\equiv 3 + 5 = 8 \\equiv 0 \\pmod{8}$, tức $A$ chia hết cho $8$ (dư $0$).`,
     },
   ],
   mindMap: {

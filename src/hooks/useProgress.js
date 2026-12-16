@@ -5,6 +5,8 @@ const STORAGE_KEY = 'vao10_hub_state';
 const COMPLETED_STORAGE_KEY = 'vao10_completed_lessons';
 const ERROR_LOG_STORAGE_KEY = 'vao10_error_log';
 const VALID_STATUSES = new Set(['not_started', 'in_progress', 'completed']);
+const VALID_MASTERY = new Set(['red', 'yellow', 'green']);
+const VALID_TARGET_MODES = new Set(['so-hn', 'khtn-so']);
 const VALID_LESSON_IDS = new Set(CURRICULUM.map((item) => item.id));
 const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -28,6 +30,8 @@ function isPlainObject(val) {
 
 const DEFAULT_STATE = {
   progressMap: {},
+  masteryMap: {},
+  targetMode: 'khtn-so',
   notesMap: {},
   quizMap: {},
   mistakes: [],
@@ -50,6 +54,17 @@ function sanitizeState(raw) {
       }
     }
   }
+
+  const masteryMap = {};
+  if (isPlainObject(raw.masteryMap)) {
+    for (const [lessonId, level] of Object.entries(raw.masteryMap)) {
+      if (typeof lessonId === 'string' && VALID_MASTERY.has(level)) {
+        masteryMap[lessonId] = level;
+      }
+    }
+  }
+
+  const targetMode = VALID_TARGET_MODES.has(raw.targetMode) ? raw.targetMode : 'khtn-so';
 
   const notesMap = {};
   if (isPlainObject(raw.notesMap)) {
@@ -143,6 +158,8 @@ function sanitizeState(raw) {
 
   return {
     progressMap,
+    masteryMap,
+    targetMode,
     notesMap,
     quizMap,
     mistakes,
@@ -380,6 +397,27 @@ export function useProgress() {
     }));
   }, []);
 
+  const setMastery = useCallback((lessonId, level) => {
+    if (!lessonId || !VALID_MASTERY.has(level)) return;
+    const today = getLocalDateString();
+    setState((prev) => ({
+      ...prev,
+      masteryMap: {
+        ...prev.masteryMap,
+        [lessonId]: level,
+      },
+      studyDates: Array.from(new Set([...prev.studyDates, today])).sort(),
+    }));
+  }, []);
+
+  const setTargetMode = useCallback((mode) => {
+    if (!VALID_TARGET_MODES.has(mode)) return;
+    setState((prev) => ({
+      ...prev,
+      targetMode: mode,
+    }));
+  }, []);
+
   const exportData = useCallback(() => {
     const today = getLocalDateString();
     const payload = {
@@ -387,6 +425,8 @@ export function useProgress() {
       version: 1,
       exportedAt: new Date().toISOString(),
       progressMap: state.progressMap,
+      masteryMap: state.masteryMap,
+      targetMode: state.targetMode,
       notesMap: state.notesMap,
       mistakes: state.mistakes,
       studyDates: state.studyDates,
@@ -465,6 +505,8 @@ export function useProgress() {
 
   return {
     progressMap: state.progressMap,
+    masteryMap: state.masteryMap,
+    targetMode: state.targetMode,
     notesMap: state.notesMap,
     quizMap: state.quizMap,
     mistakes: state.mistakes,
@@ -474,6 +516,8 @@ export function useProgress() {
     streak,
     todayCount,
     setStatus,
+    setMastery,
+    setTargetMode,
     saveNote,
     saveQuizAnswers,
     addMistake,

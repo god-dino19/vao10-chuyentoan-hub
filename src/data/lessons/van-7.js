@@ -7,6 +7,41 @@ export default {
   examWeight: '6.0 điểm (Phần II Viết — Đoạn 200 chữ & Bài NLXH)',
   estimatedTime: '10 phút',
   isPlaceholder: false,
+  summary30s: {
+    examTarget: 'Phần II Viết (6,0đ) — Đoạn NLVH 200 chữ & Bài NLXH',
+    coreIdea: 'Không tốn 10 phút "cắn bút" nghĩ câu mở đầu: dùng bộ khung lắp ghép [...] đi thẳng vào giọng điệu/tình huống (NLVH) hoặc nghịch lý thực tế (NLXH), kiểm soát chặt dung lượng Mở/Kết (25–35 chữ cho đoạn, 45–65 chữ cho bài).',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Mở đoạn trực diện',
+      meaning: 'Câu đầu tiên của đoạn 200 chữ nêu thẳng tác giả + tên tác phẩm + tín hiệu nghệ thuật + vấn đề nghị luận trong đúng 1 câu (25–35 chữ).',
+      example: '*"Bằng giọng thơ mộc mạc, Tô Hoàn trong bài thơ Đêm mưa đã khắc họa nỗi day dứt của người con..."*',
+    },
+    {
+      symbol: 'Nghịch lý mở bài NLXH',
+      meaning: 'Đặt 2 vế trái ngược nhau trong đời sống học sinh ngay câu đầu để dẫn tự nhiên vào vấn đề cần bàn.',
+      example: '*"Chưa bao giờ tìm lời giải dễ đến thế, nhưng cũng hiếm khi học sinh đủ kiên nhẫn tự nghĩ đến cùng."*',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Điền 3 ô [...] cho Mở đoạn Thơ trong 20 giây',
+    statement: 'Khung: *"Bằng giọng thơ [1] và hình ảnh [2], Nguyễn Duy đã khắc họa [3]."* Hãy điền nhanh cho bài *"Tre Việt Nam"*.',
+    steps: [
+      '[1] giọng thơ: *mộc mạc, hào sảng* (hoặc *tha thiết, tự hào*).',
+      '[2] hình ảnh: *gần gũi nơi làng quê Việt Nam*.',
+      '[3] vấn đề: *sức sống bền bỉ và tinh thần đoàn kết bất khuất của dân tộc*.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Viết Mở bài NLXH quá dài (120–150 chữ) kiểu "Từ xa xưa, ông cha ta đã dạy rằng..." khiến thân bài bị thiếu chữ.',
+      right: 'Mở bài NLXH chỉ 2–3 câu (45–65 chữ): Câu 1 nêu nghịch lý/quan sát thực tế → Câu 2–3 chốt thẳng lập trường.',
+    },
+    {
+      wrong: 'Kết bài NLXH chỉ hô khẩu hiệu ("chúng ta hãy cùng nhau chung tay xây dựng...").',
+      right: 'Kết bằng 1 hành động cụ thể, đo lường được ở tuổi học sinh lớp 9 ("cất điện thoại 30 phút mỗi tối", "tự nháp 20 phút").',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -103,6 +138,75 @@ Bộ khung lắp ghép dưới đây được thiết kế theo nguyên tắc **
 **2. Đề NLXH (Tinh thần tự học thời đại AI):**
 - **Mở bài:** Đời sống học đường hôm nay tồn tại một nghịch lý dễ thấy: chỉ cần ba giây gõ lệnh, công cụ AI có thể viết xong một bài tập hoàn chỉnh, nhưng nhiều học sinh lại lúng túng ngay khi rời màn hình bước vào phòng thi. Thực trạng ấy đặt ra câu hỏi không thể né tránh về tinh thần tự học của người trẻ. Theo tôi, giữ vững năng lực tự học là nền tảng cốt lõi quyết định bản lĩnh tư duy của mỗi học sinh trong kỷ nguyên số.
 - **Kết bài:** Tóm lại, tinh thần tự học không phải là khẩu hiệu lớn lao trên trang giấy mà bắt đầu từ những lựa chọn cụ thể mỗi ngày. Với riêng tôi, thay đổi sẽ khởi đầu ngay từ nguyên tắc tự đọc kỹ đề và lập dàn ý nháp trong 20 phút trước khi mở bất kỳ công cụ tra cứu nào. Chỉ khi tự mình bước qua thói quen ỷ lại bằng kỷ luật nhỏ mỗi ngày, người trẻ mới thực sự làm chủ tri thức và công nghệ.`,
+      whyBox:
+        'Tại sao bộ khung lắp ghép này không bị giám khảo đánh giá là "văn mẫu"? Vì ở mọi ô `[...]`, học sinh bắt buộc phải điền đúng chi tiết riêng của từng văn bản (*"gian bếp quê ngày cuối năm"*, *"điệp ngữ"*) và nghịch lý cụ thể của từng đề (*"tra đáp án 3 giây nhưng lúng túng khi rời màn hình"*).',
+    },
+  ],
+  quickQuiz: {
+    title: 'Phản xạ nhanh: Bộ khung Mở – Kết lắp ghép',
+    questions: [
+      {
+        id: 'van7-q1',
+        prompt: 'Dung lượng lý tưởng cho câu Mở đoạn và câu Kết đoạn trong bài NLVH khoảng 200 chữ là bao nhiêu?',
+        options: [
+          'Mở đoạn 80 chữ, Kết đoạn 80 chữ',
+          'Mỗi phần chỉ gói gọn đúng 1 câu (khoảng 25–35 chữ)',
+          'Không cần câu mở đoạn',
+          'Mở đoạn tách riêng thành 1 đoạn văn mới',
+        ],
+        correctIndex: 1,
+        explanation: 'Giữ Mở và Kết gọn 25–35 chữ để nhường tới ~130–160 chữ cho phần phân tích Bình 3 nhịp ở giữa.',
+      },
+      {
+        id: 'van7-q2',
+        prompt: 'Cách mở bài NLXH nào sau đây **trực diện và sắc nét** nhất?',
+        options: [
+          '"Trong xã hội hiện đại ngày nay, khi cuộc sống ngày càng phát triển..."',
+          '"Từ ngàn đời xưa, nhân dân ta có truyền thống quý báu..."',
+          'Mở bằng một nghịch lý hoặc quan sát chân thật gần gũi với học sinh rồi chốt thẳng lập trường (45–65 chữ)',
+          'Kể lại tiểu sử của 3 danh nhân thế giới',
+        ],
+        correctIndex: 2,
+        explanation: 'Mở bằng nghịch lý thực tế vừa ngắn gọn, vừa tạo hứng thú và đi thẳng vào vấn đề nghị luận.',
+      },
+      {
+        id: 'van7-q3',
+        prompt: 'Điểm bắt buộc phải có trong câu Kết bài của bài văn NLXH theo bộ khung là gì?',
+        options: [
+          'Trích 1 câu thơ tình cảm',
+          '1 hành động cụ thể, đo lường được của chính người viết ngay trong đời sống hàng ngày',
+          'Câu hỏi tu từ bỏ lửng không trả lời',
+          'Lặp lại nguyên văn câu mở bài',
+        ],
+        correctIndex: 1,
+        explanation: 'Chốt bằng 1 hành động đo lường được giúp kết bài có chiều sâu thực tiễn, tránh sáo rỗng.',
+      },
+    ],
+  },
+  exercises: [
+    {
+      id: 'van7-bt1',
+      title: 'Bài 1 (Lắp ghép Mở – Kết đoạn Truyện 200 chữ)',
+      source: 'Thực hành Mẫu 2 (Truyện)',
+      statement: `Áp dụng **Mẫu 2 (Truyện)** để viết câu Mở đoạn và Kết đoạn phân tích nhân vật bác Lê trong đoạn trích *"Nhà mẹ Lê"* (Thạch Lam).`,
+      hints: [
+        'Gợi ý 1 (Khung): Mở = [tác giả] + [tình huống/hoàn cảnh] + [vấn đề]; Kết = [ngôi kể] + [nghệ thuật khắc họa] + [thông điệp].',
+        'Gợi ý 2 (Từ khóa): "mười một đứa con trong căn nhà lá", "tần tảo và tình mẫu tử", "ngôi kể thứ ba điềm đạm".',
+      ],
+      solution: `- **Mở đoạn:** Không cần những biến cố kịch tính, Thạch Lam trong đoạn trích *"Nhà mẹ Lê"* đã chọn hoàn cảnh một mình nuôi mười một đứa con nơi xóm chợ nghèo làm điểm tựa để làm nổi bật sự tần tảo và tình mẫu tử sâu nặng của bác Lê.
+- **Kết đoạn:** Với lối kể chuyện ngôi thứ ba điềm đạm và nghệ thuật khắc họa nhân vật tinh tế qua cử chỉ đời thường, Thạch Lam đã để lại thông điệp nhân sinh thấm thía về phẩm giá và sức sống bền bỉ của người lao động nghèo.`,
+    },
+    {
+      id: 'van7-bt2',
+      title: 'Bài 2 (Lắp ghép Mở – Kết bài NLXH)',
+      source: 'Thực hành Mẫu 3 (NLXH)',
+      statement: `Áp dụng **Mẫu 3 (NLXH)** để viết Mở bài và Kết bài cho đề: *"Trình bày suy nghĩ về thói quen trì hoãn của học sinh hiện nay."*`,
+      hints: [
+        'Gợi ý 1 (Mở bài): Nêu nghịch lý (lịch học kín tuần nhưng vẫn để bài tập đến sát giờ mới làm).',
+        'Gợi ý 2 (Kết bài): Chốt hành động đo được (áp dụng quy tắc 5 phút bắt tay vào làm ngay khi nhận bài).',
+      ],
+      solution: `- **Mở bài:** Đời sống học đường hôm nay tồn tại một nghịch lý dễ thấy: nhiều học sinh than thở không đủ thời gian nhưng lại mất hàng giờ lướt điện thoại trước khi mở vở làm bài tập sát hạn. Thực trạng ấy đặt ra câu hỏi không thể né tránh về thói quen trì hoãn. Theo tôi, nhận diện và chấm dứt sự trì hoãn là điều kiện tiên quyết để người trẻ làm chủ thời gian của mình.
+- **Kết bài:** Tóm lại, vượt qua trì hoãn không phải là lời hứa suông mà bắt đầu từ những lựa chọn cụ thể mỗi ngày. Với riêng tôi, thay đổi sẽ khởi đầu từ nguyên tắc ngồi vào bàn học và làm ngay 5 phút đầu tiên khi nhận nhiệm vụ thay vì chờ cảm hứng.`,
     },
   ],
   mindMap: {

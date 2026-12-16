@@ -1,7 +1,7 @@
 export default {
   id: 'so-8',
   title: 'Bài toán Tiền điện bậc thang, Lãi suất & Giảm giá chồng tầng',
-  part: 2,
+  part: 1,
   subject: 'Toán Sở HN',
   level: 'Nền tảng',
   examWeight: '1.0 – 1.5 điểm (Câu III.1 & III.2 Đề Sở Hà Nội)',
@@ -13,6 +13,47 @@ export default {
     subtitle: 'Kéo thanh trượt số kWh để xem cách tính ngưỡng trần từng bậc (160k và 360k)',
     caption: 'Mẹo vàng: Luôn tính sẵn tiền kịch trần Bậc 1 (160.000đ) và hết Bậc 2 (360.000đ) để quy đổi kWh tức thì!',
   },
+  summary30s: {
+    targetQuestion: 'Câu III.1 & III.2 (Đề Toán Sở GD&ĐT Hà Nội)',
+    points: '1,0 – 1,5 điểm',
+    coreIdea: 'Giảm $a\\%$ nhân $(1 - \\frac{a}{100})$; tăng $b\\%$ nhân $(1 + \\frac{b}{100})$; tiền điện bậc thang luôn tính ngưỡng trần từng bậc trước khi chia đơn giá bậc cao.',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Hệ số biến đổi $(1 \\pm r\\%)$',
+      meaning: 'Hệ số nhân sau một lần tăng ($+$) hoặc giảm ($-$) theo tỉ lệ phần trăm.',
+      tinyExample: 'Giảm $20\\%$ $\\implies$ còn $1 - 0,2 = 0,8$ lần giá cũ; tăng VAT $10\\%$ $\\implies$ nhân $1,1$.',
+    },
+    {
+      symbol: 'Cước bậc thang',
+      meaning: 'Cách tính tiền chia theo từng nấc sử dụng: phần nằm ở bậc 1 tính giá bậc 1, chỉ phần **vượt quá** mốc 1 mới tính giá bậc 2.',
+      tinyExample: 'Dùng $120\\text{ kWh}$: $100\\text{ kWh}$ đầu tính giá Bậc 1, chỉ $20\\text{ kWh}$ dư tính giá Bậc 2.',
+    },
+  ],
+  labPrompt: 'Kéo thanh trượt số kWh trên sơ đồ tiền điện bậc thang để thấy cách tách $480.000\\text{đ}$ thành Bậc 1 ($160.000\\text{đ}$) + Bậc 2 ($200.000\\text{đ}$) + phần dư ở Bậc 3 ($120.000\\text{đ}$).',
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1 — Giảm giá chồng tầng không cộng dồn)',
+    statement: 'Một chiếc áo giá niêm yết $500.000$ đồng được giảm giá $20\\%$, sau đó người có thẻ thành viên được giảm tiếp $10\\%$ trên giá đã giảm. Hỏi khách phải trả bao nhiêu tiền?',
+    steps: [
+      'Bước 1: Giá sau khi giảm $20\\%$: $500.000 \\cdot (1 - 0,2) = 400.000$ đồng.',
+      'Bước 2: Giảm tiếp $10\\%$ trên giá $400.000$đ: $400.000 \\cdot (1 - 0,1) = 360.000$ đồng.',
+      '*(Chú ý: KHÔNG phải giảm $20\\% + 10\\% = 30\\%$ ra $350.000$đ, mà là $500.000 \\cdot 0,8 \\cdot 0,9 = 500.000 \\cdot 0,72 = 360.000$đ!)*',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Giảm $20\\%$ rồi giảm tiếp $10\\%$ $\\implies$ cộng lại thành giảm $30\\%$.',
+      right: 'Nhân nối tiếp hai hệ số: $(1 - 0,2)(1 - 0,1) = 0,8 \\cdot 0,9 = 0,72$ (tức giảm $28\\%$).',
+    },
+    {
+      wrong: 'Nhà bạn A trả $480.000\\text{đ}$, lấy luôn $480.000 : 4.000 = 120\\text{ kWh}$ ở Bậc 3.',
+      right: 'Trừ hết trần Bậc 1 & Bậc 2 ($360.000\\text{đ}$ cho $200\\text{ kWh}$ đầu), phần dư $120.000\\text{đ}$ mới chia $4.000$ ra $30\\text{ kWh}$, tổng là $230\\text{ kWh}$.',
+    },
+    {
+      wrong: 'Gửi tiết kiệm $x$ triệu đồng nhưng phương trình lại cộng với số tiền đồng ($10.000.000$).',
+      right: 'Thống nhất một đơn vị (nên chọn **triệu đồng** hoặc **nghìn đồng** để số gọn, tránh thừa thiếu số $0$).',
+    },
+  ],
   quickQuiz: {
     title: 'Phản xạ nhanh 1-chạm: Giảm giá chồng tầng & Cước bậc thang',
     subtitle: 'Tránh bẫy cộng dồn phần trăm và bẫy đếm sai số đơn vị mỗi bậc',
@@ -35,6 +76,13 @@ export default {
         options: ['$25\\text{ km}$', '$24\\text{ km}$', '$26\\text{ km}$', '$x - 25\\text{ km}$'],
         correctIndex: 1,
         explanation: 'Từ trên $1\\text{ km}$ đến $25\\text{ km}$ có đúng $25 - 1 = 24\\text{ km}$ chịu giá mức 2 (không phải $25\\text{ km}$!) và $x - 25\\text{ km}$ chịu giá mức 3.',
+      },
+      {
+        id: 'so8-q3',
+        prompt: 'Một món hàng giá $x$ đồng được tăng giá $10\\%$ rồi giảm giá $10\\%$. Giá cuối cùng bằng bao nhiêu phần trăm giá ban đầu?',
+        options: ['$100\\%$', '$99\\%$', '$101\\%$', '$90\\%$'],
+        correctIndex: 1,
+        explanation: '$x \\cdot (1 + 0,1) \\cdot (1 - 0,1) = x \\cdot 1,1 \\cdot 0,9 = 0,99x = 99\\%$ giá ban đầu.',
       },
     ],
   },
@@ -106,6 +154,16 @@ $$\\begin{cases} x + y = 840000 \\\\ 1,4x + 1,3y = 1140000 \\end{cases} \\iff \\
 - **Nhà bạn B** trả đúng $360.000$ đồng nên đã tiêu thụ đúng **$200\\text{ kWh}$** điện.
 - **Nhà bạn A** trả $480.000$ đồng, vượt trần Bậc 2 là $480.000 - 360.000 = 120.000$ đồng, tương ứng $\\frac{120000}{4000} = 30\\text{ kWh}$ ở Bậc 3; vậy nhà bạn A đã tiêu thụ $200 + 30 = 230\\text{ kWh}$ điện.
 - **Kết luận:** Tháng 3, nhà bạn A trả $480.000$ đồng ($230\\text{ kWh}$), nhà bạn B trả $360.000$ đồng ($200\\text{ kWh}$).`,
+      whyBox: [
+        {
+          step: 'Tại sao tính số kWh từ tiền điện phải trừ mốc trần Bậc 1 & Bậc 2?',
+          reason: 'Vì $100\\text{ kWh}$ đầu tiên luôn tính giá rẻ ($1.600\\text{đ}$), $100\\text{ kWh}$ tiếp theo tính giá $2.000\\text{đ}$ (tổng cộng $360.000\\text{đ}$ cho $200\\text{ kWh}$). Chỉ số tiền **dư ra trên $360.000\\text{đ}$** mới bị tính giá cao $4.000\\text{đ/kWh}$.',
+        },
+        {
+          step: 'Mẹo bấm Casio giải hệ phương trình nhanh',
+          reason: 'Trên fx-580VN X bấm `MENU 9 -> 1 -> 2` (trên fx-880BTG bấm `HOME -> Equation -> Simul Equation -> 2 Unknowns`), nhập `1, 1, 840000` và `1.4, 1.3, 1140000` ra ngay $x = 480000, y = 360000$ trong 5 giây!',
+        },
+      ],
     },
   ],
   exercises: [
@@ -114,8 +172,27 @@ $$\\begin{cases} x + y = 840000 \\\\ 1,4x + 1,3y = 1140000 \\end{cases} \\iff \\
       title: 'Bài 1',
       source: 'Ôn thi Sở Hà Nội – Giảm giá & VAT',
       statement: `Một chiếc ti vi được cửa hàng giảm giá $10\\%$ so với giá niêm yết, sau đó khách hàng thanh toán thêm $10\\%$ thuế VAT (tính trên giá đã giảm) với tổng số tiền là $9.900.000$ đồng. Tính giá niêm yết ban đầu của chiếc ti vi.`,
-      hint: `Gọi giá niêm yết là $x$ (triệu đồng; $x > 0$). Lập phương trình $x \\cdot 0,9 \\cdot 1,1 = 9,9$. (Đừng tưởng giảm $10\\%$ rồi cộng $10\\%$ thì về nguyên giá cũ!)`,
-      answer: `$0,99x = 9,9 \\implies x = 10$ triệu đồng.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Gọi giá niêm yết là $x$ (triệu đồng; $x > 0$). Giá sau khi giảm $10\\%$ là $0,9x$.',
+        'Gợi ý 2 (Nút thắt): Thuế VAT $10\\%$ tính trên giá đã giảm nên số tiền phải trả là $(0,9x) \\cdot 1,1 = 0,99x = 9,9$.',
+      ],
+      solution: `- Gọi giá niêm yết ban đầu là $x$ (triệu đồng; $x > 0$).
+- Giá sau khi giảm $10\\%$ là $0,9x$ (triệu đồng).
+- Giá sau khi cộng thêm $10\\%$ VAT là $0,9x \\cdot 1,1 = 0,99x$ (triệu đồng).
+- Ta có phương trình $0,99x = 9,9 \\iff x = 10$ (TMĐK). Vậy giá niêm yết là $10.000.000$ đồng.`,
+    },
+    {
+      id: 'so8-bt2',
+      title: 'Bài 2',
+      source: 'Ôn thi Sở Hà Nội – Lãi suất ngân hàng',
+      statement: `Bác An gửi tiết kiệm tổng cộng $200$ triệu đồng ở hai ngân hàng A và B theo kỳ hạn $1$ năm. Lãi suất ở ngân hàng A là $5\\%/$năm, ở ngân hàng B là $6\\%/$năm. Sau $1$ năm, bác An nhận được tổng cộng $11,2$ triệu đồng tiền lãi. Hỏi bác An đã gửi bao nhiêu tiền ở mỗi ngân hàng?`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Gọi số tiền gửi ở ngân hàng A, B lần lượt là $x, y$ (triệu đồng; $0 < x, y < 200$).',
+        'Gợi ý 2 (Nút thắt): Lập hệ $\\begin{cases} x + y = 200 \\\\ 0,05x + 0,06y = 11,2 \\end{cases}$.',
+      ],
+      solution: `- Gọi số tiền gửi ở ngân hàng A và B lần lượt là $x, y$ (triệu đồng; $0 < x, y < 200$).
+- Ta có hệ: $\\begin{cases} x + y = 200 \\\\ 0,05x + 0,06y = 11,2 \\end{cases} \\iff \\begin{cases} x + y = 200 \\\\ 5x + 6y = 1120 \\end{cases} \\iff \\begin{cases} x = 80 \\\\ y = 120 \\end{cases}$ (TMĐK).
+- Vậy bác An gửi $80$ triệu đồng ở ngân hàng A và $120$ triệu đồng ở ngân hàng B.`,
     },
   ],
   mindMap: {

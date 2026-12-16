@@ -1,7 +1,7 @@
 export default {
   id: 'sh-3',
   title: 'Số dư của số chính phương & Bài toán giai thừa',
-  part: 1,
+  part: 3,
   subject: 'Số học',
   level: 'Nền tảng',
   examWeight: '1.0 – 1.5 điểm (Câu 2.1 Vòng 1 & Vòng 2)',
@@ -12,6 +12,43 @@ export default {
     title: 'Bảng số dư của số chính phương n² (mod m)',
     subtitle: 'Bấm chọn mod 3, 4, 5, 8, 25 để thấy ngay các ô số dư bị cấm',
   },
+  summary30s: {
+    targetQuestion: 'Câu 2.1 (Vòng 1 & Vòng 2 Toán Chuyên KHTN)',
+    points: '1,0 – 1,5 điểm',
+    coreIdea: 'Số chính phương chia $3, 4$ chỉ dư $0, 1$; chia $8$ chỉ dư $0, 1, 4$. Nếu $p \\mid n^2$ ($p$ nguyên tố) thì $p^2 \\mid n^2$; gặp $n!$ lớn hơn mốc thì dùng $\\pmod{25}$ hoặc $\\pmod{9}$ khóa cứng!',
+  },
+  symbolGlossary: [
+    {
+      symbol: '$n!$ (Giai thừa)',
+      meaning: 'Tích các số nguyên dương từ $1$ đến $n$: $n! = 1 \\cdot 2 \\cdot 3 \\cdots n$.',
+      tinyExample: '$4! = 1 \\cdot 2 \\cdot 3 \\cdot 4 = 24$; từ $5!$ trở đi luôn tận cùng bằng $0$ (chia hết $10$).',
+    },
+    {
+      symbol: '$p \\mid n^2 \\implies p^2 \\mid n^2$',
+      meaning: 'Nếu một số nguyên tố $p$ chia hết $n^2$ thì $p$ phải chia hết $n$, kéo theo $p^2$ cũng phải chia hết $n^2$ (bậc của $p$ trong số chính phương luôn **chẵn**).',
+      tinyExample: '$5 \\mid m^2 \\implies 25 \\mid m^2$. Nếu $m^2$ chia $25$ dư $5$ thì VÔ LÝ ngay!',
+    },
+  ],
+  labPrompt: 'Chọn $m = 8$ trên bảng số dư chính phương để thấy $x^2 + y^2 \\pmod 8$ chỉ nhận tối đa $\\{0, 1, 2, 4, 5\\}$, hoàn toàn loại trừ được $3, 6, 7$.',
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1 — Chứng minh vô nghiệm bằng mod 4)',
+    statement: 'Chứng minh rằng tổng bình phương của hai số lẻ bất kỳ không bao giờ là một số chính phương.',
+    steps: [
+      'Bước 1: Mọi số lẻ chia $4$ dư $1$ hoặc $3$, bình phương lên đều $\\equiv 1 \\pmod{4}$.',
+      'Bước 2: Tổng bình phương của $2$ số lẻ là $a^2 + b^2 \\equiv 1 + 1 = 2 \\pmod{4}$.',
+      'Bước 3: Mà một số chính phương chia $4$ chỉ có thể dư $0$ hoặc $1$, không thể dư $2$. Vậy $a^2 + b^2$ không thể là số chính phương.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Gặp $n! + 505 = m^2$ chỉ thử $n = 1, 2, 3, 4$ rồi vội xét $\\pmod{10}$.',
+      right: 'Vì $505 \\equiv 5 \\pmod{25}$, phải xét đến tận $n = 9$ (chưa có $10 = 2 \\cdot 5$), từ $n \\ge 10$ mới có $n! \\vdots 25$ để chốt $m^2 \\equiv 5 \\pmod{25}$ vô lý!',
+    },
+    {
+      wrong: 'Nhầm $a^2 \\equiv 2 \\pmod{3}$ hoặc $a^2 \\equiv 3 \\pmod{4}$ có thể xảy ra.',
+      right: 'Nhớ bảng cứng: $a^2 \\pmod 3 \\in \\{0, 1\\}$; $a^2 \\pmod 4 \\in \\{0, 1\\}$; $a^2 \\pmod 8 \\in \\{0, 1, 4\\}$.',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -61,6 +98,12 @@ $$n! + 505 = m^2$$`,
 - **Xét $n \\ge 10$:** Khi đó $n!$ chứa thừa số $5$ và $10$ nên $n! \\vdots 25$. Mặt khác $505 = 25 \\cdot 20 + 5 \\equiv 5 \\pmod{25}$.
   Suy ra $m^2 = n! + 505 \\equiv 5 \\pmod{25}$, tức là $m^2 \\vdots 5$ nhưng $m^2 \\not\\vdots 25$ — vô lý vì số chính phương chia hết cho số nguyên tố $5$ thì phải chia hết cho $5^2 = 25$.
 - Vậy các cặp số nguyên dương $(m, n)$ thỏa mãn là $(23; 4),\\, (25; 5),\\, (35; 6)$.`,
+      whyBox: [
+        {
+          step: 'Tại sao phải thử tận $n = 9$ mới dùng $\\pmod{25}$?',
+          reason: 'Vì $505 = 5 \\cdot 101$ chia hết cho $5$ nhưng **không** chia hết cho $25$. Muốn $n! \\vdots 25$ thì $n!$ cần có ít nhất $2$ thừa số chia hết cho $5$ (tức $5$ và $10$), nên phải từ $n = 10$ trở đi mới khóa được $n! + 505 \\equiv 5 \\pmod{25}$!',
+        },
+      ],
     },
     {
       id: 'sh3-ex2',
@@ -75,17 +118,82 @@ $$p^2 + 2^p = q$$`,
   - $p$ lẻ và $2 \\equiv -1 \\pmod{3} \\implies 2^p \\equiv (-1)^p = -1 \\equiv 2 \\pmod{3}$.
   Suy ra $q = p^2 + 2^p \\equiv 1 + 2 \\equiv 0 \\pmod{3}$, mà $q$ nguyên tố nên $q = 3$. Nhưng với $p > 3$ thì $p^2 + 2^p > 17 > 3$, vô lý!
 - Vậy cặp số nguyên tố duy nhất là $(p, q) = (3, 17)$.`,
+      whyBox: [
+        {
+          step: 'Tại sao bài $p^2 + 2^p = q$ lại chọn xét $\\pmod{3}$?',
+          reason: 'Vì $2 \\equiv -1 \\pmod{3}$ nên $2^p$ dễ tính theo tính chẵn lẻ của $p$, đồng thời $p^2 \\equiv 1 \\pmod{3}$ với mọi $p \\neq 3$. Cộng lại ra $1 + 2 = 3 \\equiv 0 \\pmod{3}$, ép $q = 3$ gây mâu thuẫn ngay!',
+        },
+      ],
     },
   ],
+  quickQuiz: {
+    title: 'Phản xạ nhanh 1-chạm: Số dư chính phương & Giai thừa',
+    subtitle: 'Kiểm tra bảng số dư mod 3, 4, 5, 8 và bậc ước nguyên tố',
+    questions: [
+      {
+        id: 'sh3-q1',
+        prompt: 'Một số chính phương $n^2$ khi chia cho $8$ chỉ có thể nhận tập số dư nào?',
+        options: ['$\\{0; 1; 2; 4\\}$', '$\\{0; 1; 4\\}$', '$\\{0; 1; 3; 4\\}$', '$\\{0; 1\\}$'],
+        correctIndex: 1,
+        explanation: 'Thử $n \\pmod 8 \\in \\{0, \\pm 1, \\pm 2, \\pm 3, 4\\}$ bình phương lên chỉ ra $\\{0; 1; 4\\}$.',
+      },
+      {
+        id: 'sh3-q2',
+        prompt: 'Từ $n \\ge 5$, chữ số tận cùng của $n! + 3$ bằng bao nhiêu và kết luận gì về tính chính phương?',
+        options: [
+          'Tận cùng là $3$, không phải số chính phương',
+          'Tận cùng là $8$, là số chính phương',
+          'Tận cùng là $5$, chia hết cho $5$',
+          'Không xác định được',
+        ],
+        correctIndex: 0,
+        explanation: 'Từ $n \\ge 5$, $n!$ có chứa $2 \\cdot 5 = 10$ nên tận cùng là $0 \\implies n! + 3$ tận cùng là $3$, mà số chính phương không bao giờ tận cùng là $2, 3, 7, 8$.',
+      },
+      {
+        id: 'sh3-q3',
+        prompt: 'Cho $p$ là số nguyên tố và $m^2 \\equiv p \\pmod{p^2}$. Khẳng định nào đúng?',
+        options: [
+          'Luôn có nghiệm $m$',
+          'Vô nghiệm nguyên, vì $p \\mid m^2 \\implies p^2 \\mid m^2$',
+          'Chỉ có nghiệm khi $p = 2$',
+          'Chỉ có nghiệm khi $p = 3$',
+        ],
+        correctIndex: 1,
+        explanation: 'Nếu $m^2$ chia hết cho số nguyên tố $p$ thì bắt buộc $m^2$ phải chia hết cho $p^2$, không thể dư $p$ khi chia cho $p^2$.',
+      },
+    ],
+  },
   exercises: [
     {
       id: 'sh3-bt1',
-      title: 'Bài 1',
+      title: 'Bài 1 (Mod 8)',
       source: 'Luyện tập số dư chính phương mod 8',
       statement: `Chứng minh rằng phương trình sau không có nghiệm nguyên:
 $$x^2 + y^2 - 8z = 6$$`,
-      hint: `Với mọi $n \\in \\mathbb{Z}$, $n^2 \\pmod{8} \\in \\{0, 1, 4\\}$. Liệt kê mọi tổng có thể của $x^2 + y^2 \\pmod{8}$ rồi so sánh với $6$.`,
-      answer: `$x^2 + y^2 \\pmod{8} \\in \\{0, 1, 2, 4, 5\\}$, không thể bằng $6$, nên phương trình vô nghiệm nguyên.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Viết lại phương trình dưới dạng $x^2 + y^2 = 8z + 6 \\equiv 6 \\pmod{8}$.',
+        'Gợi ý 2 (Nút thắt): Với mọi $n \\in \\mathbb{Z}$, $n^2 \\pmod{8} \\in \\{0; 1; 4\\}$. Liệt kê mọi tổng có thể của hai phần tử trong tập $\\{0; 1; 4\\}$ theo $\\pmod{8}$.',
+      ],
+      solution: `- Ta có $x^2 + y^2 = 8z + 6 \\equiv 6 \\pmod{8}$.
+- Mặt khác, với mọi số nguyên $n$, $n^2 \\pmod{8} \\in \\{0; 1; 4\\}$.
+- Khi đó $x^2 + y^2 \\pmod{8}$ chỉ có thể nhận các giá trị: $0+0=0,\\; 0+1=1,\\; 0+4=4,\\; 1+1=2,\\; 1+4=5,\\; 4+4=8 \\equiv 0$.
+- Tập giá trị có thể là $\\{0; 1; 2; 4; 5\\}$, không chứa $6$. Vậy phương trình vô nghiệm nguyên.`,
+    },
+    {
+      id: 'sh3-bt2',
+      title: 'Bài 2 (Giai thừa)',
+      source: 'Ôn thi Số học KHTN',
+      statement: `Tìm tất cả các số nguyên dương $n$ sao cho $1! + 2! + 3! + \\dots + n!$ là một số chính phương.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Thử trực tiếp $n = 1, 2, 3, 4$.',
+        'Gợi ý 2 (Nút thắt): Với $n \\ge 5$, mọi số hạng từ $5!$ trở đi đều tận cùng là $0$ (chia hết $10$), nên chữ số tận cùng của tổng bằng tận cùng của $1!+2!+3!+4! = 33$.',
+      ],
+      solution: `- Thử $n = 1 \\implies 1 = 1^2$ (nhận).
+- $n = 2 \\implies 1 + 2 = 3$ (loại).
+- $n = 3 \\implies 1 + 2 + 6 = 9 = 3^2$ (nhận).
+- $n = 4 \\implies 9 + 24 = 33$ (loại).
+- Với $n \\ge 5$: $5!, 6!, \\dots, n!$ đều chia hết cho $10$, nên tổng $1! + 2! + \\dots + n! \\equiv 33 \\equiv 3 \\pmod{10}$ (tận cùng là $3$, không thể là số chính phương).
+- Vậy $n \\in \\{1; 3\\}$.`,
     },
   ],
   mindMap: {

@@ -1,7 +1,7 @@
 export default {
   id: 'so-14',
   title: 'Tứ giác nội tiếp, Đẳng thức tích & Kẻ đường kính phụ (Mô hình HN 2025)',
-  part: 2,
+  part: 1,
   subject: 'Toán Sở HN',
   level: 'Nâng cao',
   examWeight: '3.0 điểm (Câu IV.2 Đề Sở Hà Nội 2025)',
@@ -13,6 +13,56 @@ export default {
     subtitle: 'Bật/tắt từng lớp dựng hình cho Ý a (EDBK), Ý b (đường kính phụ AP) và Ý c (SI ⊥ HK)',
     caption: 'Quan sát rõ cầu nối từ Ý b sang Ý c: ΔABS ~ ΔAEC và EA phân giác ∠CEK giúp dựng ΔEHK ~ ΔBSI (c.g.c)!',
   },
+  summary30s: {
+    targetQuestion: 'Câu IV.2 (Hình học phẳng Sở GD&ĐT Hà Nội 2025)',
+    points: '3,0 điểm',
+    coreIdea: 'Ý a chứng minh 4 điểm cách đều trung điểm cạnh huyền (chuẩn GDPT 2018); Ý b kẻ đường kính phụ $AP$ để tạo góc vuông $90^\\circ$; Ý c nối kết quả Ý b sang đồng dạng c.g.c.',
+  },
+  symbolGlossary: [
+    {
+      symbol: '4 điểm cùng thuộc đường tròn đường kính $EB$',
+      meaning: 'Theo GDPT 2018, thay vì nói "hai đỉnh kề cùng nhìn $EB$ dưới góc $90^\\circ$", ta chỉ ra $D, K$ cùng thuộc đường tròn đường kính $EB$ (cùng cách đều trung điểm $M$ của $EB$ một khoảng $\\frac{EB}{2}$).',
+      tinyExample: '$\\triangle EDB$ vuông tại $D$ có trung tuyến $MD = \\frac{EB}{2}$; $\\triangle EKB$ vuông tại $K$ có $MK = \\frac{EB}{2} \\implies ME=MB=MD=MK$.',
+    },
+    {
+      symbol: 'Đường kính phụ $AP$',
+      meaning: 'Kẻ đường kính đi qua đỉnh $A$ và tâm $O$ để tạo ngay góc nội tiếp chắn nửa đường tròn $\\widehat{ACP} = 90^\\circ$ và chuyển góc $\\widehat{APC} = \\widehat{ABC}$.',
+      tinyExample: 'Thấy $S \\in AO$ và cần chứng minh $AB \\cdot AC = AE \\cdot AS$ $\\implies$ nối dài $AO$ thành đường kính $AP$!',
+    },
+  ],
+  labPrompt: 'Bật/tắt từng lớp dựng hình trên sơ đồ Đề Hà Nội 2025 để thấy đường kính phụ $AP$ (màu cam) mở khóa cặp tam giác đồng dạng ở Ý b.',
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1 — Chứng minh 4 điểm đồng viên chuẩn GDPT 2018)',
+    statement: 'Cho $\\triangle ABC$ nhọn có hai đường cao $BD$ và $CE$ cắt nhau tại $H$. Chứng minh 4 điểm $B, E, D, C$ cùng thuộc một đường tròn theo đúng chuẩn GDPT 2018.',
+    steps: [
+      'Bước 1: Gọi $M$ là trung điểm của đoạn thẳng $BC$.',
+      'Bước 2: Vì $CE \\perp AB$ nên $\\triangle BEC$ vuông tại $E$, có $EM$ là đường trung tuyến ứng với cạnh huyền $BC \\implies ME = MB = MC = \\frac{BC}{2}$.',
+      'Bước 3: Tương tự, $\\triangle BDC$ vuông tại $D$ có $MD = MB = MC = \\frac{BC}{2}$. Vậy $MB = MC = MD = ME \\implies 4$ điểm $B, E, D, C$ cùng thuộc đường tròn tâm $M$ đường kính $BC$.',
+    ],
+  },
+  drawingRules: [
+    'Đề cho $AB < AC$: vẽ $AB$ ngắn rõ hơn $AC$ (tỉ lệ khoảng $2 : 3$), tránh vẽ tam giác cân hoặc $\\widehat{A} = 60^\\circ, 90^\\circ$ gây ảo giác bằng nhau.',
+    'Vẽ đường tròn $(O)$ bằng compa trước, lấy $A, B, C$ trên đường tròn sao cho tâm $O$ nằm hẳn bên trong $\\triangle ABC$ (tam giác nhọn).',
+    'Mọi đường phụ kẻ thêm (như đường kính $AP$, đường cao $BF$) vẽ bằng nét đứt để không rối hình gốc.',
+  ],
+  mustProveBox: [
+    '**Chuẩn GDPT 2018 (Bẫy 1 — Tứ giác nội tiếp):** KHÔNG viết *"hai đỉnh kề $D, K$ cùng nhìn cạnh $EB$ dưới góc $90^\\circ$"* (bỏ cung chứa góc). Hãy chỉ ra $D, K$ cùng thuộc đường tròn đường kính $EB$ (hoặc gọi trung điểm chứng minh $4$ đoạn bằng nhau).',
+    '**Chuẩn GDPT 2018 (Bẫy 2 — Góc tiếp tuyến và dây cung):** Khi dùng góc tạo bởi tia tiếp tuyến $Ax$ và dây $AB$ bằng góc nội tiếp $\\widehat{ACB}$, phải giải thích gọn 1–2 dòng qua góc ở tâm $\\widehat{AOB} = 2\\widehat{ACB}$ và $\\widehat{xAB} = 90^\\circ - \\widehat{OAB} = \\frac{1}{2}\\widehat{AOB}$.',
+  ],
+  mistakeCompare: [
+    {
+      wrong: 'Viết *"Tứ giác $EDBK$ nội tiếp vì có 2 đỉnh kề $D, K$ cùng nhìn cạnh $EB$ dưới góc $90^\\circ$"* (kiểu cũ trước 2018).',
+      right: 'Gọi $M$ là trung điểm $EB$ (hoặc nêu trực tiếp): $\\widehat{EDB} = \\widehat{EKB} = 90^\\circ \\implies D, K$ thuộc đường tròn đường kính $EB$.',
+    },
+    {
+      wrong: 'Dùng ngay góc tiếp tuyến–dây cung $\\widehat{xAB} = \\widehat{ACB}$ mà không giải thích.',
+      right: 'Chứng minh nhanh 2 dòng: $\\widehat{xAB} = 90^\\circ - \\widehat{OAB} = \\frac{180^\\circ - \\widehat{AOB}}{2} \\dots$ hoặc qua góc ở tâm $\\widehat{AOB} = 2\\widehat{ACB}$.',
+    },
+    {
+      wrong: 'Viết sai thứ tự đỉnh đồng dạng: $\\triangle ABS \\sim \\triangle ACE$ (lệch góc tương ứng).',
+      right: 'Đối chiếu đúng đỉnh: $\\widehat{A_1} = \\widehat{A_2}$, $\\widehat{B} = \\widehat{E} \\implies \\triangle ABS \\sim \\triangle AEC$.',
+    },
+  ],
   quickQuiz: {
     title: 'Phản xạ nhanh 1-chạm: Tứ giác nội tiếp & Suy ngược hình học',
     subtitle: 'Kiểm tra 4 dấu hiệu đồng viên chuẩn GDPT 2018 và mẹo kẻ đường kính phụ',
@@ -40,6 +90,18 @@ export default {
         ],
         correctIndex: 1,
         explanation: 'Kẻ đường kính $AP$ của $(O)$ tạo $\\widehat{ACP} = 90^\\circ$, lập tức cho $\\widehat{CAS} = 90^\\circ - \\widehat{APC} = 90^\\circ - \\widehat{ABC} = \\widehat{BAE}$, mở thẳng cặp đồng dạng $\\triangle ABS \\sim \\triangle AEC$!',
+      },
+      {
+        id: 'so14-q3',
+        prompt: 'Trong chương trình GDPT 2018, khi chứng minh $4$ điểm $A, B, C, D$ cùng thuộc một đường tròn từ $\\widehat{ABC} = \\widehat{ADC} = 90^\\circ$, ta KHÔNG nên viết lý do nào sau đây?',
+        options: [
+          'Bốn điểm cùng cách đều trung điểm $M$ của $AC$',
+          'Hai điểm $B, D$ cùng thuộc đường tròn đường kính $AC$',
+          'Hai đỉnh kề $B, D$ cùng nhìn cạnh $AC$ dưới góc $90^\\circ$ (cung chứa góc)',
+          'Tổng hai góc đối $\\widehat{ABC} + \\widehat{ADC} = 180^\\circ$',
+        ],
+        correctIndex: 2,
+        explanation: 'Cung chứa góc đã được giảm tải ở GDPT 2018; hãy dùng đường tròn đường kính cạnh huyền chung hoặc tổng hai góc đối bằng $180^\\circ$.',
       },
     ],
   },
@@ -85,6 +147,36 @@ a) Chứng minh bốn điểm $E, D, B, K$ cùng thuộc một đường tròn.
 b) Đường thẳng $AO$ cắt đường thẳng $BC$ tại điểm $S$. Chứng minh $EA$ là tia phân giác của góc $CEK$ và $AB \\cdot AC = AE \\cdot AS$.
 c) Gọi $H$ là trực tâm của tam giác $ABC$ và $I$ là trung điểm của đoạn thẳng $AB$. Chứng minh đường thẳng $SI$ vuông góc với đường thẳng $HK$.`,
       hint: `Ý a: hai tam giác vuông chung cạnh huyền $EB$. Ý b: chứng minh $\\widehat{KEA} = \\widehat{ABC} = \\widehat{CEA}$, rồi kẻ đường kính $AP$ của $(O)$ chứng minh $\\triangle ABS \\sim \\triangle AEC$ (g.g). Ý c: chứng minh $D$ là trung điểm $HE$ ($EH = 2ED$), kết hợp $\\triangle EDC \\sim \\triangle EKA$ và ý b suy ra $\\triangle EHK \\sim \\triangle BSI$ (c.g.c), rồi cộng hai góc nhọn bằng $90^\\circ$.`,
+      parts: [
+        {
+          label: 'Ý a) Chứng minh 4 điểm $E, D, B, K$ cùng thuộc một đường tròn',
+          statement: 'Chứng minh $4$ điểm $E, D, B, K$ cùng thuộc đường tròn đường kính $EB$.',
+          solution: `- Vì $AD \\perp BC$ tại $D$ nên $\\widehat{EDB} = 90^\\circ \\implies D$ thuộc đường tròn đường kính $EB$.
+- Vì $EK \\perp AB$ tại $K$ nên $\\widehat{EKB} = 90^\\circ \\implies K$ thuộc đường tròn đường kính $EB$.
+- Vậy $4$ điểm $E, D, B, K$ cùng thuộc đường tròn đường kính $EB$.`,
+        },
+        {
+          label: 'Ý b) Chứng minh $EA$ là phân giác $\\widehat{CEK}$ và $AB \\cdot AC = AE \\cdot AS$',
+          statement: 'Chứng minh $EA$ là tia phân giác góc $CEK$ và $AB \\cdot AC = AE \\cdot AS$.',
+          solution: `- Ta có $\\widehat{KEA} = 90^\\circ - \\widehat{BAD} = \\widehat{ABC} = \\widehat{CEA}$ (cùng chắn cung $AC$), nên $EA$ là phân giác $\\widehat{CEK}$.
+- Kẻ đường kính $AP$ của $(O)$, chứng minh $\\triangle ABS \\sim \\triangle AEC$ (g.g) $\\implies AB \\cdot AC = AE \\cdot AS$.`,
+        },
+        {
+          label: 'Ý c) Chứng minh $SI \\perp HK$',
+          statement: 'Gọi $H$ là trực tâm $\\triangle ABC$, $I$ là trung điểm $AB$. Chứng minh $SI \\perp HK$.',
+          solution: `- Chứng minh $D$ là trung điểm $HE \\implies EH = 2ED$. Kết hợp $\\triangle EDC \\sim \\triangle EKA$ và $\\triangle ABS \\sim \\triangle AEC$ suy ra $\\triangle EHK \\sim \\triangle BSI$ (c.g.c), từ đó cộng hai góc nhọn trong $\\triangle GNS$ bằng $90^\\circ$.`,
+        },
+      ],
+      whyBox: [
+        {
+          step: 'Ý b: Tại sao lại nghĩ ra kẻ đường kính phụ $AP$?',
+          reason: 'Vì đề cho $S$ là giao của $AO$ với $BC$. Tia $AO$ đi qua tâm $O$ của đường tròn ngoại tiếp, nên nối dài thành đường kính $AP$ lập tức tạo góc vuông $\\widehat{ACP} = 90^\\circ$ để chuyển góc sang $\\triangle ABS$!',
+        },
+        {
+          step: 'Ý c: Tại sao dùng trung điểm $I$ của $AB$ và trung điểm $D$ của $HE$?',
+          reason: 'Thấy $I$ là trung điểm $AB$ ($AB = 2BI$), ta nhớ ngay tính chất kinh điển: **chân đường cao $D$ là trung điểm của $HE$** ($EH = 2ED$). Tỉ số gấp đôi $2 : 2$ triệt tiêu vừa khít để tạo cặp đồng dạng c.g.c $\\triangle EHK \\sim \\triangle BSI$!',
+        },
+      ],
       solution: `**a) Chứng minh bốn điểm $E, D, B, K$ cùng thuộc một đường tròn:**
 - Vì $AD$ là đường cao của $\\triangle ABC$ và $E \\in AD$ nên $ED \\perp BC$ tại $D \\implies \\widehat{EDB} = 90^\\circ$, suy ra $D$ thuộc đường tròn đường kính $EB$.
 - Vì $EK \\perp AB$ tại $K$ nên $\\widehat{EKB} = 90^\\circ$, suy ra $K$ thuộc đường tròn đường kính $EB$.
@@ -120,11 +212,30 @@ $$\\frac{EH}{EK} = \\frac{2ED}{EK} = \\frac{2BS}{AB} = \\frac{BS}{BI}.$$
   exercises: [
     {
       id: 'so14-bt1',
-      title: 'Bài 1',
-      source: 'Luyện mô hình đường kính phụ & đẳng thức tích',
+      title: 'Bài 1 (Đường kính phụ & Đẳng thức tích)',
+      source: 'Ôn thi Sở Hà Nội GDPT 2018',
       statement: `Cho $\\triangle ABC$ nhọn nội tiếp đường tròn $(O)$ đường kính $AP$. Kẻ đường cao $AD$ của $\\triangle ABC$. Chứng minh $AB \\cdot AC = AD \\cdot 2R$ (với $R$ là bán kính đường tròn $(O)$).`,
-      hint: `Xét $\\triangle ABD$ và $\\triangle APC$ có $\\widehat{ADB} = \\widehat{ACP} = 90^\\circ$ và $\\widehat{ABD} = \\widehat{APC}$ (cùng chắn cung $AC$).`,
-      answer: `$\\triangle ABD \\sim \\triangle APC$ (g.g) $\\implies \\frac{AB}{AP} = \\frac{AD}{AC} \\implies AB \\cdot AC = AD \\cdot AP = AD \\cdot 2R$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Muốn có $AB \\cdot AC = AD \\cdot AP$, ta ghép thành tỉ lệ $\\frac{AB}{AP} = \\frac{AD}{AC}$ và tìm cặp tam giác đồng dạng.',
+        'Gợi ý 2 (Nút thắt): Xét $\\triangle ABD$ và $\\triangle APC$ có $\\widehat{ADB} = \\widehat{ACP} = 90^\\circ$ (góc nội tiếp chắn nửa đường tròn) và $\\widehat{ABD} = \\widehat{APC}$ (cùng chắn cung $AC$).',
+      ],
+      solution: `- Vì $AP$ là đường kính của $(O)$ nên $\\widehat{ACP} = 90^\\circ$ (góc nội tiếp chắn nửa đường tròn).
+- Xét $\\triangle ABD$ và $\\triangle APC$ có: $\\widehat{ADB} = \\widehat{ACP} = 90^\\circ$ và $\\widehat{ABD} = \\widehat{APC}$ (hai góc nội tiếp cùng chắn cung $AC$).
+- Suy ra $\\triangle ABD \\sim \\triangle APC$ (g.g) $\\implies \\frac{AB}{AP} = \\frac{AD}{AC} \\implies AB \\cdot AC = AD \\cdot AP = AD \\cdot 2R$.`,
+    },
+    {
+      id: 'so14-bt2',
+      title: 'Bài 2 (Góc tiếp tuyến – dây cung chuẩn GDPT 2018)',
+      source: 'Ôn thi Sở Hà Nội GDPT 2018',
+      statement: `Từ điểm $M$ nằm ngoài đường tròn $(O)$, kẻ tiếp tuyến $MA$ ($A$ là tiếp điểm) và cát tuyến $MBC$ không đi qua tâm ($B$ nằm giữa $M$ và $C$). Chứng minh $MA^2 = MB \\cdot MC$ (giải thích rõ góc $\\widehat{MAB} = \\widehat{ACB}$ theo GDPT 2018).`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Chứng minh $\\triangle MAB \\sim \\triangle MCA$ (g.g) có chung góc $\\widehat{AMC}$.',
+        'Gợi ý 2 (Nút thắt): Giải thích $\\widehat{MAB} = \\widehat{ACB}$ qua góc ở tâm $\\widehat{AOB}$: $\\widehat{MAB} = 90^\\circ - \\widehat{OAB} = \\frac{1}{2}\\widehat{AOB} = \\widehat{ACB}$.',
+      ],
+      solution: `- Vì $MA$ là tiếp tuyến của $(O)$ tại $A$ nên $OA \\perp MA \\implies \\widehat{OAM} = 90^\\circ$.
+- Trong $\\triangle OAB$ cân tại $O$ ($OA = OB$), $\\widehat{OAB} = \\frac{180^\\circ - \\widehat{AOB}}{2} = 90^\\circ - \\frac{1}{2}\\widehat{AOB}$.
+- Suy ra $\\widehat{MAB} = 90^\\circ - \\widehat{OAB} = \\frac{1}{2}\\widehat{AOB} = \\widehat{ACB}$ (góc nội tiếp bằng nửa góc ở tâm cùng chắn cung $AB$).
+- Xét $\\triangle MAB$ và $\\triangle MCA$ có $\\widehat{AMC}$ chung và $\\widehat{MAB} = \\widehat{MCA}$, suy ra $\\triangle MAB \\sim \\triangle MCA$ (g.g) $\\implies MA^2 = MB \\cdot MC$.`,
     },
   ],
   mindMap: {

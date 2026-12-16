@@ -1,7 +1,41 @@
 import { useMemo, useState } from 'react';
-import { BookOpenCheck, Filter, Search, Sparkles, X } from 'lucide-react';
+import { BookOpenCheck, Calculator, ChevronDown, ChevronUp, Filter, Search, ShieldAlert, Sparkles, X } from 'lucide-react';
 import { CHEAT_SHEET_TABS } from '../data/cheatSheets';
+import { KHTN_EIGHT_LEMMAS } from '../data/mockExamsStrategy';
 import MathMarkdown from '../components/MathMarkdown';
+
+const CASIO_COMPARE_ROWS = [
+  {
+    feature: 'Giải Phương trình / Hệ PT (Eqn)',
+    fx580: '`MENU` → `9` (Equation) → `1` (HPT) / `2` (PT bậc 2–4)',
+    fx880: '`HOME` → `Equation` → `Simul Equation` / `Polynomial`',
+  },
+  {
+    feature: 'Lập bảng giá trị `TABLE` f(x) soi điểm rơi',
+    fx580: '`MENU` → `8` (Table) → nhập `f(x)`, chọn `Start / End / Step`',
+    fx880: '`HOME` → `Table` → `Define f(x)` → `Table Range`',
+  },
+  {
+    feature: 'Thử nghiệm `CALC` / Dò nghiệm `SOLVE`',
+    fx580: 'Nhập biểu thức → bấm `CALC` (thử số) hoặc `SHIFT` + `CALC` (`SOLVE`)',
+    fx880: 'Dùng phím `TOOLS` hoặc `SOLVE` trong màn hình `Calculate`',
+  },
+  {
+    feature: 'Phân tích thừa số nguyên tố (`FACT`)',
+    fx580: 'Nhập số → `=` → `SHIFT` + `° ′ ″` (`FACT`)',
+    fx880: 'Nhập số → `EXE` → `FORMAT` → `Prime Factor`',
+  },
+  {
+    feature: 'Kiểm tra phép chia có dư (`÷R`)',
+    fx580: 'Nhập `a` → `ALPHA` + `÷` (`÷R`) → nhập `b` → `=`',
+    fx880: '`CATALOG` → `Numeric Calc` → `Remainder` (hoặc `÷R`)',
+  },
+  {
+    feature: 'Thống kê ghép nhóm (Trung bình, Tần số)',
+    fx580: '`MENU` → `6` (Statistics) → `1` (1-Variable) → bật `Frequency`',
+    fx880: '`HOME` → `Statistics` → `1-Variable` → `TOOLS` → `Frequency On`',
+  },
+];
 
 const ACCENT_STYLES = {
   sky: {
@@ -31,6 +65,7 @@ const ACCENT_STYLES = {
 export default function CheatSheetHub() {
   const [activeTabId, setActiveTabId] = useState('all');
   const [query, setQuery] = useState('');
+  const [openLemmas, setOpenLemmas] = useState({});
 
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -263,6 +298,121 @@ export default function CheatSheetHub() {
           );
         })
       )}
+
+      {/* 8 Bổ đề ngoài SGK kèm chứng minh mẫu 4-6 dòng */}
+      <section className="card-hub p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-[#D97706] flex items-center justify-center">
+              <ShieldAlert className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                Danh mục 8 Bổ đề ngoài SGK (Kèm chứng minh mẫu 4–6 dòng)
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Bắt buộc chứng minh phụ lại khi đi thi Chuyên KHTN để không bị trừ điểm oan.
+              </p>
+            </div>
+          </div>
+          <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-[#D97706] border border-amber-200 dark:border-amber-800">
+            8 bổ đề chuẩn
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {KHTN_EIGHT_LEMMAS.map((lemma) => {
+            const isOpen = Boolean(openLemmas[lemma.id]);
+            return (
+              <div
+                key={lemma.id}
+                className="rounded-xl border border-slate-200 dark:border-[#1E322C] bg-[#F6F7F4]/70 dark:bg-[#0B1311] p-4 space-y-2.5"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <span className="font-mono text-[11px] font-bold text-[#065F46] dark:text-emerald-300">
+                      {lemma.tag}
+                    </span>
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-0.5">
+                      {lemma.title}
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpenLemmas((prev) => ({ ...prev, [lemma.id]: !prev[lemma.id] }))
+                    }
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-[#111C19] border border-slate-200 dark:border-[#1E322C] text-[11px] font-bold text-[#065F46] dark:text-emerald-300 cursor-pointer shrink-0"
+                  >
+                    {isOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                    <span>{isOpen ? 'Ẩn CM' : 'Xem CM mẫu'}</span>
+                  </button>
+                </div>
+                <div className="text-xs text-slate-700 dark:text-slate-300">
+                  <MathMarkdown content={lemma.statement} />
+                </div>
+                {isOpen && (
+                  <div className="rounded-lg bg-white dark:bg-[#111C19] border border-emerald-200 dark:border-emerald-800/70 p-3 text-xs text-slate-800 dark:text-slate-200">
+                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#065F46] dark:text-emerald-300 mb-1">
+                      Chứng minh mẫu phòng thi
+                    </div>
+                    <MathMarkdown content={lemma.proof} />
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Bảng đối chiếu Casio fx-580VN X <-> fx-880BTG */}
+      <section className="card-hub overflow-hidden border-t-4 border-t-[#6D28D9]">
+        <div className="px-5 py-4 border-b border-slate-200 dark:border-[#1E322C] flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <Calculator className="w-5 h-5 text-[#6D28D9] dark:text-violet-400" />
+            <div>
+              <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                Bảng đối chiếu Casio fx-580VN X ↔ fx-880BTG
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Tra cứu nhanh phím bấm kiểm chứng nghiệm, chia dư, phân tích thừa số và bảng giá trị.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="bg-[#F6F7F4] dark:bg-[#0B1311] border-b border-slate-200 dark:border-[#1E322C]">
+                <th className="px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                  Tác vụ phòng thi
+                </th>
+                <th className="px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-sky-300">
+                  Casio fx-580VN X
+                </th>
+                <th className="px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-[#6D28D9] dark:text-violet-300">
+                  Casio fx-880BTG
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200/80 dark:divide-[#1E322C]">
+              {CASIO_COMPARE_ROWS.map((row, idx) => (
+                <tr key={idx} className="hover:bg-[#F6F7F4]/60 dark:hover:bg-[#0B1311]/50">
+                  <td className="px-4 py-3 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">
+                    {row.feature}
+                  </td>
+                  <td className="px-4 py-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                    <MathMarkdown content={row.fx580} />
+                  </td>
+                  <td className="px-4 py-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                    <MathMarkdown content={row.fx880} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   );
 }

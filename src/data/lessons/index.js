@@ -9,7 +9,8 @@ import sh5 from './sh-5';
 import sh6 from './sh-6';
 import sh7 from './sh-7';
 import sh8 from './sh-8';
-import sh9 from './sh-9';
+import sh9a from './sh-9a';
+import sh9b from './sh-9b';
 import ds1 from './ds-1';
 import ds2 from './ds-2';
 import ds3 from './ds-3';
@@ -17,7 +18,8 @@ import ds4 from './ds-4';
 import ds5 from './ds-5';
 import ds6 from './ds-6';
 import ds7 from './ds-7';
-import ds8 from './ds-8';
+import ds8a from './ds-8a';
+import ds8b from './ds-8b';
 import ds9 from './ds-9';
 import ds10 from './ds-10';
 import ds11 from './ds-11';
@@ -33,7 +35,8 @@ import hh7 from './hh-7';
 import hh8 from './hh-8';
 import hh9 from './hh-9';
 import hh10 from './hh-10';
-import hh11 from './hh-11';
+import hh11a from './hh-11a';
+import hh11b from './hh-11b';
 import th1 from './th-1';
 import th2 from './th-2';
 import th3 from './th-3';
@@ -60,7 +63,8 @@ import so15 from './so-15';
 import so16 from './so-16';
 import so17 from './so-17';
 import so18 from './so-18';
-import so19 from './so-19';
+import so19a from './so-19a';
+import so19b from './so-19b';
 import so20 from './so-20';
 import van1 from './van-1';
 import van2 from './van-2';
@@ -91,7 +95,6 @@ const READY_LESSONS = {
   'sh-6': sh6,
   'sh-7': sh7,
   'sh-8': sh8,
-  'sh-9': sh9,
   'ds-1': ds1,
   'ds-2': ds2,
   'ds-3': ds3,
@@ -99,7 +102,6 @@ const READY_LESSONS = {
   'ds-5': ds5,
   'ds-6': ds6,
   'ds-7': ds7,
-  'ds-8': ds8,
   'ds-9': ds9,
   'ds-10': ds10,
   'ds-11': ds11,
@@ -115,7 +117,6 @@ const READY_LESSONS = {
   'hh-8': hh8,
   'hh-9': hh9,
   'hh-10': hh10,
-  'hh-11': hh11,
   'th-1': th1,
   'th-2': th2,
   'th-3': th3,
@@ -142,7 +143,14 @@ const READY_LESSONS = {
   'so-16': so16,
   'so-17': so17,
   'so-18': so18,
-  'so-19': so19,
+  'so-19a': so19a,
+  'so-19b': so19b,
+  'sh-9a': sh9a,
+  'sh-9b': sh9b,
+  'ds-8a': ds8a,
+  'ds-8b': ds8b,
+  'hh-11a': hh11a,
+  'hh-11b': hh11b,
   'so-20': so20,
   'van-1': van1,
   'van-2': van2,

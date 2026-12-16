@@ -7,6 +7,41 @@ export default {
   examWeight: '1.0 điểm Trắc nghiệm (KHTN) & Câu Nhận biết (Sở HN)',
   estimatedTime: '15 phút',
   isPlaceholder: false,
+  summary30s: {
+    examTarget: '4 câu Trắc nghiệm Tiếng Việt (1,0đ Chuyên KHTN) & Câu Nhận biết Sở HN',
+    coreIdea: 'Đừng chọn trắc nghiệm Tiếng Việt theo cảm tính; dùng phép thử ngữ pháp: đếm cụm C–V (đơn vs ghép), đặt làm vị ngữ (thành ngữ vs tục ngữ), kiểm tra từ "hãy/đừng/chớ" trước dấu (!) và kiểm tra 2 câu khác nhau cho phép liên kết.',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Câu đơn mở rộng vs Câu ghép',
+      meaning: 'Câu đơn mở rộng chỉ có **1 cụm C–V nòng cốt** (có thể có nhiều vị ngữ nối nhau); Câu ghép có từ **2 cụm C–V trở lên** không bao chứa nhau.',
+      example: '*"Nam học giỏi và chăm ngoan"* (1 chủ ngữ *"Nam"* + 2 vị ngữ $\\implies$ Câu đơn mở rộng); *"Nam học giỏi, còn Minh rất chăm"* (2 C–V $\\implies$ Câu ghép).',
+    },
+    {
+      symbol: 'Thành phần biệt lập',
+      meaning: 'Thành phần đứng ngoài nòng cốt C–V của câu, gồm 4 loại: **Tình thái** (có lẽ, chắc chắn), **Cảm thán** (ôi, chao ôi), **Gọi – đáp** (này, thưa bác), **Phụ chú** (trong ngoặc đơn / gạch ngang).',
+      example: '*"Có lẽ trời sắp mưa"* $\\implies$ *"Có lẽ"* là thành phần tình thái.',
+    },
+  ],
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1): Tránh bẫy dấu (!) trong 10 giây',
+    statement: 'Phân loại hai câu sau theo mục đích nói:\n(1) *"Ôi, quê hương đẹp biết bao!"*\n(2) *"Hãy giữ gìn vệ sinh chung nhé!"*',
+    steps: [
+      'Cả hai câu đều kết thúc bằng dấu chấm than (`!`), nhưng mục đích nói hoàn toàn khác nhau!',
+      'Câu (1) có từ cảm thán *"Ôi"*, *"biết bao"* để bộc lộ cảm xúc $\\implies$ **Câu cảm thán**.',
+      'Câu (2) có từ cầu khiến *"Hãy"*, *"nhé"* để khuyên nhủ, đề nghị hành động $\\implies$ **Câu cầu khiến** (bẫy hay gặp ở KHTN 2026!).',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Thấy câu có 1 chủ ngữ + 3 vị ngữ ("Đọc sách giúp rèn tư duy, nâng cao suy luận và mở rộng kiến thức") liền chọn Câu ghép.',
+      right: 'Kiểm tra số cụm C–V độc lập: chỉ có 1 chủ ngữ "Đọc sách" $\\implies$ đây là Câu đơn mở rộng vị ngữ.',
+    },
+    {
+      wrong: 'Thấy từ lặp lại trong CÙNG 1 câu liền chọn Phép lặp liên kết.',
+      right: 'Phép liên kết hình thức bắt buộc phải nối giữa HAI CÂU hoặc HAI ĐOẠN khác nhau.',
+    },
+  ],
   callouts: [
     {
       type: 'intuition',
@@ -69,6 +104,8 @@ export default {
 - **Câu 3 – B:** *"Có lẽ"* thể hiện mức độ phỏng đoán, tin cậy của người nói đối với sự việc trong câu nên là **thành phần tình thái**.
 - **Câu 4 – D:** Cụm từ đặt giữa hai dấu gạch ngang bổ sung thông tin nghề nghiệp, nơi công tác của nhân vật được nhắc tới nên là **thành phần phụ chú**.
 - **Câu 5 – C:** *Thiên niên kỷ* nghĩa là nghìn năm; còn *thiên nhiên* (thiên = trời), *thiên đô* (thiên = dời đi), *thiên vị* (thiên = nghiêng lệch).`,
+      whyBox:
+        'Mẹo phân tích nhanh Câu 1–5: luôn đếm số cụm C–V nòng cốt trước (Câu 1–2), sau đó kiểm tra xem thành phần đặt ở đầu/giữa câu có thể lược bỏ mà không làm hỏng nghĩa sự việc không (Câu 3–4 là thành phần biệt lập).',
     },
     {
       id: 'van6-ex2',
@@ -109,6 +146,8 @@ export default {
 - **Câu 8 – C:** *"Có công mài sắt, có ngày nên kim"* là câu hoàn chỉnh đúc kết bài học về sự kiên trì (tục ngữ). A, B, D là cụm từ cố định chưa thành câu (thành ngữ).
 - **Câu 9 – D:** *"Nước đến chân mới nhảy"* là cụm từ cố định mang nghĩa bóng chỉ thói chủ quan, sát hạn mới vội vàng làm (thành ngữ). A, B, C là các câu tục ngữ nêu kinh nghiệm học tập và rèn luyện.
 - **Câu 10 – C:** Cụm *"Tuy vậy"* thực hiện **phép nối**; *"ổ rơm"* và *"căn nhà lá"*, *"mái tranh"* cùng thuộc trường nghĩa về không gian nghèo khổ nên tạo **phép liên tưởng**.`,
+      whyBox:
+        'Mẹo phân tích nhanh Câu 6–10: với cặp từ trái nghĩa (Câu 7) phải kiểm tra cả từ loại lẫn trục nghĩa chính xác; với Thành ngữ vs Tục ngữ (Câu 8–9), thử lắp cả cụm làm vị ngữ trong câu *"Anh ấy..."* — ghép tự nhiên là Thành ngữ.',
     },
     {
       id: 'van6-ex3',
@@ -149,6 +188,68 @@ export default {
 - **Câu 13 – A:** Hai từ láy vị ngữ (*"Lom khom"*, *"Lác đác"*) và trạng ngữ (*"dưới núi"*, *"bên sông"*) đảo lên trước chủ ngữ (*"tiều vài chú"*, *"chợ mấy nhà"*), kết hợp **phép đối** chỉnh giữa hai dòng thơ.
 - **Câu 14 – D:** Có từ cầu khiến *"hãy"*, *"nhé"* dùng để khuyên bảo, đề nghị hành động nên là **câu cầu khiến**, dù cuối câu đặt dấu chấm than.
 - **Câu 15 – B:** Lời dẫn gián tiếp bỏ dấu hai chấm, bỏ ngoặc kép và điều chỉnh đại từ phù hợp với người thuật lại.`,
+      whyBox:
+        'Quy tắc loại trừ nhanh 4 câu Trắc nghiệm Tiếng Việt KHTN (tối đa 5 phút):\n- Câu hỏi **Cấu tạo câu**: gạch chân chủ ngữ + vị ngữ nòng cốt.\n- Câu hỏi **Thành ngữ vs Tục ngữ**: thử lắp làm vị ngữ cho câu *"Anh ấy..."* — ghép tự nhiên là **Thành ngữ**, không ghép được (vì đã là câu hoàn chỉnh nêu bài học) là **Tục ngữ**.\n- Câu hỏi **Kiểu câu**: soi từ khóa (*hãy/đừng/chớ* $\\neq$ *ôi/biết bao*) chứ không nhìn mỗi dấu `!`.',
+    },
+  ],
+  quickQuiz: {
+    title: 'Phản xạ nhanh: Bẫy Tiếng Việt Chuyên KHTN',
+    questions: [
+      {
+        id: 'van6-q1',
+        prompt: 'Câu *"Bằng sự kiên trì và phương pháp đúng, cậu học trò đã vượt qua kỳ thi và giành giải Nhất"* thuộc kiểu câu gì?',
+        options: [
+          'Câu ghép đẳng lập',
+          'Câu đơn (mở rộng trạng ngữ và có 2 vị ngữ đẳng lập)',
+          'Câu ghép chính phụ',
+          'Câu đặc biệt',
+        ],
+        correctIndex: 1,
+        explanation: 'Chỉ có 1 chủ ngữ ("cậu học trò") đi kèm 2 vị ngữ ("đã vượt qua...", "giành giải Nhất") nên là câu đơn.',
+      },
+      {
+        id: 'van6-q2',
+        prompt: 'Câu *"Các bạn hãy giữ trật tự trong phòng thi nhé!"* thuộc kiểu câu nào theo mục đích nói?',
+        options: ['Câu cảm thán', 'Câu cầu khiến', 'Câu trần thuật', 'Câu nghi vấn'],
+        correctIndex: 1,
+        explanation: 'Có từ cầu khiến "hãy", "nhé" nhằm đề nghị/yêu cầu hành động nên là câu cầu khiến dù dùng dấu `!`.',
+      },
+      {
+        id: 'van6-q3',
+        prompt: 'Yếu tố Hán Việt *"cố"* trong từ nào sau đây có nghĩa là *"giữ chặt không thay đổi"* (khác với *"cũ, xưa"*)?',
+        options: ['Cố đô', 'Cố hương', 'Cố nhân', 'Cố chấp'],
+        correctIndex: 3,
+        explanation: '*Cố đô, cố hương, cố nhân* có *cố* = cũ/xưa; *cố chấp* có *cố* = giữ khăng khăng.',
+      },
+    ],
+  },
+  exercises: [
+    {
+      id: 'van6-bt1',
+      title: 'Bài 1 (Chuyển đổi Lời dẫn trực tiếp sang Gián tiếp)',
+      source: 'Thực hành Tiếng Việt GDPT 2018',
+      statement: `Chuyển câu dẫn trực tiếp sau thành lời dẫn gián tiếp:
+*Thầy giáo dặn chúng em: "Các em nhớ đọc kỹ đề bài trước khi làm nhé!"*`,
+      hints: [
+        'Gợi ý 1 (Từ khóa): Bỏ dấu hai chấm, bỏ dấu ngoặc kép, bỏ từ cảm thán/hô gọi thừa (*nhé*).',
+        'Gợi ý 2 (Khung chuyển): Đổi ngôi *"Các em"* thành *"chúng em"* và dùng từ nối *"phải / nên"*.',
+      ],
+      solution: `**Lời dẫn gián tiếp chuẩn:**
+*Thầy giáo dặn chúng em (rằng) chúng em nhớ đọc kỹ đề bài trước khi làm.*`,
+    },
+    {
+      id: 'van6-bt2',
+      title: 'Bài 2 (Phân biệt Thành phần biệt lập trong ngữ cảnh)',
+      source: 'Thực hành Tiếng Việt chuẩn KHTN',
+      statement: `Xác định **2 thành phần biệt lập** khác nhau trong câu sau và nêu rõ tên từng loại:
+*"Chao ôi, bác Hùng — người thợ mộc già nhất làng — có lẽ vẫn chưa nghỉ hưu đâu!"*`,
+      hints: [
+        'Gợi ý 1 (Từ khóa): Soi đầu câu (*Chao ôi*), cụm giữa hai dấu gạch ngang (*người thợ mộc già nhất làng*) và từ chỉ độ tin cậy (*có lẽ*).',
+        'Gợi ý 2 (Đối chiếu): Có tới 3 thành phần biệt lập (Cảm thán, Phụ chú, Tình thái) — chọn đúng 2 và gọi chính xác tên.',
+      ],
+      solution: `- **"Chao ôi":** Thành phần **cảm thán** (bộc lộ trực tiếp cảm xúc).
+- **"người thợ mộc già nhất làng"** (đặt giữa hai dấu gạch ngang): Thành phần **phụ chú** (bổ sung thông tin về nhân vật bác Hùng).
+- *(Ngoài ra, **"có lẽ"** là thành phần **tình thái** chỉ mức độ phỏng đoán).*`,
     },
   ],
   mindMap: {

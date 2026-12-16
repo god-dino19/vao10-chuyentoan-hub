@@ -1,7 +1,7 @@
 export default {
   id: 'so-11',
   title: 'Tương giao Parabol (P) – Đường thẳng (d) & Viète có điều kiện ràng buộc',
-  part: 2,
+  part: 1,
   subject: 'Toán Sở HN',
   level: 'Phân loại 8–10',
   examWeight: '0.5 – 0.75 điểm (Câu III.3 Khảo sát các quận Hà Nội)',
@@ -13,6 +13,47 @@ export default {
     subtitle: 'So sánh vị trí hai giao điểm nằm cùng bên phải Oy vs nằm về hai phía trục Oy',
     caption: 'Nhớ nhanh: Hai phía Oy chỉ cần ac < 0 (đã tự kéo theo Δ > 0); cùng bên phải Oy cần đủ 3 điều kiện Δ > 0, S > 0, P > 0.',
   },
+  summary30s: {
+    targetQuestion: 'Câu III.3 (Đề Khảo sát các quận Hà Nội)',
+    points: '0,5 – 0,75 điểm',
+    coreIdea: 'Hoành độ giao điểm là nghiệm PT bậc hai; hai phía $Oy \\iff ac < 0$; cùng bên phải $Oy \\iff \\Delta > 0, S > 0, P > 0$; trị tuyệt đối thì bình phương rồi chia dấu $P$.',
+  },
+  symbolGlossary: [
+    {
+      symbol: 'Phương trình hoành độ giao điểm',
+      meaning: 'Cho hai vế phải của $(P): y = ax^2$ và $(d): y = kx + b$ bằng nhau để tìm tọa độ $x$ của điểm cắt.',
+      tinyExample: '$(P): y = x^2$ cắt $(d): y = 2x + 3 \\implies x^2 = 2x + 3 \\iff x^2 - 2x - 3 = 0$.',
+    },
+    {
+      symbol: 'Hai nghiệm cùng lớn hơn $\\alpha$',
+      meaning: 'Dịch chuyển mốc về $0$ bằng cách đặt $t = x - \\alpha > 0$: khi đó $(x_1 - \\alpha) + (x_2 - \\alpha) > 0$ và $(x_1 - \\alpha)(x_2 - \\alpha) > 0$.',
+      tinyExample: '$x_1, x_2 > 1 \\iff (x_1-1)+(x_2-1) > 0$ và $(x_1-1)(x_2-1) > 0$.',
+    },
+  ],
+  labPrompt: 'Chuyển qua lại 2 chế độ trên đồ thị $(P)$ và $(d)$ để quan sát hoành độ $x_1, x_2$ nằm cùng bên phải trục $Oy$ hay nằm hai phía trục $Oy$.',
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1 — Hạ bậc $x_1^2 = sx_1 - p$ trong bài Parabol)',
+    statement: 'Cho $(P): y = x^2$ và $(d): y = 4x - 1$. Tìm hoành độ giao điểm $x_1, x_2$ thỏa mãn $x_1^2 + 4x_2$ bằng cách hạ bậc.',
+    steps: [
+      'Bước 1: Phương trình hoành độ giao điểm: $x^2 - 4x + 1 = 0$ ($\\Delta\' = 3 > 0$, $S = 4, P = 1$).',
+      'Bước 2: Vì $x_1$ là nghiệm nên $x_1^2 = 4x_1 - 1$ (hạ bậc từ bậc 2 xuống bậc 1).',
+      'Bước 3: Thay vào biểu thức: $x_1^2 + 4x_2 = (4x_1 - 1) + 4x_2 = 4(x_1 + x_2) - 1 = 4 \\cdot 4 - 1 = 15$.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Yêu cầu hai nghiệm cùng lớn hơn $2$ mà viết $x_1 + x_2 > 4$ và $x_1 x_2 > 4$.',
+      right: 'Phải xét dấu hiệu so với $2$: $\\Delta > 0$, $(x_1-2)+(x_2-2) > 0$ và $(x_1-2)(x_2-2) > 0$.',
+    },
+    {
+      wrong: 'Dùng công thức tích hệ số góc vuông góc $k_1 k_2 = -1$ hoặc khoảng cách $AB = \\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$ chưa chứng minh.',
+      right: 'Trong thi Sở HN GDPT 2018, dùng hình chiếu vuông góc xuống trục tọa độ + định lý Pythagore để tránh bị trừ điểm vượt cấp.',
+    },
+    {
+      wrong: 'Tìm ra $m = 1, m = -1$ rồi quên đối chiếu lại với điều kiện $\\Delta > 0$ ban đầu.',
+      right: 'Luôn đối chiếu từng giá trị $m$ với điều kiện $\\Delta > 0$ (hoặc $m > 0$) trước khi kết luận.',
+    },
+  ],
   quickQuiz: {
     title: 'Phản xạ nhanh 1-chạm: Điều kiện tương giao & Dấu nghiệm Viète',
     subtitle: 'Phát hiện nhanh bẫy đặt điều kiện sai cho hai nghiệm cùng lớn hơn α',
@@ -40,6 +81,18 @@ export default {
         ],
         correctIndex: 1,
         explanation: 'Hai giao điểm nằm hai phía trục $Oy \\iff x_1 x_2 < 0 \\iff ac < 0$. Khi $ac < 0$ thì $\\Delta = b^2 - 4ac > 0$ đã tự động đúng, không cần giải thêm $\\Delta > 0$!',
+      },
+      {
+        id: 'so11-q3',
+        prompt: 'Để $(d)$ cắt $(P)$ tại hai điểm phân biệt nằm **cùng bên phải trục tung $Oy$**, cần điều kiện nào?',
+        options: [
+          'Chỉ cần $x_1 x_2 > 0$',
+          '$\\Delta > 0,\\; x_1 + x_2 > 0$ và $x_1 x_2 > 0$',
+          '$\\Delta > 0$ và $x_1 + x_2 < 0$',
+          '$ac < 0$',
+        ],
+        correctIndex: 1,
+        explanation: 'Cùng bên phải $Oy$ nghĩa là cả hai hoành độ đều dương ($x_1 > 0, x_2 > 0$), cần đủ 3 điều kiện: $\\Delta > 0, S > 0, P > 0$.',
       },
     ],
   },
@@ -91,6 +144,16 @@ $$2(m+1)x_1 - m^2 - m + 2(m+1)x_2 = 12m + 2 \\iff 2(m+1)(x_1 + x_2) - m^2 - m = 
 $$\\iff 4(m+1)^2 - m^2 - m - 12m - 2 = 0 \\iff 3m^2 - 5m + 2 = 0 \\iff (m - 1)(3m - 2) = 0.$$
 - Suy ra $m = 1$ hoặc $m = \\frac{2}{3}$ (cả hai đều thỏa mãn điều kiện $m > 0$).
 - **Kết luận:** Vậy $m \\in \\left\\{\\frac{2}{3};\\; 1\\right\\}$.`,
+      whyBox: [
+        {
+          step: 'Tại sao bài toán yêu cầu "bên phải trục tung" lại dẫn đến hệ 3 điều kiện?',
+          reason: 'Mọi điểm bên phải trục $Oy$ đều có hoành độ dương ($x > 0$). Do đó $(1)$ phải có 2 nghiệm dương phân biệt $\\iff$ có 2 nghiệm ($\\Delta\' > 0$), tích dương ($P > 0$ để cùng dấu) và tổng dương ($S > 0$ để cùng dương).',
+        },
+        {
+          step: 'Kiểm tra nhanh bằng Casio',
+          reason: 'Thay $m = 1$ vào $(1)$: $x^2 - 4x + 2 = 0$, bấm Casio ra $x_1 = 2 + \\sqrt{2} > 0, x_2 = 2 - \\sqrt{2} > 0$ (cùng dương!).',
+        },
+      ],
     },
     {
       id: 'so11-ex2',
@@ -118,6 +181,12 @@ $$\\iff 4 - 2(m^2 - 9) + 2|m^2 - 9| = 36.$$
 $$4 - 4(m^2 - 9) = 36 \\iff 4m^2 = 4 \\iff m = \\pm 1.$$
 Cả $m = 1$ và $m = -1$ đều thỏa mãn $-3 < m < 3$ (và thỏa mãn $-\\sqrt{10} < m < \\sqrt{10}$).
 - **Kết luận:** Vậy $m \\in \\{-1;\\; 1\\}$.`,
+      whyBox: [
+        {
+          step: 'Ý b: Tại sao bình phương $|x_1| + |x_2| = 6$ lại xuất hiện $2|P|$?',
+          reason: 'Vì $|x_1|^2 = x_1^2$, $|x_2|^2 = x_2^2$, còn $2|x_1|\\cdot|x_2| = 2|x_1 x_2| = 2|P|$. Sau đó ta chỉ việc chia $P \\ge 0$ (bỏ trị tuyệt đối giữ dấu) và $P < 0$ (bỏ trị tuyệt đối thêm dấu trừ).',
+        },
+      ],
     },
   ],
   exercises: [
@@ -126,8 +195,30 @@ Cả $m = 1$ và $m = -1$ đều thỏa mãn $-3 < m < 3$ (và thỏa mãn $-\\s
       title: 'Bài 1',
       source: 'Ôn thi Sở Hà Nội – Biểu thức chứa căn',
       statement: `Cho $(P): y = x^2$ và $(d): y = 2x + m$. Tìm $m$ để $(d)$ cắt $(P)$ tại hai điểm phân biệt có hoành độ $x_1, x_2$ thỏa mãn $\\sqrt{x_1} + \\sqrt{x_2} = 2$ (với $x_1, x_2 \\ge 0$).`,
-      hint: `Phương trình $x^2 - 2x - m = 0$. Đặt đủ điều kiện $x_1, x_2 \\ge 0 \\iff \\Delta' > 0, S \\ge 0, P \\ge 0 \\implies -1 < m \\le 0$. Bình phương ra $S + 2\\sqrt{P} = 4 \\iff 2 + 2\\sqrt{-m} = 4$.`,
-      answer: `$\\sqrt{-m} = 1 \\iff m = -1$ (**loại** vì $\\Delta' = 1 + m > 0 \\iff m > -1$). Vậy không có giá trị $m$ nào thỏa mãn.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Phương trình hoành độ $x^2 - 2x - m = 0$. Đặt đủ điều kiện $x_1, x_2 \\ge 0 \\iff \\Delta\' > 0,\\; S \\ge 0,\\; P \\ge 0$.',
+        'Gợi ý 2 (Nút thắt): Từ $-1 < m \\le 0$, bình phương hai vế $\\sqrt{x_1} + \\sqrt{x_2} = 2$ ra $S + 2\\sqrt{P} = 4 \\iff 2 + 2\\sqrt{-m} = 4$. Chú ý đối chiếu $m > -1$!',
+      ],
+      solution: `- Phương trình hoành độ giao điểm: $x^2 - 2x - m = 0$.
+- Điều kiện có 2 nghiệm phân biệt không âm: $\\begin{cases} \\Delta' = 1 + m > 0 \\\\ S = 2 \\ge 0 \\\\ P = -m \\ge 0 \\end{cases} \\iff -1 < m \\le 0$.
+- Bình phương hai vế không âm của $\\sqrt{x_1} + \\sqrt{x_2} = 2$:
+$$x_1 + x_2 + 2\\sqrt{x_1 x_2} = 4 \\iff 2 + 2\\sqrt{-m} = 4 \\iff \\sqrt{-m} = 1 \\iff m = -1.$$
+- Vì $m = -1$ **không thỏa mãn** $-1 < m \\le 0$ (lúc này $\\Delta' = 0$, chỉ có nghiệm kép), nên loại. Vậy không có giá trị $m$ thỏa mãn.`,
+    },
+    {
+      id: 'so11-bt2',
+      title: 'Bài 2',
+      source: 'Ôn thi Sở Hà Nội – Hai giao điểm nằm hai phía Oy',
+      statement: `Cho $(P): y = x^2$ và $(d): y = 2x + m^2 - 4$. Tìm $m$ để $(d)$ cắt $(P)$ tại hai điểm phân biệt nằm về hai phía của trục tung $Oy$ và thỏa mãn $x_1^2 + x_2^2 = 10$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Hai phía $Oy \\iff ac < 0 \\iff -(m^2 - 4) < 0$ (chú ý dấu của $c$ trong $x^2 - 2x - (m^2 - 4) = 0$).',
+        'Gợi ý 2 (Nút thắt): Áp dụng $x_1^2 + x_2^2 = S^2 - 2P = 4 + 2(m^2 - 4) = 10$ để giải tìm $m$.',
+      ],
+      solution: `- Phương trình hoành độ giao điểm: $x^2 - 2x - (m^2 - 4) = 0$.
+- Hai giao điểm nằm hai phía $Oy \\iff ac < 0 \\iff -(m^2 - 4) < 0 \\iff m^2 > 4 \\iff m > 2$ hoặc $m < -2$.
+- Theo Viète: $S = 2,\\; P = -(m^2 - 4) = 4 - m^2$.
+- Ta có $x_1^2 + x_2^2 = S^2 - 2P = 4 - 2(4 - m^2) = 2m^2 - 4 = 10 \\iff 2m^2 = 14 \\iff m^2 = 7 \\iff m = \\pm\\sqrt{7}$.
+- Vì $7 > 4$ nên cả $m = \\sqrt{7}$ và $m = -\\sqrt{7}$ đều thỏa mãn. Vậy $m = \\pm\\sqrt{7}$.`,
     },
   ],
   mindMap: {

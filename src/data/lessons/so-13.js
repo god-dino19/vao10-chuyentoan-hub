@@ -1,7 +1,7 @@
 export default {
   id: 'so-13',
   title: 'Hình nón, Hình cầu, Thả vật nước tràn & Khối hình ghép',
-  part: 2,
+  part: 1,
   subject: 'Toán Sở HN',
   level: 'Nâng cao',
   examWeight: '1.0 điểm (Câu IV.1 Khảo sát các quận Hà Nội)',
@@ -13,6 +13,47 @@ export default {
     subtitle: 'Chuyển giữa hai mô hình thực tế và bật/tắt đường phụ (R, h, l) để thấy ngay công thức Pythagore l² = h² + R²',
     caption: 'Nguyên tắc vàng: Bảo toàn thể tích (V_tràn = V_vật) và giữ nguyên π khi chia hai thể tích để triệt tiêu!',
   },
+  summary30s: {
+    targetQuestion: 'Câu IV.1 (Khảo sát các quận Hà Nội)',
+    points: '1,0 điểm',
+    coreIdea: 'Hình nón nhớ $l^2 = h^2 + R^2$; Hình cầu nhớ $V = \\frac{4}{3}\\pi R^3$; Thả vật chìm áp dụng định luật Archimedes: $V_{\\text{nước dâng}} + V_{\\text{tràn}} = V_{\\text{vật}}$.',
+  },
+  symbolGlossary: [
+    {
+      symbol: '$l$ (Đường sinh hình nón)',
+      meaning: 'Đoạn nối từ đỉnh nón tới một điểm trên đường tròn đáy (cạnh huyền của tam giác vuông tạo bởi $h$ và $R$): $l = \\sqrt{h^2 + R^2}$.',
+      tinyExample: 'Nón cao $h = 4$, bán kính $R = 3 \\implies l = \\sqrt{4^2 + 3^2} = 5$.',
+    },
+    {
+      symbol: 'Định luật Archimedes (Thả vật chìm)',
+      meaning: 'Khi vật đặc chìm hoàn toàn vào nước: tổng thể tích nước dâng lên và nước tràn ra ngoài bằng đúng thể tích của vật ($V_{\\text{dâng}} + V_{\\text{tràn}} = V_{\\text{vật}}$).',
+      tinyExample: 'Cốc đang đầy nước, thả bi có $V = 36\\pi\\text{ cm}^3$ vào $\\implies$ nước tràn ra đúng $36\\pi\\text{ cm}^3$.',
+    },
+  ],
+  labPrompt: 'Chuyển qua lại 2 mô hình trên sơ đồ khối nón–cầu và bật lớp đường phụ $(R, h, l)$ để thấy tam giác vuông Pythagore bên trong hình nón.',
+  warmupExample: {
+    title: 'Ví dụ Khởi động (Level 1 — Đường sinh & Thể tích hình nón)',
+    statement: 'Một chiếc phễu hình nón có bán kính đáy $R = 3\\text{ cm}$ và chiều cao $h = 4\\text{ cm}$. Tính độ dài đường sinh $l$, diện tích xung quanh $S_{xq}$ và thể tích $V$ của phễu (giữ nguyên $\\pi$).',
+    steps: [
+      'Bước 1: Tính đường sinh $l = \\sqrt{h^2 + R^2} = \\sqrt{4^2 + 3^2} = 5\\text{ (cm)}$.',
+      'Bước 2: Diện tích xung quanh (phễu không đáy): $S_{xq} = \\pi R l = \\pi \\cdot 3 \\cdot 5 = 15\\pi\\text{ (cm}^2\\text{)}$.',
+      'Bước 3: Thể tích hình nón: $V = \\frac{1}{3}\\pi R^2 h = \\frac{1}{3}\\pi \\cdot 3^2 \\cdot 4 = 12\\pi\\text{ (cm}^3\\text{)}$.',
+    ],
+  },
+  mistakeCompare: [
+    {
+      wrong: 'Tính diện tích xung quanh hình nón bằng $\\pi R h$ (thay nhầm $h$ cho $l$).',
+      right: 'Luôn tính $l = \\sqrt{h^2 + R^2}$ trước rồi mới tính $S_{xq} = \\pi R l$.',
+    },
+    {
+      wrong: 'Viết nhầm thể tích hình cầu là $\\frac{4}{3}\\pi R^2$ (thiếu mũ 3) hoặc $4\\pi R^3$.',
+      right: 'Diện tích mặt cầu bậc 2: $S = 4\\pi R^2$; Thể tích hình cầu bậc 3: $V = \\frac{4}{3}\\pi R^3$.',
+    },
+    {
+      wrong: 'Làm tròn $\\pi \\approx 3,14$ ngay ở ý a rồi mang đi chia ở ý b gây sai số.',
+      right: 'Giữ nguyên $\\pi$ ở mọi phép tính trung gian để triệt tiêu $\\pi$ khi chia/trừ, chỉ nhân $3,14$ ở kết quả cuối.',
+    },
+  ],
   quickQuiz: {
     title: 'Phản xạ nhanh 1-chạm: Hình nón, Hình cầu & Khối ghép',
     subtitle: 'Kiểm tra công thức đường sinh l, diện tích nửa cầu và quy tắc thả vật chìm',
@@ -40,6 +81,18 @@ export default {
         ],
         correctIndex: 1,
         explanation: 'Đường kính $28 \\implies R = 14\\text{ cm}$. Nón lá không đáy chỉ tính $S_{xq} = \\pi R l = \\pi \\cdot 14 \\cdot 30 \\approx 1318,8\\text{ cm}^2$. Hao hụt $10\\%$ nghĩa là phải mua **thêm** $10\\%$, tức nhân $1,1 \\implies 1450,68\\text{ cm}^2$.',
+      },
+      {
+        id: 'so13-q3',
+        prompt: 'Một hình nón có bán kính đáy $R = 6\\text{ cm}$ và chiều cao $h = 8\\text{ cm}$. Độ dài đường sinh $l$ và diện tích xung quanh $S_{xq}$ bằng bao nhiêu?',
+        options: [
+          '$l = 10\\text{ cm},\\; S_{xq} = 60\\pi\\text{ cm}^2$',
+          '$l = 10\\text{ cm},\\; S_{xq} = 48\\pi\\text{ cm}^2$',
+          '$l = 14\\text{ cm},\\; S_{xq} = 84\\pi\\text{ cm}^2$',
+          '$l = 10\\text{ cm},\\; S_{xq} = 96\\pi\\text{ cm}^2$',
+        ],
+        correctIndex: 0,
+        explanation: '$l = \\sqrt{6^2 + 8^2} = 10\\text{ cm}$; $S_{xq} = \\pi R l = \\pi \\cdot 6 \\cdot 10 = 60\\pi\\text{ cm}^2$.',
       },
     ],
   },
@@ -92,6 +145,12 @@ $$V_{\\text{bi}} = \\frac{4}{3}\\pi R_c^3 = \\frac{4}{3}\\pi \\cdot 3^3 = 36\\pi
 $$V_{\\text{cốc}} = \\pi R_t^2 h = \\pi \\cdot 5^2 \\cdot 10 = 250\\pi\\text{ (cm}^3\\text{)}.$$
 - Thể tích nước còn lại trong cốc sau khi vớt viên bi ra là:
 $$V_{\\text{còn lại}} = V_{\\text{cốc}} - V_{\\text{bi}} = 250\\pi - 36\\pi = 214\\pi \\approx 214 \\cdot 3,14 = 671,96\\text{ (cm}^3\\text{)}.$$`,
+      whyBox: [
+        {
+          step: 'Ý b: Tại sao thể tích nước còn lại bằng $V_{\\text{cốc}} - V_{\\text{bi}}$?',
+          reason: 'Ban đầu cốc **đầy ắp nước** ($250\\pi$). Khi thả viên bi chìm hoàn toàn vào, viên bi đẩy lượng nước tràn ra đúng bằng thể tích của nó ($36\\pi$). Vớt bi ra thì phần nước còn lại đúng bằng $250\\pi - 36\\pi$.',
+        },
+      ],
     },
     {
       id: 'so13-ex2',
@@ -116,16 +175,40 @@ $$V_{\\text{ngày}} = 4 \\cdot 90\\% \\cdot 350\\pi = 1260\\pi\\text{ (cm}^3\\te
 - Xét tỉ số (triệt tiêu hoàn toàn $\\pi$):
 $$\\frac{V_{\\text{gạo}}}{V_{\\text{ngày}}} = \\frac{38750\\pi}{3} : (1260\\pi) = \\frac{3875}{378} \\approx 10,25.$$
 - Vì số ngày là số nguyên dương và sau $10$ ngày vẫn còn dư gạo, nên cần **ít nhất $11$ ngày** để nhà An ăn hết số gạo trong thùng.`,
+      whyBox: [
+        {
+          step: 'Tại sao đề yêu cầu để kết quả theo $\\pi$ ở câu a?',
+          reason: 'Để sang câu b khi lấy $V_{\\text{gạo}} : V_{\\text{ngày}}$, $\\pi$ ở tử và mẫu tự triệt tiêu sạch, giúp phép chia chính xác tuyệt đối không bị sai số làm tròn!',
+        },
+      ],
     },
   ],
   exercises: [
     {
       id: 'so13-bt1',
-      title: 'Bài 1',
-      source: 'Ôn thi Sở Hà Nội – Nón lá hao hụt vật liệu',
+      title: 'Bài 1 (Nón lá hao hụt vật liệu)',
+      source: 'Ôn thi Sở Hà Nội',
       statement: `Một chiếc nón lá hình nón (không đáy) có đường kính đáy $28\\text{ cm}$ và độ dài đường sinh $30\\text{ cm}$. Biết tỉ lệ lá hao hụt khi làm nón là $10\\%$ so với diện tích xung quanh chiếc nón. Tính diện tích lá cần dùng để làm một chiếc nón (lấy $\\pi \\approx 3,14$).`,
-      hint: `$R = 14\\text{ cm}$, tính $S_{xq} = \\pi R l$ rồi nhân $(1 + 10\\%) = 1,1$.`,
-      answer: `$S_{xq} \\approx 3,14 \\cdot 14 \\cdot 30 = 1318,8\\text{ cm}^2$; diện tích lá cần dùng $\\approx 1318,8 \\cdot 1,1 = 1450,68\\text{ cm}^2$.`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Đổi đường kính $28\\text{ cm} \\implies R = 14\\text{ cm}$. Nón không đáy nên chỉ tính $S_{xq} = \\pi R l$.',
+        'Gợi ý 2 (Nút thắt): Hao hụt $10\\%$ so với diện tích sản phẩm nên diện tích lá cần dùng $= S_{xq} \\cdot (1 + 10\\%) = 1,1 \\cdot S_{xq}$.',
+      ],
+      solution: `- Bán kính đáy nón là $R = \\frac{28}{2} = 14\\text{ (cm)}$.
+- Diện tích xung quanh chiếc nón: $S_{xq} = \\pi R l \\approx 3,14 \\cdot 14 \\cdot 30 = 1318,8\\text{ (cm}^2\\text{)}$.
+- Diện tích lá cần dùng (tính cả $10\\%$ hao hụt): $S_{\\text{lá}} = 1318,8 \\cdot 1,1 = 1450,68\\text{ (cm}^2\\text{)}$.`,
+    },
+    {
+      id: 'so13-bt2',
+      title: 'Bài 2 (Thả bi vào cốc chưa đầy nước)',
+      source: 'Ôn thi Sở Hà Nội',
+      statement: `Một cốc thủy tinh hình trụ có bán kính đáy $4\\text{ cm}$, chiều cao $12\\text{ cm}$, đang đựng nước cao $8\\text{ cm}$. Người ta thả $3$ viên bi hình cầu đặc bằng nhau có bán kính $2\\text{ cm}$ chìm hoàn toàn vào cốc. Hỏi nước có tràn ra ngoài không và mực nước trong cốc lúc này cao bao nhiêu cm?`,
+      hints: [
+        'Gợi ý 1 (Hướng mở): Tính tổng thể tích $3$ viên bi $V_{3\\text{bi}} = 3 \\cdot \\frac{4}{3}\\pi \\cdot 2^3 = 32\\pi\\text{ cm}^3$.',
+        'Gợi ý 2 (Nút thắt): Tính độ dâng mực nước $\\Delta h = \\frac{V_{3\\text{bi}}}{\\pi R_{\\text{cốc}}^2} = \\frac{32\\pi}{16\\pi} = 2\\text{ cm}$, rồi cộng vào $8\\text{ cm}$ để so sánh với $12\\text{ cm}$.',
+      ],
+      solution: `- Tổng thể tích $3$ viên bi cầu là: $V_{3\\text{bi}} = 3 \\cdot \\frac{4}{3}\\pi \\cdot 2^3 = 32\\pi\\text{ (cm}^3\\text{)}$.
+- Độ dâng mực nước trong cốc trụ là: $\\Delta h = \\frac{V_{3\\text{bi}}}{\\pi R_{\\text{cốc}}^2} = \\frac{32\\pi}{\\pi \\cdot 4^2} = 2\\text{ (cm)}$.
+- Mực nước mới cao $8 + 2 = 10\\text{ (cm)} < 12\\text{ cm}$ (chiều cao cốc), nên **nước không tràn ra ngoài** và mực nước lúc này cao $10\\text{ cm}$.`,
     },
   ],
   mindMap: {
