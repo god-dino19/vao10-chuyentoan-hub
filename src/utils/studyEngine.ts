@@ -328,3 +328,111 @@ export function getDefaultTrackForLesson(lesson: { id: string; stage: number }):
   if (lesson.stage === 3) return 'khtn';
   return 'both';
 }
+
+export interface StudyPartFilter {
+  id: string;
+  label: string;
+  shortLabel: string;
+  groupMatch: string;
+}
+
+export interface StudySubjectFilter {
+  id: string;
+  label: string;
+  shortLabel: string;
+  track: TargetTrack;
+  match: (item: { id: string; stage: number; subject: string; group?: string }) => boolean;
+  parts: StudyPartFilter[];
+}
+
+export const STUDY_SUBJECTS: StudySubjectFilter[] = [
+  {
+    id: 'toan-so',
+    label: 'Toán Công lập Sở HN',
+    shortLabel: 'Toán Sở HN',
+    track: 'so_hn',
+    match: (item) => item.stage === 1,
+    parts: [
+      { id: 'cau-1', label: 'Câu I: Thống kê & Xác suất', shortLabel: 'Câu I: Thống kê–XS', groupMatch: 'Câu I: Thống kê & Xác suất' },
+      { id: 'cau-2', label: 'Câu II: Biểu thức căn', shortLabel: 'Câu II: Căn thức', groupMatch: 'Câu II: Biểu thức căn' },
+      { id: 'cau-3', label: 'Câu III: Lập PT/HPT & Vi-ét', shortLabel: 'Câu III: PT & Vi-ét', groupMatch: 'Câu III: Lập PT/HPT & Viète' },
+      { id: 'cau-4', label: 'Câu IV: Hình học & Thực tế', shortLabel: 'Câu IV: Hình học', groupMatch: 'Câu IV: Hình học & Thực tế' },
+      { id: 'cau-5', label: 'Câu V: Tối ưu & Cực trị', shortLabel: 'Câu V: Tối ưu', groupMatch: 'Câu V: Tối ưu & Cực trị' },
+    ],
+  },
+  {
+    id: 'ngu-van',
+    label: 'Ngữ văn 2018',
+    shortLabel: 'Ngữ văn 2018',
+    track: 'both',
+    match: (item) => item.stage === 2,
+    parts: [
+      { id: 'doc-hieu', label: 'Phần Đọc hiểu & Tiếng Việt', shortLabel: 'Đọc hiểu & TV', groupMatch: 'Đọc hiểu & Tiếng Việt' },
+      { id: 'viet-van', label: 'Phần Viết NLVH & NLXH', shortLabel: 'Viết 200 chữ & NLXH', groupMatch: 'Viết NLVH & NLXH' },
+      { id: 'chot-van', label: 'Chốt phòng thi 120p Văn', shortLabel: 'Chốt phòng thi', groupMatch: 'Chốt phòng thi' },
+    ],
+  },
+  {
+    id: 'toan-khtn',
+    label: 'Toán Chuyên KHTN',
+    shortLabel: 'Chuyên KHTN',
+    track: 'khtn',
+    match: (item) => item.stage === 3,
+    parts: [
+      { id: 'khtn-sh', label: 'Số học Chuyên', shortLabel: 'Số học', groupMatch: 'Số học (10 bài)' },
+      { id: 'khtn-pt', label: 'Đại số PT & HPT', shortLabel: 'PT & HPT', groupMatch: 'Đại số PT & HPT (7 bài)' },
+      { id: 'khtn-bdt', label: 'Bất đẳng thức', shortLabel: 'Bất đẳng thức', groupMatch: 'Bất đẳng thức (7 bài)' },
+      { id: 'khtn-hh', label: 'Hình học phẳng', shortLabel: 'Hình học phẳng', groupMatch: 'Hình học phẳng (12 bài)' },
+      { id: 'khtn-th', label: 'Tổ hợp', shortLabel: 'Tổ hợp', groupMatch: 'Tổ hợp (8 bài)' },
+    ],
+  },
+  {
+    id: 'chien-thuat',
+    label: 'Chiến thuật & Casio',
+    shortLabel: 'Chiến thuật & Casio',
+    track: 'both',
+    match: (item) => item.stage === 4,
+    parts: [
+      { id: 'casio-tl', label: 'Bấm giờ 120p & Casio', shortLabel: '120p & Casio', groupMatch: 'Chiến thuật & Casio' },
+    ],
+  },
+];
+
+export interface LessonBadgeMeta {
+  subjectLabel: string;
+  partLabel: string;
+  tierLabel: string;
+  tierTone: 'core' | 'target' | 'advanced' | 'khtn';
+}
+
+export function getLessonBadgeMeta(lesson: {
+  id: string;
+  stage: number;
+  subject: string;
+  group?: string;
+  difficulty?: string;
+}): LessonBadgeMeta {
+  const subjectObj = STUDY_SUBJECTS.find((s) => s.match(lesson));
+  const partObj = subjectObj?.parts.find((p) => p.groupMatch === lesson.group);
+  const cleanGroup = (lesson.group || lesson.subject || '').replace(/\s*\(\d+\s*bài\)\s*$/i, '');
+
+  let tierLabel = 'Bắt buộc lấy 8đ';
+  let tierTone: LessonBadgeMeta['tierTone'] = 'core';
+  if (lesson.stage === 3) {
+    tierLabel = 'Chuyên KHTN';
+    tierTone = 'khtn';
+  } else if (lesson.difficulty === 'Phân loại 8–10') {
+    tierLabel = 'Lấy 9–10đ';
+    tierTone = 'advanced';
+  } else if (lesson.difficulty === 'Nâng cao') {
+    tierLabel = 'Chắc mốc 8,5–9đ';
+    tierTone = 'target';
+  }
+
+  return {
+    subjectLabel: subjectObj?.shortLabel || lesson.subject || '',
+    partLabel: partObj?.shortLabel || cleanGroup,
+    tierLabel,
+    tierTone,
+  };
+}

@@ -84,6 +84,8 @@ export default function App() {
   const [activeLessonId, setActiveLessonId] = useState(null);
   const [roadmapStageFilter, setRoadmapStageFilter] = useState('all');
   const [roadmapBranchFilter, setRoadmapBranchFilter] = useState('all');
+  const [roadmapSubjectFilter, setRoadmapSubjectFilter] = useState('all');
+  const [roadmapPartFilter, setRoadmapPartFilter] = useState('all');
   const [studioPresetId, setStudioPresetId] = useState('hh-1');
   const [activeLabTarget, setActiveLabTarget] = useState({ labId: 'parabola', presetId: 'co-ban' });
   const [lookupSubtab, setLookupSubtab] = useState('formulas'); // 'formulas' | 'mistakes' | 'reflex45s' | 'settings'
@@ -152,6 +154,8 @@ export default function App() {
     if (tabId === 'roadmap') {
       setRoadmapStageFilter('all');
       setRoadmapBranchFilter('all');
+      setRoadmapSubjectFilter('all');
+      setRoadmapPartFilter('all');
     }
     if (typeof window !== 'undefined') {
       const targetPath = tabId === 'geometry-studio' ? '/geometry-studio' : '/';
@@ -182,6 +186,35 @@ export default function App() {
   const handleOpenBranchRoadmap = useCallback((branchId) => {
     setRoadmapBranchFilter(branchId || 'all');
     setRoadmapStageFilter('all');
+    if (branchId === 'so-dai-so' || branchId === 'so-hinh-toi-uu') {
+      setRoadmapSubjectFilter('toan-so');
+      setRoadmapPartFilter('all');
+    } else if (branchId === 'khtn-so-hoc') {
+      setRoadmapSubjectFilter('toan-khtn');
+      setRoadmapPartFilter('khtn-sh');
+    } else if (branchId === 'khtn-dai-so-bdt') {
+      setRoadmapSubjectFilter('toan-khtn');
+      setRoadmapPartFilter('all');
+    } else if (branchId === 'khtn-hinh-to-hop') {
+      setRoadmapSubjectFilter('toan-khtn');
+      setRoadmapPartFilter('all');
+    } else if (branchId === 'van-chien-thuat') {
+      setRoadmapSubjectFilter('ngu-van');
+      setRoadmapPartFilter('all');
+    } else {
+      setRoadmapSubjectFilter('all');
+      setRoadmapPartFilter('all');
+    }
+    setActiveTab('roadmap');
+    setActiveLessonId(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleOpenStudyPart = useCallback((subjectId = 'all', partId = 'all') => {
+    setRoadmapBranchFilter('all');
+    setRoadmapStageFilter('all');
+    setRoadmapSubjectFilter(subjectId || 'all');
+    setRoadmapPartFilter(partId || 'all');
     setActiveTab('roadmap');
     setActiveLessonId(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -373,6 +406,7 @@ export default function App() {
             onChangeExamTargetDate={setExamTargetDate}
             onOpenLesson={handleOpenLesson}
             onOpenBranch={handleOpenBranchRoadmap}
+            onOpenStudyPart={handleOpenStudyPart}
             onNavigateTab={handleSelectTab}
             onOpenLab={handleOpenLab}
           />
@@ -383,6 +417,8 @@ export default function App() {
             notesMap={notesMap}
             initialStage={roadmapStageFilter}
             initialBranch={roadmapBranchFilter}
+            initialSubject={roadmapSubjectFilter}
+            initialPart={roadmapPartFilter}
             onOpenLesson={handleOpenLesson}
           />
         ) : activeTab === 'lab-hub' || activeTab === 'lab' ? (

@@ -17,9 +17,11 @@ import { CURRICULUM, compareLessonId } from '../data/curriculum';
 import { TOPIC_GUIDES } from '../data/topicGuides';
 import {
   ACADEMIC_BRANCHES,
+  STUDY_SUBJECTS,
   formatLatexExpression,
   getCardPreviewSentence,
   getDefaultTrackForLesson,
+  getLessonBadgeMeta,
   matchesTargetMode,
 } from '../utils/studyEngine';
 import MathMarkdown from '../components/MathMarkdown';
@@ -58,6 +60,7 @@ export function Dashboard({
   onChangeExamTargetDate,
   onOpenLesson,
   onOpenBranch,
+  onOpenStudyPart,
   onNavigateTab,
   onOpenLab,
 }) {
@@ -159,6 +162,16 @@ export function Dashboard({
     });
   }, []);
 
+  const recommendedBadge = useMemo(
+    () => getLessonBadgeMeta(recommendedLesson),
+    [recommendedLesson]
+  );
+
+  const quickPickSubjects = useMemo(
+    () => STUDY_SUBJECTS.filter((s) => matchesTargetMode(s.track, targetMode)),
+    [targetMode]
+  );
+
   const activeFlash = flashCards[flashIdx % Math.max(1, flashCards.length)];
   const daysRemaining = useMemo(() => getDaysUntil(examTargetDate), [examTargetDate]);
 
@@ -233,15 +246,13 @@ export function Dashboard({
             <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6">
               <div className="space-y-2 min-w-0">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="volt-pill inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 font-mono text-[11px] uppercase tracking-tight">
-                    <span>{recommendedLesson.id.toUpperCase()}</span>
+                  <span className="volt-pill inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 font-mono text-[11px] tracking-tight">
+                    <span>{recommendedBadge.subjectLabel}</span>
                     <span aria-hidden="true">·</span>
-                    <span>
-                      {recommendedLesson.part === 1 ? 'KHTN' : 'SỞ HN'}
-                    </span>
+                    <span>{recommendedBadge.partLabel}</span>
                   </span>
                   <span className="font-semibold text-[var(--text-secondary)]">
-                    Gợi ý học tiếp theo · {recommendedLesson.subject}
+                    Gợi ý học tiếp theo · {recommendedBadge.tierLabel}
                   </span>
                 </div>
                 <h2 className="font-display text-lg sm:text-[20px] font-extrabold tracking-[-0.025em] text-[var(--text-primary)] leading-snug">
@@ -269,6 +280,68 @@ export function Dashboard({
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
+            </div>
+          </section>
+
+          {/* 1.5 Quick Study Picker: Em đang muốn ôn phần nào? */}
+          <section className="notebook-surface p-5 sm:p-6 space-y-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <h2 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
+                  Em đang muốn ôn phần nào?
+                </h2>
+                <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                  Chọn đúng môn và câu thi đang cần ôn — web sẽ mở thẳng danh sách bài theo thứ tự từ dễ đến khó.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onOpenStudyPart?.('all', 'all')}
+                className="text-xs font-semibold text-[var(--brand)] hover:underline whitespace-nowrap"
+              >
+                Xem đủ {overallCounts.total} bài →
+              </button>
+            </div>
+
+            <div className="space-y-3">
+              {quickPickSubjects.map((subj) => (
+                <div key={subj.id} className="space-y-1.5">
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onOpenStudyPart?.(subj.id, 'all')}
+                      className="text-xs font-bold text-[var(--text-primary)] hover:underline decoration-[var(--volt)] decoration-2 underline-offset-4"
+                    >
+                      {subj.label}
+                    </button>
+                    {subj.track === 'khtn' && (
+                      <span className="studio-khtn-stamp rounded-sm px-1.5 py-0.5 text-[10px] leading-none">
+                        Chuyên
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {subj.parts.map((part) => {
+                      const partCount = CURRICULUM.filter(
+                        (c) => subj.match(c) && c.group === part.groupMatch
+                      ).length;
+                      return (
+                        <button
+                          key={part.id}
+                          type="button"
+                          onClick={() => onOpenStudyPart?.(subj.id, part.id)}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-ink)] hover:bg-[var(--volt-soft)] dark:hover:bg-[#22290F] dark:hover:text-[#C8F135] transition-colors"
+                        >
+                          <span>{part.shortLabel}</span>
+                          <span className="font-mono text-[10.5px] text-[var(--text-muted)] tabular-nums">
+                            ({partCount})
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
             </div>
           </section>
 
