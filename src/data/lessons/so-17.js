@@ -184,7 +184,7 @@ $$M \\le \\frac{x + y + z}{2(x + y + z)} = \\frac{1}{2}.$$
       whyBox: [
         {
           step: 'Tại sao tách $16(x^2 + 2y^2 + xy)$ thành $(3x + 5y)^2 + 7(x - y)^2$?',
-          reason: 'Tại điểm rơi $x = y$, căn $\\sqrt{x^2+2y^2+xy} = 2x$. Ta tìm biểu thức bậc nhất $ax + by$ sao cho đạo hàm/tiếp xúc khớp tỉ lệ $x = y$: lấy $4\\sqrt{x^2+2y^2+xy} \\ge 3x + 5y$ (tỉ lệ hệ số $3:5$ giúp phần dư bình phương hết thành $7(x-y)^2 \\ge 0$).',
+          reason: 'Tại điểm rơi $x = y$, căn $\\sqrt{x^2+2y^2+xy} = 2x$. Ta cân bằng hệ số $ax + by$ bằng cách xét bình phương hiệu $(4\\sqrt{x^2+2y^2+xy})^2 - (3x+5y)^2 = 7(x-y)^2 \\ge 0$ để dấu "$=$" rơi đúng tại $x = y$.',
         },
       ],
     },

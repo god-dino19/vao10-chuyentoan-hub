@@ -171,7 +171,7 @@ Vậy $\\frac{DB}{DC} = \\frac{S_{ABD}}{S_{ACD}} = \\frac{\\frac{1}{2}AB \\cdot 
       id: 'hh11a-bt2',
       title: 'Bài 2 (Cặp tia đẳng giác qua phép đối xứng)',
       source: 'Đề luyện thi Chuyên KHTN',
-      statement: `Cho $\\triangle ABC$ nhọn ($AB < AC$) nội tiếp $(O)$, đường cao $AD$, trực tâm $H$. Gọi $E, F$ là hình chiếu của $D$ lên $AC, AB$ và $I$ là trung điểm $EF$? Không: chứng minh $AO \\perp EF$ (với $BE, CF$ là hai đường cao).`,
+      statement: `Cho $\\triangle ABC$ nhọn ($AB < AC$) nội tiếp $(O)$, hai đường cao $BE, CF$ cắt nhau tại $H$. Chứng minh $AO \\perp EF$.`,
       hints: [
         'Chứng minh $BCEF$ nội tiếp để suy ra $\\widehat{AEF} = \\widehat{ABC}$.',
         'Kẻ tiếp tuyến $Ax$ của $(O)$ (nằm cùng phía $C$ đối với $AB$) hoặc dùng $\\widehat{OAC} = 90^\\circ - \\widehat{B}$ để tính góc giữa $AO$ và $EF$.',

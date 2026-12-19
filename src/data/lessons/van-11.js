@@ -153,7 +153,7 @@ Sai lầm chí mạng là lấy khung Dạng 1 lắp vào Dạng 2: đề hỏi 
             task: 'Cắt nghĩa ngắn khái niệm → chỉ rõ biểu hiện thực tế (có thể gắn số liệu) → chỉ ra 2 hệ lụy trực tiếp.',
             tip: 'Tách bạch thực trạng đang diễn ra với hậu quả lâu dài đối với học tập, tâm lý và quan hệ xã hội.',
             sample:
-              'Khảo sát PISA 2025 của OECD cho thấy 59% học sinh 15 tuổi Việt Nam chưa đạt mức đọc hiểu cơ bản, trong khi 69% từng dùng chatbot AI hỗ trợ học tập. Nếu để "biết nhanh" thay cho "hiểu sâu", học sinh sẽ mất dần năng lực lập luận độc lập.',
+              'Khảo sát PISA 2025 của OECD cho thấy 59% học sinh 15 tuổi Việt Nam chưa đạt mức đọc hiểu cơ bản, trong khi 95,9% từng dùng chatbot AI hỗ trợ học tập. Nếu để "biết nhanh" thay cho "hiểu sâu", học sinh sẽ mất dần năng lực lập luận độc lập.',
           },
           {
             id: 'd2-3',

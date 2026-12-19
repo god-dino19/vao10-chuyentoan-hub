@@ -73,7 +73,7 @@ Nhiều học sinh khi cần viết dài lại rơi vào lỗi **nói lặp ý, 
 
 Bàn học của nhiều học sinh hôm nay tồn tại một nghịch lý: chưa bao giờ tìm thông tin dễ đến thế, nhưng cũng hiếm khi ta đủ kiên nhẫn đọc hết một văn bản dài. Sự tiện lợi của trí tuệ nhân tạo (AI) đang kéo theo thói quen "đọc vội" và ngại suy nghĩ. Rèn năng lực tự học và đọc sâu vì thế là yêu cầu cấp thiết với người trẻ.
 
-"Đọc sâu" là biết phân tích, liên kết và phản biện văn bản; còn "tự học" là chủ động tự tìm tòi thay vì chờ lời giải sẵn. Đáng lo là khảo sát PISA 2025 của OECD cho thấy 59% học sinh 15 tuổi Việt Nam chưa đạt mức đọc hiểu cơ bản, trong khi 69% từng dùng chatbot AI hỗ trợ học tập (52% nhờ soạn bài, 47% nhờ tóm tắt). Nếu để "biết nhanh" thay cho "hiểu sâu", học sinh sẽ mất dần năng lực lập luận độc lập và dễ tin vào thông tin sai lệch.
+"Đọc sâu" là biết phân tích, liên kết và phản biện văn bản; còn "tự học" là chủ động tự tìm tòi thay vì chờ lời giải sẵn. Đáng lo là khảo sát PISA 2025 của OECD cho thấy 59% học sinh 15 tuổi Việt Nam chưa đạt mức đọc hiểu cơ bản, trong khi 95,9% từng dùng chatbot AI hỗ trợ học tập (52% nhờ soạn bài, 47% nhờ tóm tắt). Nếu để "biết nhanh" thay cho "hiểu sâu", học sinh sẽ mất dần năng lực lập luận độc lập và dễ tin vào thông tin sai lệch.
 
 Nguyên nhân chủ yếu do video ngắn và công cụ AI rèn bộ não quen chạy nước rút, ngại suy nghĩ chậm. Cùng với đó, áp lực điểm số khiến nhiều bạn chọn cách làm bài nhanh nhất thay vì hiểu bản chất.
 

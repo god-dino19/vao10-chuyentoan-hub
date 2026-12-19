@@ -1,24 +1,23 @@
 import { useRef, useState } from 'react';
 import {
-  Settings as SettingsIcon,
-  Target,
-  Download,
-  Upload,
-  Trash2,
-  CheckCircle2,
   AlertCircle,
+  CheckCircle2,
+  Download,
   HardDrive,
   ShieldAlert,
+  Target,
+  Trash2,
+  Upload,
 } from 'lucide-react';
 import { getLocalDateString } from '../hooks/useProgress';
 import { CURRICULUM } from '../data/curriculum';
 
 const GOAL_OPTIONS = [
-  { value: 1, label: '1 bài', desc: 'Khởi động nhẹ nhàng' },
-  { value: 2, label: '2 bài', desc: 'Đều đặn (Khuyên dùng)' },
-  { value: 3, label: '3 bài', desc: 'Tăng tốc ôn luyện' },
+  { value: 1, label: '1 bài', desc: 'Nhẹ nhàng' },
+  { value: 2, label: '2 bài', desc: 'Đều đặn' },
+  { value: 3, label: '3 bài', desc: 'Tăng tốc' },
   { value: 4, label: '4 bài', desc: 'Cường độ cao' },
-  { value: 5, label: '5 bài', desc: 'Nước rút vào 10' },
+  { value: 5, label: '5 bài', desc: 'Nước rút' },
 ];
 
 export function Settings({
@@ -33,15 +32,12 @@ export function Settings({
   onResetData,
 }) {
   const fileInputRef = useRef(null);
-  const [feedback, setFeedback] = useState(null); // { type: 'success' | 'error', message: string }
+  const [feedback, setFeedback] = useState(null);
   const [isImporting, setIsImporting] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
 
-  const completedCount = Object.values(progressMap).filter(
-    (s) => s === 'completed'
-  ).length;
-  const notesCount = Object.values(notesMap).filter((txt) =>
-    Boolean(txt && txt.trim())
-  ).length;
+  const completedCount = Object.values(progressMap).filter((s) => s === 'completed').length;
+  const notesCount = Object.values(notesMap).filter((txt) => Boolean(txt && txt.trim())).length;
 
   const handleSelectGoal = (val) => {
     onChangeDailyGoal?.(val);
@@ -56,12 +52,12 @@ export function Settings({
       onExportData?.();
       setFeedback({
         type: 'success',
-        message: `Đã tải xuống bản sao lưu vao10-hub-backup-${getLocalDateString()}.json thành công!`,
+        message: `Đã xuất bản sao lưu vao10-hub-backup-${getLocalDateString()}.json thành công.`,
       });
     } catch (err) {
       setFeedback({
         type: 'error',
-        message: err?.message || 'Không thể xuất file sao lưu. Vui lòng thử lại.',
+        message: err?.message || 'Không thể xuất file sao lưu.',
       });
     }
   };
@@ -76,14 +72,12 @@ export function Settings({
       await onImportData?.(file);
       setFeedback({
         type: 'success',
-        message: `Khôi phục dữ liệu từ "${file.name}" thành công! Toàn bộ tiến độ và ghi chú đã được nạp lại.`,
+        message: `Khôi phục dữ liệu từ "${file.name}" thành công!`,
       });
     } catch (err) {
       setFeedback({
         type: 'error',
-        message:
-          err?.message ||
-          'File backup không hợp lệ hoặc bị hỏng. Vui lòng kiểm tra lại định dạng .json.',
+        message: err?.message || 'File backup không hợp lệ.',
       });
     } finally {
       setIsImporting(false);
@@ -91,77 +85,49 @@ export function Settings({
   };
 
   const handleReset = () => {
-    const confirmed = window.confirm(
-      'CẢNH BÁO: Bạn có chắc chắn muốn xóa toàn bộ tiến độ học tập, ghi chú cá nhân và sổ tay lỗi sai không?\n\nHành động này không thể hoàn tác nếu bạn chưa xuất file Backup (.json).'
-    );
-    if (!confirmed) return;
-
     onResetData?.();
+    setConfirmReset(false);
     setFeedback({
       type: 'success',
-      message: 'Đã xóa toàn bộ dữ liệu và đưa tiến độ học tập về trạng thái ban đầu.',
+      message: 'Đã đặt lại toàn bộ tiến độ về trạng thái ban đầu.',
     });
   };
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6 pb-10">
-      {/* Header trang Cài đặt */}
-      <section className="bg-white rounded-2xl border-2 border-slate-800 shadow-[4px_4px_0px_0px_#1E293B] p-6">
-        <div className="flex items-start gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 text-[#065F46] flex items-center justify-center shrink-0">
-            <SettingsIcon className="w-6 h-6" />
-          </div>
-          <div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-              Cài đặt &amp; Quản lý dữ liệu
-            </h1>
-            <p className="text-sm text-slate-500 mt-1">
-              Tùy chỉnh nhịp độ ôn luyện hằng ngày và sao lưu toàn bộ hồ sơ học tập trên trình duyệt của bạn.
-            </p>
-          </div>
+    <div className="space-y-6">
+      {feedback && (
+        <div
+          role="status"
+          className={`rounded-xl border px-4 py-3 flex items-start gap-2.5 text-sm font-semibold ${
+            feedback.type === 'success'
+              ? 'border-[var(--mastery-mastered-border)] bg-[var(--mastery-mastered-soft)] text-[var(--mastery-mastered)]'
+              : 'border-[var(--danger-border)] bg-[var(--danger-soft)] text-[var(--danger)]'
+          }`}
+        >
+          {feedback.type === 'success' ? (
+            <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
+          ) : (
+            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+          )}
+          <span>{feedback.message}</span>
         </div>
+      )}
 
-        {/* Thông báo phản hồi thao tác */}
-        {feedback && (
-          <div
-            role="status"
-            className={`mt-5 rounded-xl border px-4 py-3 flex items-start gap-3 text-sm font-semibold ${
-              feedback.type === 'success'
-                ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                : 'bg-rose-50 border-rose-200 text-rose-800'
-            }`}
-          >
-            {feedback.type === 'success' ? (
-              <CheckCircle2 className="w-5 h-5 text-[#10B981] shrink-0 mt-0.5" />
-            ) : (
-              <AlertCircle className="w-5 h-5 text-[#F43F5E] shrink-0 mt-0.5" />
-            )}
-            <span>{feedback.message}</span>
-          </div>
-        )}
-      </section>
-
-      {/* Khối 1: Chỉnh mục tiêu hằng ngày (dailyGoal 1-5 bài/ngày) */}
-      <section className="bg-white rounded-2xl border-2 border-slate-800 shadow-[4px_4px_0px_0px_#1E293B] p-6 space-y-5">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <Target className="w-5 h-5 text-[#065F46]" />
-            <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
+      {/* Daily Goal */}
+      <section className="notebook-surface p-5 sm:p-6 space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Target className="h-5 w-5 text-[var(--brand)]" />
+            <h2 className="text-base font-bold text-[var(--text-primary)]">
               Mục tiêu học tập mỗi ngày
             </h2>
           </div>
-          <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-50 text-[#065F46] border border-emerald-200">
-            Hiện tại: {dailyGoal} bài/ngày
+          <span className="font-mono text-xs font-bold text-[var(--brand)]">
+            {dailyGoal} bài/ngày
           </span>
         </div>
 
-        <p className="text-sm text-slate-600">
-          Chọn số lượng chuyên đề bạn đặt mục tiêu hoàn thành mỗi ngày (từ{' '}
-          <span className="font-mono font-bold">1</span> đến{' '}
-          <span className="font-mono font-bold">5</span> bài/ngày):
-        </p>
-
-        <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
           {GOAL_OPTIONS.map((opt) => {
             const active = dailyGoal === opt.value;
             return (
@@ -169,18 +135,14 @@ export function Settings({
                 key={opt.value}
                 type="button"
                 onClick={() => handleSelectGoal(opt.value)}
-                className={`rounded-xl p-3.5 text-left transition-all cursor-pointer border-2 ${
+                className={`rounded-xl border p-3 text-left transition-colors ${
                   active
-                    ? 'bg-[#065F46] border-[#065F46] text-white shadow-sm -translate-y-0.5'
-                    : 'bg-slate-50/70 border-slate-200 text-slate-800 hover:border-slate-400 hover:bg-white'
+                    ? 'border-[var(--brand)] bg-[var(--brand)] text-[var(--brand-on)]'
+                    : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[var(--border-strong)]'
                 }`}
               >
-                <div className="font-mono text-lg font-extrabold">{opt.label}</div>
-                <div
-                  className={`text-[11px] font-medium mt-1 leading-snug ${
-                    active ? 'text-emerald-100' : 'text-slate-500'
-                  }`}
-                >
+                <div className="font-mono text-base font-bold">{opt.label}</div>
+                <div className={`text-[11px] mt-0.5 ${active ? 'opacity-80' : 'text-[var(--text-muted)]'}`}>
                   {opt.desc}
                 </div>
               </button>
@@ -189,60 +151,55 @@ export function Settings({
         </div>
       </section>
 
-      {/* Khối 2: Sao lưu & Khôi phục dữ liệu */}
-      <section className="bg-white rounded-2xl border-2 border-slate-800 shadow-[4px_4px_0px_0px_#1E293B] p-6 space-y-5">
-        <div className="flex items-center gap-2.5">
-          <HardDrive className="w-5 h-5 text-[#10B981]" />
-          <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
-            Sao lưu &amp; Khôi phục dữ liệu
+      {/* Backup & Restore */}
+      <section className="notebook-surface p-5 sm:p-6 space-y-4">
+        <div className="flex items-center gap-2">
+          <HardDrive className="h-5 w-5 text-[var(--brand)]" />
+          <h2 className="text-base font-bold text-[var(--text-primary)]">
+            Sao lưu &amp; Khôi phục dữ liệu cục bộ
           </h2>
         </div>
 
-        <p className="text-sm text-slate-600 leading-relaxed">
-          Toàn bộ dữ liệu được lưu trữ 100% cục bộ trên trình duyệt (khóa{' '}
-          <code className="font-mono text-xs bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded">
-            algopath_hsg_v1
-          </code>
-          ). Hãy xuất file JSON định kỳ để mang sang máy tính phòng đội tuyển hoặc phòng tránh mất dữ liệu khi xóa lịch sử trình duyệt.
+        <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+          Toàn bộ tiến độ 84 chuyên đề, mức độ làm chủ, ghi chú cá nhân và sổ tay lỗi sai được lưu trên trình duyệt dưới tiền tố khóa{' '}
+          <code className="font-mono text-xs text-[var(--brand)]">vao10_*</code> và tự động giữ nguyên tiến độ cũ.
         </p>
 
-        {/* Tóm tắt dữ liệu đang lưu */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-xl bg-slate-50 border border-slate-200 p-4">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-4 tabular-nums">
           <div>
-            <div className="text-[11px] font-bold uppercase text-slate-400">Đã xong</div>
-            <div className="font-mono text-lg font-extrabold text-slate-900 mt-0.5">
+            <div className="text-[11px] text-[var(--text-muted)]">Thành thạo</div>
+            <div className="font-mono text-lg font-bold text-[var(--text-primary)]">
               {completedCount}/{CURRICULUM.length}
             </div>
           </div>
           <div>
-            <div className="text-[11px] font-bold uppercase text-slate-400">Ghi chú</div>
-            <div className="font-mono text-lg font-extrabold text-slate-900 mt-0.5">
+            <div className="text-[11px] text-[var(--text-muted)]">Ghi chú</div>
+            <div className="font-mono text-lg font-bold text-[var(--text-primary)]">
               {notesCount} bài
             </div>
           </div>
           <div>
-            <div className="text-[11px] font-bold uppercase text-slate-400">Lỗi đã ghi</div>
-            <div className="font-mono text-lg font-extrabold text-slate-900 mt-0.5">
+            <div className="text-[11px] text-[var(--text-muted)]">Sổ tay lỗi</div>
+            <div className="font-mono text-lg font-bold text-[var(--text-primary)]">
               {mistakes.length} mục
             </div>
           </div>
           <div>
-            <div className="text-[11px] font-bold uppercase text-slate-400">Streak</div>
-            <div className="font-mono text-lg font-extrabold text-[#F43F5E] mt-0.5">
+            <div className="text-[11px] text-[var(--text-muted)]">Chuỗi ngày</div>
+            <div className="font-mono text-lg font-bold text-[var(--khtn)]">
               {streak} ngày
             </div>
           </div>
         </div>
 
-        {/* Các nút Xuất / Nhập Backup */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+        <div className="flex flex-col sm:flex-row gap-3">
           <button
             type="button"
             onClick={handleExport}
-            className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#065F46] hover:bg-[#047857] active:translate-y-0.5 text-white px-5 py-3 text-sm font-extrabold shadow-sm transition-all cursor-pointer"
+            className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--brand)] hover:bg-[var(--brand-hover)] px-4 py-2.5 text-sm font-semibold text-[var(--brand-on)]"
           >
-            <Download className="w-4 h-4" />
-            Xuất file Backup (.json)
+            <Download className="h-4 w-4" />
+            <span>Xuất file Backup (.json)</span>
           </button>
 
           <input
@@ -257,35 +214,54 @@ export function Settings({
             type="button"
             disabled={isImporting}
             onClick={() => fileInputRef.current?.click()}
-            className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-slate-50 active:translate-y-0.5 text-slate-900 px-5 py-3 text-sm font-extrabold border-2 border-slate-800 shadow-[3px_3px_0px_0px_#1E293B] transition-all cursor-pointer disabled:opacity-60"
+            className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] disabled:opacity-60"
           >
-            <Upload className="w-4 h-4 text-[#10B981]" />
-            {isImporting ? 'Đang kiểm tra file...' : 'Nhập file Backup (.json)'}
+            <Upload className="h-4 w-4 text-[var(--brand)]" />
+            <span>{isImporting ? 'Đang khôi phục...' : 'Nhập file Backup (.json)'}</span>
           </button>
         </div>
       </section>
 
-      {/* Khối 3: Vùng nguy hiểm - Xóa toàn bộ tiến độ */}
-      <section className="bg-white rounded-2xl border border-rose-200 shadow-sm p-6">
+      {/* Danger Zone (inline confirmation — no window.confirm/alert!) */}
+      <section className="rounded-2xl border border-[var(--danger-border)] bg-[var(--danger-soft)] p-5 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <h2 className="text-base font-extrabold text-[#F43F5E] flex items-center gap-2">
-              <ShieldAlert className="w-5 h-5" />
-              Vùng nguy hiểm
+            <h2 className="text-sm font-bold text-[var(--danger)] flex items-center gap-1.5">
+              <ShieldAlert className="h-4 w-4" />
+              <span>Đặt lại toàn bộ dữ liệu học tập</span>
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600">
-              Đặt lại toàn bộ trạng thái {CURRICULUM.length} bài học, ghi chú cá nhân, chuỗi ngày học và sổ tay lỗi sai về mặc định.
+            <p className="text-xs text-[var(--text-secondary)]">
+              Xóa toàn bộ tiến độ, ghi chú và sổ tay lỗi sai trên trình duyệt hiện tại.
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={handleReset}
-            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-rose-50 hover:bg-[#F43F5E] text-[#F43F5E] hover:text-white border-2 border-[#F43F5E] px-4 py-2.5 text-xs sm:text-sm font-extrabold transition-colors cursor-pointer"
-          >
-            <Trash2 className="w-4 h-4" />
-            Xóa toàn bộ tiến độ
-          </button>
+          {!confirmReset ? (
+            <button
+              type="button"
+              onClick={() => setConfirmReset(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--danger)] px-4 py-2 text-xs font-semibold text-[var(--danger)] hover:bg-[var(--danger)] hover:text-white transition-colors shrink-0"
+            >
+              <Trash2 className="h-4 w-4" />
+              <span>Xóa toàn bộ tiến độ</span>
+            </button>
+          ) : (
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={handleReset}
+                className="rounded-lg bg-[var(--danger)] px-3.5 py-2 text-xs font-semibold text-white"
+              >
+                Xác nhận xóa
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmReset(false)}
+                className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)]"
+              >
+                Hủy
+              </button>
+            </div>
+          )}
         </div>
       </section>
     </div>

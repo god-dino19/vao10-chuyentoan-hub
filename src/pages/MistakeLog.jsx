@@ -3,37 +3,18 @@ import {
   AlertOctagon,
   BookMarked,
   Calendar,
-  Filter,
   PlusCircle,
   Trash2,
 } from 'lucide-react';
-
 import MathMarkdown from '../components/MathMarkdown';
-
-const ERROR_TYPES = [
-  'Số học (Chia hết / Đồng dư / Kẹp)',
-  'Đại số & BĐT (Dấu bằng / Điều kiện)',
-  'Hình học phẳng (Ngộ nhận / Thiếu TH)',
-  'Tổ hợp (Đếm thiếu / Lập luận)',
-  'Toán Sở HN (Tính toán / Đơn vị)',
-  'Ngữ văn 2018 (Đọc hiểu / Diễn đạt / Nghị luận)',
-];
-
-const ERROR_BADGE_STYLES = {
-  'Số học (Chia hết / Đồng dư / Kẹp)': 'bg-orange-50 text-orange-700 border-orange-200',
-  'Đại số & BĐT (Dấu bằng / Điều kiện)': 'bg-purple-50 text-purple-700 border-purple-200',
-  'Hình học phẳng (Ngộ nhận / Thiếu TH)': 'bg-rose-50 text-rose-700 border-rose-200',
-  'Tổ hợp (Đếm thiếu / Lập luận)': 'bg-amber-50 text-amber-800 border-amber-200',
-  'Toán Sở HN (Tính toán / Đơn vị)': 'bg-sky-50 text-sky-700 border-sky-200',
-  'Ngữ văn 2018 (Đọc hiểu / Diễn đạt / Nghị luận)': 'bg-emerald-50 text-emerald-700 border-emerald-200',
-};
+import { MATH_MISTAKE_TAGS } from '../utils/studyEngine';
 
 function getItemProblem(item) {
   return item.problemName || item.title || item.problem || 'Bài tập chưa đặt tên';
 }
 
 function getItemErrorType(item) {
-  return item.errorType || item.type || item.category || ERROR_TYPES[2];
+  return item.errorType || item.type || item.category || MATH_MISTAKE_TAGS[0];
 }
 
 function getItemTakeaway(item) {
@@ -44,20 +25,20 @@ function formatDate(dateStr) {
   if (!dateStr) return null;
   try {
     const d = new Date(dateStr);
-    if (Number.isNaN(d.getTime())) return null;
+    if (Number.isNaN(d.getTime())) return dateStr;
     return d.toLocaleDateString('vi-VN', {
       day: '2-digit',
       month: '2-digit',
       year: 'numeric',
     });
   } catch {
-    return null;
+    return dateStr;
   }
 }
 
 export default function MistakeLog({ mistakes = [], onAddMistake, onDeleteMistake }) {
   const [problemName, setProblemName] = useState('');
-  const [errorType, setErrorType] = useState(ERROR_TYPES[0]);
+  const [errorType, setErrorType] = useState(MATH_MISTAKE_TAGS[0]);
   const [takeaway, setTakeaway] = useState('');
   const [selectedFilter, setSelectedFilter] = useState('ALL');
 
@@ -66,15 +47,21 @@ export default function MistakeLog({ mistakes = [], onAddMistake, onDeleteMistak
     [mistakes]
   );
 
+  // Include both standard 6 Math tags and any legacy tags preserved from previous user data
+  const allFilterTags = useMemo(() => {
+    const set = new Set(MATH_MISTAKE_TAGS);
+    for (const item of safeMistakes) {
+      set.add(getItemErrorType(item));
+    }
+    return Array.from(set);
+  }, [safeMistakes]);
+
   const countsByType = useMemo(() => {
     const counts = {};
-    ERROR_TYPES.forEach((t) => {
-      counts[t] = 0;
-    });
-    safeMistakes.forEach((item) => {
+    for (const item of safeMistakes) {
       const t = getItemErrorType(item);
       counts[t] = (counts[t] || 0) + 1;
-    });
+    }
     return counts;
   }, [safeMistakes]);
 
@@ -87,63 +74,42 @@ export default function MistakeLog({ mistakes = [], onAddMistake, onDeleteMistak
     e.preventDefault();
     if (!problemName.trim() || !takeaway.trim()) return;
 
-    if (onAddMistake) {
-      onAddMistake({
-        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        problemName: problemName.trim(),
-        errorType,
-        takeaway: takeaway.trim(),
-        createdAt: new Date().toISOString(),
-      });
-    }
+    onAddMistake?.({
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      problemName: problemName.trim(),
+      errorType,
+      lessonLearned: takeaway.trim(),
+      createdAt: new Date().toISOString(),
+    });
 
     setProblemName('');
     setTakeaway('');
   };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 px-4 py-6 pb-16">
-      {/* Header */}
-      <header className="rounded-[16px] border-[1.5px] border-slate-200 bg-white p-5 shadow-xs sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-rose-200 bg-rose-50 text-rose-600">
-              <AlertOctagon className="h-6 w-6" />
-            </div>
-            <div>
-              <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
-                Sổ tay lỗi sai
-              </h1>
-              <p className="text-sm text-slate-500">
-                Ghi chép lại các bẫy phòng thi KHTN / Sở Hà Nội &amp; chìa khóa mở bài (hỗ trợ $LaTeX$).
-              </p>
-            </div>
+    <div className="space-y-6">
+      {/* Add Form */}
+      <section className="notebook-surface p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <AlertOctagon className="h-5 w-5 text-[var(--brand)]" />
+            <h2 className="text-base font-bold text-[var(--text-primary)]">
+              Ghi chép bẫy mất điểm mới
+            </h2>
           </div>
-
-          <div className="rounded-xl border-[1.5px] border-slate-200 bg-slate-50 px-4 py-2 text-right">
-            <p className="text-[11px] font-bold tracking-wider text-slate-500 uppercase">
-              Tổng số lỗi đã lưu
-            </p>
-            <p className="font-mono text-xl font-extrabold text-slate-900">{safeMistakes.length}</p>
-          </div>
-        </div>
-      </header>
-
-      {/* Form thêm lỗi mới */}
-      <section className="rounded-[16px] border-[1.5px] border-slate-200 bg-white p-5 shadow-xs sm:p-6">
-        <div className="mb-4 flex items-center gap-2">
-          <PlusCircle className="h-5 w-5 text-[#065F46]" />
-          <h2 className="text-base font-bold text-slate-900">Thêm lỗi sai mới</h2>
+          <span className="font-mono text-xs tabular-nums text-[var(--text-muted)]">
+            Tổng đã lưu: {safeMistakes.length} lỗi
+          </span>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-1.5">
               <label
                 htmlFor="mistake-problem-name"
-                className="mb-1.5 block text-xs font-bold tracking-wide text-slate-700 uppercase"
+                className="block text-xs font-semibold text-[var(--text-secondary)]"
               >
-                Tên bài
+                Bài toán / Câu đề thi
               </label>
               <input
                 id="mistake-problem-name"
@@ -151,39 +117,39 @@ export default function MistakeLog({ mistakes = [], onAddMistake, onDeleteMistak
                 required
                 value={problemName}
                 onChange={(e) => setProblemName(e.target.value)}
-                placeholder="VD: Câu 1 KHTN 2023, Hình học Mô hình 1..."
-                className="w-full rounded-xl border-[1.5px] border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+                placeholder="VD: Câu II.3 Sở HN — Rút gọn căn quên loại x = 1"
+                className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:bg-[var(--bg-surface)] focus:border-[var(--brand)] focus:outline-none"
               />
             </div>
 
-            <div>
+            <div className="space-y-1.5">
               <label
                 htmlFor="mistake-error-type"
-                className="mb-1.5 block text-xs font-bold tracking-wide text-slate-700 uppercase"
+                className="block text-xs font-semibold text-[var(--text-secondary)]"
               >
-                Loại lỗi
+                Nhóm lỗi tự chấm
               </label>
               <select
                 id="mistake-error-type"
                 value={errorType}
                 onChange={(e) => setErrorType(e.target.value)}
-                className="w-full rounded-xl border-[1.5px] border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm font-medium text-[var(--text-primary)] focus:bg-[var(--bg-surface)] focus:border-[var(--brand)] focus:outline-none"
               >
-                {ERROR_TYPES.map((type) => (
-                  <option key={type} value={type}>
-                    {type}
+                {MATH_MISTAKE_TAGS.map((tag) => (
+                  <option key={tag} value={tag}>
+                    {tag}
                   </option>
                 ))}
               </select>
             </div>
           </div>
 
-          <div>
+          <div className="space-y-1.5">
             <label
               htmlFor="mistake-takeaway"
-              className="mb-1.5 block text-xs font-bold tracking-wide text-slate-700 uppercase"
+              className="block text-xs font-semibold text-[var(--text-secondary)]"
             >
-              Bài học rút ra
+              Vì sao mất điểm &amp; Lần sau kiểm tra gì? (Hỗ trợ $LaTeX$)
             </label>
             <textarea
               id="mistake-takeaway"
@@ -191,15 +157,15 @@ export default function MistakeLog({ mistakes = [], onAddMistake, onDeleteMistak
               required
               value={takeaway}
               onChange={(e) => setTakeaway(e.target.value)}
-              placeholder="Tại sao bị lỗi? Lần sau cần kiểm tra điều gì trước khi nộp bài?"
-              className="w-full rounded-xl border-[1.5px] border-slate-200 bg-slate-50/50 p-3.5 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+              placeholder="VD: Khi dùng AM-GM phải kiểm tra a > 0 và chỉ rõ dấu '=' xảy ra khi a = b = 2."
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-3.5 text-sm leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:bg-[var(--bg-surface)] focus:border-[var(--brand)] focus:outline-none"
             />
           </div>
 
           <div className="flex justify-end">
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-xl border-[1.5px] border-slate-900 bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 active:scale-[0.99]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[var(--brand)] hover:bg-[var(--brand-hover)] px-5 py-2.5 text-sm font-semibold text-[var(--brand-on)] transition-colors"
             >
               <PlusCircle className="h-4 w-4" />
               <span>Lưu vào Sổ tay</span>
@@ -208,130 +174,96 @@ export default function MistakeLog({ mistakes = [], onAddMistake, onDeleteMistak
         </form>
       </section>
 
-      {/* Bộ lọc theo Loại lỗi */}
+      {/* Filter Bar */}
       <section className="space-y-4">
-        <div className="rounded-[16px] border-[1.5px] border-slate-200 bg-white p-4 shadow-xs">
-          <div className="mb-2.5 flex items-center gap-2 text-xs font-bold tracking-wide text-slate-500 uppercase">
-            <Filter className="h-3.5 w-3.5" />
-            <span>Lọc theo loại lỗi</span>
-          </div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setSelectedFilter('ALL')}
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+              selectedFilter === 'ALL'
+                ? 'bg-[var(--brand)] text-[var(--brand-on)]'
+                : 'bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            Tất cả ({safeMistakes.length})
+          </button>
 
-          <div className="flex flex-wrap gap-2">
+          {allFilterTags.map((tag) => (
             <button
+              key={tag}
               type="button"
-              onClick={() => setSelectedFilter('ALL')}
-              className={`inline-flex items-center gap-1.5 rounded-xl border-[1.5px] px-3 py-1.5 text-xs font-semibold transition ${
-                selectedFilter === 'ALL'
-                  ? 'border-slate-900 bg-slate-900 text-white'
-                  : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'
+              onClick={() => setSelectedFilter(tag)}
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                selectedFilter === tag
+                  ? 'bg-[var(--brand)] text-[var(--brand-on)]'
+                  : 'bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
-              <span>Tất cả</span>
-              <span
-                className={`rounded-md px-1.5 py-0.5 font-mono text-[11px] ${
-                  selectedFilter === 'ALL'
-                    ? 'bg-white/20 text-white'
-                    : 'bg-slate-100 text-slate-600'
-                }`}
-              >
-                {safeMistakes.length}
-              </span>
+              {tag} ({countsByType[tag] || 0})
             </button>
-
-            {ERROR_TYPES.map((type) => {
-              const isSelected = selectedFilter === type;
-              const count = countsByType[type] || 0;
-              return (
-                <button
-                  key={type}
-                  type="button"
-                  onClick={() => setSelectedFilter(type)}
-                  className={`inline-flex items-center gap-1.5 rounded-xl border-[1.5px] px-3 py-1.5 text-xs font-semibold transition ${
-                    isSelected
-                      ? 'border-[#065F46] bg-[#065F46] text-white'
-                      : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'
-                  }`}
-                >
-                  <span>{type}</span>
-                  <span
-                    className={`rounded-md px-1.5 py-0.5 font-mono text-[11px] ${
-                      isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
-                    }`}
-                  >
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+          ))}
         </div>
 
-        {/* Danh sách thẻ lỗi */}
+        {/* Entries */}
         {filteredMistakes.length === 0 ? (
-          <div className="rounded-[16px] border-[1.5px] border-dashed border-slate-300 bg-white/80 p-10 text-center">
-            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
-              <BookMarked className="h-6 w-6" />
-            </div>
-            <p className="text-sm font-semibold text-slate-700">
+          <div className="notebook-surface border-dashed p-10 text-center space-y-2">
+            <BookMarked className="mx-auto h-7 w-7 text-[var(--text-muted)]" />
+            <p className="text-sm font-semibold text-[var(--text-primary)]">
               {safeMistakes.length === 0
                 ? 'Chưa có lỗi sai nào được ghi lại.'
-                : 'Không có lỗi sai nào thuộc bộ lọc này.'}
+                : 'Không có lỗi sai nào thuộc nhóm này.'}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
-              {safeMistakes.length === 0
-                ? 'Hãy thêm lỗi đầu tiên ở biểu mẫu phía trên để bắt đầu xây dựng sổ tay cá nhân.'
-                : 'Thử chọn "Tất cả" để xem toàn bộ danh sách lỗi đã lưu.'}
+            <p className="text-xs text-[var(--text-muted)]">
+              Hãy thêm lỗi sai đầu tiên hoặc đẩy thẳng các ý thiếu từ Phòng Luyện đề.
             </p>
           </div>
         ) : (
           <div className="space-y-3">
             {filteredMistakes.map((item, idx) => {
               const type = getItemErrorType(item);
-              const badgeStyle =
-                ERROR_BADGE_STYLES[type] || 'bg-slate-100 text-slate-700 border-slate-200';
-              const formattedDate = formatDate(item.createdAt);
+              const formattedDate = formatDate(item.createdAt || item.date);
 
               return (
-                <article
-                  key={item.id ?? idx}
-                  className="rounded-[16px] border-[1.5px] border-slate-200 bg-white p-5 shadow-xs transition hover:border-slate-300"
-                >
+                <article key={item.id ?? idx} className="notebook-surface p-4 sm:p-5">
                   <div className="flex items-start justify-between gap-4">
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          className={`inline-flex items-center rounded-lg border px-2.5 py-0.5 text-xs font-bold ${badgeStyle}`}
-                        >
-                          {type}
-                        </span>
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
+                        <span className="font-semibold text-[var(--mastery-review)]">{type}</span>
                         {item.lessonId && (
-                          <span className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-600">
-                            Bài {item.lessonId}
-                          </span>
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="font-mono font-semibold text-[var(--brand)]">
+                              {item.lessonId}
+                            </span>
+                          </>
                         )}
                         {formattedDate && (
-                          <span className="inline-flex items-center gap-1 text-xs text-slate-400">
-                            <Calendar className="h-3.5 w-3.5" />
-                            <span>{formattedDate}</span>
-                          </span>
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="inline-flex items-center gap-1">
+                              <Calendar className="h-3 w-3" />
+                              {formattedDate}
+                            </span>
+                          </>
                         )}
                       </div>
 
-                      <h3 className="mt-2 text-base font-bold text-slate-900">
+                      <h3 className="text-[15px] font-bold text-[var(--text-primary)]">
                         {getItemProblem(item)}
                       </h3>
 
-                      <div className="mt-2 text-sm leading-relaxed text-slate-700">
+                      <div className="text-sm">
                         <MathMarkdown content={getItemTakeaway(item)} />
                       </div>
                     </div>
 
                     <button
                       type="button"
-                      onClick={() => onDeleteMistake && onDeleteMistake(item.id)}
+                      onClick={() => onDeleteMistake?.(item.id)}
                       title="Xóa ghi chép này"
                       aria-label={`Xóa lỗi ${getItemProblem(item)}`}
-                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-400 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
+                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--danger)] hover:text-[var(--danger)]"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>

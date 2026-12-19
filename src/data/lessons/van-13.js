@@ -70,13 +70,13 @@ export default {
 ### Chủ đề 2: Người trẻ và Công nghệ / Trí tuệ nhân tạo (AI)
 
 4. **Nhóm sinh viên dự án Your Voice (Giải Toàn cầu Intel AI Global Impact Festival 2025):**
-   Ba sinh viên Khoa Công nghệ Thông tin Trường Đại học Lạc Hồng gồm Hoàng Gia Huy, Bùi Xuân Cảnh và Vi Hoài Thương đã dùng công nghệ AI để giải quyết một bài toán nhân sinh rất cụ thể. Nhóm phát triển ứng dụng Your Voice kết hợp thị giác máy tính, học máy và avatar động giúp phiên dịch song phương Ngôn ngữ Ký hiệu Việt Nam (VSL) sang văn bản hoặc giọng nói theo thời gian thực cho hơn 2,5 triệu người khiếm thính, xuất sắc giành Giải Toàn cầu tại Intel AI Global Impact Festival 2025. Câu chuyện của họ cho thấy công nghệ chỉ thực sự có ý nghĩa khi được dẫn dắt bởi lòng thấu cảm và trách nhiệm xã hội của người sáng tạo.
+   Nhóm giảng viên – sinh viên Khoa Công nghệ Thông tin Trường Đại học Lạc Hồng gồm ThS. Bùi Xuân Cảnh cùng hai sinh viên Hoàng Gia Huy và Vi Hoài Thương đã dùng công nghệ AI để giải quyết một bài toán nhân sinh rất cụ thể. Nhóm phát triển ứng dụng Your Voice kết hợp thị giác máy tính, học máy và avatar động giúp phiên dịch song phương Ngôn ngữ Ký hiệu Việt Nam (VSL) sang văn bản hoặc giọng nói theo thời gian thực cho hơn 2,5 triệu người khiếm thính, xuất sắc giành Giải Toàn cầu tại Intel AI Global Impact Festival 2025. Câu chuyện của họ cho thấy công nghệ chỉ thực sự có ý nghĩa khi được dẫn dắt bởi lòng thấu cảm và trách nhiệm xã hội của người sáng tạo.
 
 5. **Đoàn học sinh Việt Nam tại ENJOY AI Global Final 2026:**
    Tháng 12 năm 2026, tại vòng chung kết quốc tế ENJOY AI Global Final 2026 quy tụ hàng nghìn học sinh từ hơn 80 quốc gia và vùng lãnh thổ, 254 học sinh Việt Nam đã thể hiện bản lĩnh làm chủ công nghệ ngay từ bậc phổ thông. Đoàn Việt Nam giành 33 giải thưởng (gồm 7 giải Nhất), nổi bật ở khả năng trực tiếp phân tích yêu cầu, phát hiện lỗi vận hành của robot và phối hợp nhóm điều chỉnh giải pháp trong phòng thi thực chiến. Kết quả này khẳng định khi người trẻ dùng AI và STEM để rèn tư duy giải quyết vấn đề thay vì thụ động tiêu thụ, khoảng cách hội nhập quốc tế sẽ được rút ngắn rõ rệt.
 
 6. **Số liệu khảo sát PISA 2025 về "bệnh đọc vội" và lệ thuộc AI của học sinh Việt Nam (Dẫn chứng cảnh báo):**
-   Khảo sát PISA 2025 do Tổ chức Hợp tác và Phát triển Kinh tế (OECD) công bố tháng 9 năm 2026 đã đưa ra con số đáng suy nghĩ về mặt trái của thói quen lạm dụng công cụ AI trong học tập. Trong khi 69% học sinh 15 tuổi ở Việt Nam từng dùng chatbot AI hỗ trợ việc học — với 52% nhờ soạn thảo bài viết và 47% nhờ tóm tắt văn bản — thì có tới 59% chưa đạt mức đọc hiểu cơ bản, cao gần gấp đôi mức trung bình 31% của các nước OECD. Thực trạng ấy cảnh báo rằng nếu học sinh giao phó quá trình đọc, chọn ý và lập luận cho phần mềm, công nghệ sẽ âm thầm làm suy yếu chính năng lực tư duy độc lập của người dùng.`,
+   Khảo sát PISA 2025 do Tổ chức Hợp tác và Phát triển Kinh tế (OECD) công bố tháng 9 năm 2026 đã đưa ra con số đáng suy nghĩ về mặt trái của thói quen lạm dụng công cụ AI trong học tập. Trong khi 95,9% học sinh 15 tuổi ở Việt Nam từng dùng chatbot AI hỗ trợ việc học — với 52% nhờ soạn thảo bài viết và 47% nhờ tóm tắt văn bản — thì có tới 59% chưa đạt mức đọc hiểu cơ bản, cao gần gấp đôi mức trung bình 31% của các nước OECD. Thực trạng ấy cảnh báo rằng nếu học sinh giao phó quá trình đọc, chọn ý và lập luận cho phần mềm, công nghệ sẽ âm thầm làm suy yếu chính năng lực tư duy độc lập của người dùng.`,
     },
     {
       type: 'mindset',
@@ -97,7 +97,7 @@ export default {
 ### Chủ đề 4: Giữ gìn bản sắc văn hóa và bảo vệ môi trường
 
 10. **Dự án truyền thông văn hóa "Xin chào Việt Nam" (2024–2025):**
-    Khởi động từ tháng 3 năm 2024 bởi một nhóm hơn 10 bạn trẻ do anh Phạm Đức Long làm giám đốc sản xuất, dự án "Xin chào Việt Nam" chọn cách kể lại câu chuyện lịch sử và nghệ thuật chèo, tuồng bằng video hiện đại nhưng tôn trọng nguyên bản. Nhờ nghiên cứu kỹ lưỡng và hợp tác cùng nghệ sĩ, bảo tàng trên nhiều nền tảng số, dự án góp phần đưa lượng khán giả trẻ quan tâm tăng rõ rệt, tỷ lệ khán giả đến một số nhà hát truyền thống hợp tác tăng từ 30% đến hàng trăm phần trăm và lượng khách tham quan Bảo tàng Phụ nữ Việt Nam tăng 20%. Kết quả thực tế đó cho thấy di sản dân tộc không hề kén người trẻ nếu thế hệ mới đủ nghiêm túc tìm hiểu và sáng tạo trong cách truyền tải.
+    Khởi động từ tháng 3 năm 2024 bởi một nhóm hơn 10 bạn trẻ do anh Phạm Đức Long làm giám đốc sản xuất, dự án "Xin chào Việt Nam" chọn cách kể lại câu chuyện lịch sử và nghệ thuật chèo, tuồng bằng video hiện đại nhưng tôn trọng nguyên bản. Nhờ nghiên cứu kỹ lưỡng và hợp tác cùng nghệ sĩ, bảo tàng trên nhiều nền tảng số, dự án góp phần đưa lượng khán giả trẻ quan tâm tăng rõ rệt, tỉ lệ khán giả đến một số nhà hát truyền thống hợp tác tăng từ 30% đến hàng trăm phần trăm và lượng khách tham quan Bảo tàng Phụ nữ Việt Nam tăng 20%. Kết quả thực tế đó cho thấy di sản dân tộc không hề kén người trẻ nếu thế hệ mới đủ nghiêm túc tìm hiểu và sáng tạo trong cách truyền tải.
 
 11. **Ngày hội Việt phục "Bách Hoa Bộ Hành" tại Hà Nội (2024–2026):**
     Từ quy mô gần 500 người năm 2024, Ngày hội Việt phục "Bách Hoa Bộ Hành" tại Hà Nội đã mở rộng lên khoảng 800 đến 1.000 người tham gia trong các mùa năm 2025 và 2026. Đông đảo bạn trẻ khoác lên mình áo dài ngũ thân và nhiều loại cổ phục truyền thống cùng diễu hành qua các tuyến phố cổ, đưa trang phục lịch sử từ hiện vật trưng bày trở thành trải nghiệm văn hóa sống động giữa đời sống đương đại. Hoạt động này khẳng định giữ gìn bản sắc không phải là hoài niệm khép kín mà là đưa giá trị truyền thống bước ra nhịp sống thường nhật bằng niềm tự hào tự nhiên.
@@ -117,7 +117,7 @@ export default {
 3. Đề về **Tinh thần không tự mãn & vượt qua giới hạn bản thân**.`,
       hint: `Nhớ công thức: giữ nguyên Câu 1 & Câu 2 (dữ kiện xác thực), chỉ cần xoay Câu 3 (câu bình luận) bám đúng từ khóa đề bài!`,
       solution: `1. **Lòng biết ơn & Trách nhiệm với quá khứ:** Chọn **Nhóm Skyline ("Tô màu ký ức" – 12.000 ảnh liệt sĩ)** và **Dự án "Xin chào Việt Nam"**. Xoay Câu 3 vào ý *"dùng kỹ năng thời đại mới để gìn giữ ký ức và làm sống lại di sản"*.
-2. **Làm chủ công nghệ AI để phụng sự con người:** Chọn **Nhóm sinh viên Your Voice (Giải Toàn cầu Intel AI 2025, phiên dịch VSL cho 2,5 triệu người khiếm thính)** kết hợp đối sánh với **số liệu cảnh báo PISA 2025 (69% dùng AI nhưng 59% chưa đạt đọc hiểu cơ bản)**.
+2. **Làm chủ công nghệ AI để phụng sự con người:** Chọn **Nhóm sinh viên Your Voice (Giải Toàn cầu Intel AI 2025, phiên dịch VSL cho 2,5 triệu người khiếm thính)** kết hợp đối sánh với **số liệu cảnh báo PISA 2025 (95,9% dùng AI nhưng 59% chưa đạt đọc hiểu cơ bản)**.
 3. **Không tự mãn & vượt qua giới hạn bản thân:** Chọn **Trần Minh Hoàng (HCB IMO 2024 → HCV IMO 2025)** và **Lực sĩ Lê Văn Công (tuổi 40, chấn thương vai vẫn nâng 171 kg giành HCĐ Paralympic Paris 2024)**.`,
       whyBox:
         'Tại sao kỹ năng "xoay trục Câu 3" lại cực kỳ hữu ích trong phòng thi? Bạn chỉ cần thuộc chắc **4–5 dẫn chứng đa năng** (Mùa A Thi, Skyline, Lê Kiến Thành, Hà Nội Xanh, PISA 2025), vào phòng thi gặp bất kỳ đề NLXH nào cũng giữ nguyên dữ kiện Câu 1–2 và xoay Câu 3 bám sát từ khóa đề bài!',
@@ -143,7 +143,7 @@ export default {
         prompt: 'Dẫn chứng nào trong ngân hàng 2023–2026 phù hợp nhất để làm **bằng chứng cảnh báo** cho đề *"Mặt trái của lạm dụng AI trong học tập"*?',
         options: [
           'Ngày hội Việt phục Bách Hoa Bộ Hành',
-          'Khảo sát PISA 2025: 69% học sinh Việt Nam từng dùng chatbot AI nhưng 59% chưa đạt mức đọc hiểu cơ bản',
+          'Khảo sát PISA 2025: 95,9% học sinh Việt Nam từng dùng chatbot AI nhưng 59% chưa đạt mức đọc hiểu cơ bản',
           'Nhóm Skyline phục dựng 12.000 ảnh liệt sĩ',
           'Lực sĩ Lê Văn Công tại Paralympic Paris 2024',
         ],

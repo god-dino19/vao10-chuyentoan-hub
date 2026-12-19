@@ -26,7 +26,7 @@ export default {
     {
       symbol: 'BPT phân thức $\\frac{A}{B} < 0$',
       meaning: 'Phân số nhỏ hơn $0$ khi tử $A$ và mẫu $B$ **trái dấu** ($A > 0, B < 0$ hoặc $A < 0, B > 0$).',
-      tinyExample: '$\\frac{\\sqrt{x}+2}{\\sqrt{x}-2} < 0$: vì $\\sqrt{x}+2 > 0$ nên bắt buộc mẫu $\\sqrt{x}-2 < 0 \\iff x < 4$.',
+      tinyExample: '$\\frac{\\sqrt{x}+2}{\\sqrt{x}-2} < 0$ ($x \\ge 0, x \\neq 4$): vì $\\sqrt{x}+2 > 0$ nên bắt buộc mẫu $\\sqrt{x}-2 < 0 \\iff 0 \\le x < 4$.',
     },
   ],
   warmupExample: {
@@ -41,7 +41,7 @@ export default {
   mistakeCompare: [
     {
       wrong: 'Nhân chéo $\\frac{\\sqrt{x}}{\\sqrt{x}-2} < \\frac{1}{2} \\implies 2\\sqrt{x} < \\sqrt{x} - 2 \\implies \\sqrt{x} < -2$ (vô nghiệm!).',
-      right: 'Chuyển vế quy đồng: $\\frac{\\sqrt{x}}{\\sqrt{x}-2} - \\frac{1}{2} < 0 \\iff \\frac{\\sqrt{x}+2}{2(\\sqrt{x}-2)} < 0 \\implies 0 < x < 4$.',
+      right: 'Chuyển vế quy đồng: $\\frac{\\sqrt{x}}{\\sqrt{x}-2} - \\frac{1}{2} < 0 \\iff \\frac{\\sqrt{x}+2}{2(\\sqrt{x}-2)} < 0 \\implies 0 \\le x < 4$.',
     },
     {
       wrong: 'Phá ngoặc quên đổi dấu: $\\frac{x+\\sqrt{x}-4}{\\sqrt{x}(\\sqrt{x}-2)} - \\frac{\\sqrt{x}-1}{\\sqrt{x}-2} = \\frac{x+\\sqrt{x}-4 - x - \\sqrt{x}}{\\dots}$.',

@@ -152,7 +152,7 @@ Nêu tác dụng của yếu tố kì ảo trong chi tiết trên (khoảng 3–
       id: 'van16-bt2',
       title: 'Bài 2 (Đọc hiểu Văn bản Thông tin đa phương thức)',
       source: 'Thực hành VB Thông tin',
-      statement: `Một bài viết trên cổng thông tin Bộ Y tế sử dụng nhan đề *"Ngủ đủ giấc — Nền tảng bảo vệ trí nhớ tuổi học trò"* kèm theo bảng thống kê thời gian ngủ trung bình của học sinh lớp 9 và đồ thị cột thể hiện tỷ lệ giảm trí nhớ khi thức khuya sau 23h.
+      statement: `Một bài viết trên cổng thông tin Bộ Y tế sử dụng nhan đề *"Ngủ đủ giấc — Nền tảng bảo vệ trí nhớ tuổi học trò"* kèm theo bảng thống kê thời gian ngủ trung bình của học sinh lớp 9 và đồ thị cột thể hiện tỉ lệ giảm trí nhớ khi thức khuya sau 23h.
 Hãy nêu tác dụng của việc kết hợp **nhan đề** và **đồ thị cột** trong văn bản trên.`,
       hints: [
         'Gợi ý 1 (Từ khóa): Nhan đề (khái quát đề tài, định hướng mục đích khuyên nhủ) + Đồ thị (trực quan hóa, tăng tính khách quan xác thực).',

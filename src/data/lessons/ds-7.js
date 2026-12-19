@@ -86,9 +86,9 @@ $$(a_1 + x)(a_2 + x)(a_3 + x) \\le 4(a_1 a_2 a_3 + x)$$`,
 $$\\frac{a_1 + x}{2} \\cdot \\frac{a_2 + x}{2} \\le \\frac{a_1 a_2 + x}{2} \\iff (a_1 + x)(a_2 + x) \\le 2(a_1 a_2 + x)$$
 - Thật vậy, xét hiệu:
 $$2(a_1 a_2 + x) - (a_1 + x)(a_2 + x) = a_1 a_2 - x(a_1 + a_2) + 2x - x^2$$
-$$= (a_1 - 1)(a_2 - 1) + (1 - x)(a_1 - 1 + a_2 - 1 + 1 - x) \\ge 0$$
-  (đúng vì $a_1 \\ge 1,\\; a_2 \\ge 1$ và $1 - x \\ge 0$).
-- Vì $a_1, a_2 \\ge 1$ nên $a_1 a_2 \\ge 1$. Áp dụng bổ đề thêm một lần nữa cho cặp $(a_1 a_2, a_3)$:
+$$= (a_1 - 1)(a_2 - 1) + (1 - x)(a_1 + a_2 - 2) + (1 - x^2) \\ge 0$$
+  (đúng vì $a_1, a_2 \\ge 1$ và $-1 \\le x \\le 1 \\implies 1 - x \\ge 0,\\; 1 - x^2 \\ge 0$).
+- Vì $a_1, a_2 \\ge 1$ nên $a_1 a_2 \\ge 1$, và vì $a_3 \\ge 1,\\; x \\ge -1$ nên $\\frac{a_3 + x}{2} \\ge 0$. Áp dụng bổ đề thêm một lần nữa cho cặp $(a_1 a_2, a_3)$:
 $$\\frac{a_1 + x}{2} \\cdot \\frac{a_2 + x}{2} \\cdot \\frac{a_3 + x}{2} \\le \\frac{a_1 a_2 + x}{2} \\cdot \\frac{a_3 + x}{2} \\le \\frac{a_1 a_2 a_3 + x}{2}$$
 - Nhân cả hai vế với $8$, ta được:
 $$(a_1 + x)(a_2 + x)(a_3 + x) \\le 4(a_1 a_2 a_3 + x) \\quad (\\text{đpcm}).$$`,

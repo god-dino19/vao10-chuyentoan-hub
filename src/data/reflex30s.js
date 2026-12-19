@@ -101,9 +101,9 @@ export const REFLEX_30S_ITEMS = [
   {
     id: 'rx-8',
     subject: 'Toán Sở HN',
-    prompt: 'Làm bể cá không nắp dạng hình hộp chữ nhật đáy vuông cạnh $x\\text{ (m)}$, thể tích $V = 4\\text{ m}^3$. Chi phí đáy $300$ nghìn/m², thành bên $200$ nghìn/m². Tìm $x$ để chi phí nhỏ nhất.',
+    prompt: 'Làm bể cá không nắp dạng hình hộp chữ nhật đáy vuông cạnh $x\\text{ (m)}$, thể tích $V = 4\\text{ m}^3$. Chi phí đáy $200$ nghìn/m², thành bên $200$ nghìn/m². Tìm $x$ để chi phí nhỏ nhất.',
     options: [
-      'Biểu diễn $h = \\frac{4}{x^2}$, lập $T(x) = 300x^2 + \\frac{3200}{x}$, dò điểm rơi rồi tách $(x - x_0)^2(\\dots) \\ge 0$',
+      'Biểu diễn $h = \\frac{4}{x^2}$, lập $T(x) = 200x^2 + \\frac{3200}{x}$, dò điểm rơi rồi tách $(x - x_0)^2(\\dots) \\ge 0$',
       'Dùng ngay bất đẳng thức AM-GM 3 số mà không chứng minh phụ',
       'Lấy đạo hàm $T\'(x) = 0$ để tìm cực trị',
       'Thử các giá trị $x \\in \\{1, 2, 3\\}$ rồi kết luận',
@@ -125,7 +125,7 @@ export const REFLEX_30S_ITEMS = [
       'Dùng bước nhảy Viète để giảm nghiệm',
     ],
     correctIndex: 0,
-    clue: 'Số chính phương $y^2 \\equiv 0, 1, 4 \\pmod 8$; khi $x \\ge 3$ thì $2^x \\equiv 0 \\pmod 8 \implies 57 \\equiv 1 \\pmod 8$, sau đó xét thêm $\\pmod 3$ hoặc $x$ chẵn/lẻ.',
+    clue: 'Số chính phương $y^2 \\equiv 0, 1, 4 \\pmod 8$; khi $x \\ge 3$ thì $2^x \\equiv 0 \\pmod 8 \\implies 57 \\equiv 1 \\pmod 8$, sau đó xét thêm $\\pmod 3$ hoặc $x$ chẵn/lẻ.',
     lessonId: 'sh-3',
   },
   {

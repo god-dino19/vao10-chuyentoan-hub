@@ -72,12 +72,12 @@ export default {
     {
       type: 'theorem',
       title: 'Định lý Đường tròn 9 điểm & Đường thẳng Euler',
-      content: `Cho $\\triangle ABC$ nhọn ngoại tiếp $(O; R)$, trực tâm $H$, trọng tâm $G$, $N_9$ là trung điểm $OH$.
+      content: `Cho $\\triangle ABC$ nhọn nội tiếp $(O; R)$, trực tâm $H$, trọng tâm $G$, $N_9$ là trung điểm $OH$.
 - **9 điểm cùng thuộc đường tròn tâm $N_9$, bán kính $R_9 = \\frac{R}{2}$:**
   1. $3$ chân đường cao: $D, E, F$.
   2. $3$ trung điểm cạnh: $M_a, M_b, M_c$.
   3. $3$ trung điểm các đoạn nối đỉnh với trực tâm: $P_a, P_b, P_c$ (trung điểm $HA, HB, HC$).
-- **Đường thẳng Euler:** $O, G, N_9, H$ thẳng hàng theo thứ tự đó với $HG = 2GO$ và $NO = NH$.
+- **Đường thẳng Euler:** $O, G, N_9, H$ thẳng hàng theo thứ tự đó với $HG = 2GO$ và $N_9O = N_9H$.
 - **Phương tích trực tâm:** $HA \\cdot HD = HB \\cdot HE = HC \\cdot HF = \\frac{1}{2}\\left(R^2 - OH^2\\right)$.`,
     },
     {

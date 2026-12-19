@@ -99,7 +99,7 @@ $$TA^2 = TB \\cdot TC$$
 $$2TP \\cdot TA = TB \\cdot 2TE \\iff TP \\cdot TA = TB \\cdot TE \\iff \\frac{TP}{TB} = \\frac{TE}{TA}$$
 - Xét $\\triangle TPE$ và $\\triangle TBA$ có $\\widehat{ATE}$ chung và $\\frac{TP}{TB} = \\frac{TE}{TA}$, suy ra $\\triangle TPE \\sim \\triangle TBA$ (c.g.c).
 - Do đó $\\widehat{TEP} = \\widehat{TAB}$. Lấy góc kề bù ta được $\\widehat{PEB} = 180^\\circ - \\widehat{TEP} = 180^\\circ - \\widehat{TAB}$, suy ra $\\widehat{PEB} + \\widehat{PAB} = 180^\\circ$.
-- Vì $A$ và $E$ nằm cùng phía đối với đường thẳng $PB$ (do $B$ nằm giữa $T, C$ và $P$ nằm giữa $T, A$), nên tứ giác $APEB$ nội tiếp.`,
+- Vì $A$ và $E$ nằm khác phía đối với đường thẳng $PB$ (do $B$ nằm giữa $T, C$ và $P$ nằm giữa $T, A$), nên tứ giác $APEB$ nội tiếp.`,
       whyBox:
         'Tư duy suy ngược từ kết luận:\n- Muốn chứng minh $APEB$ nội tiếp, ta tìm mối liên hệ giữa $\\widehat{TEP}$ và $\\widehat{TAB}$ (để tổng hai góc đối $\\widehat{PEB} + \\widehat{PAB} = 180^\\circ$).\n- Làm sao liên kết $P, E$ (trung điểm $TA, TC$) với $B, A$? Từ phương tích $TA^2 = TB \\cdot TC$, thay $TA = 2TP$ và $TC = 2TE$ để chuyển thành tỉ số $\\frac{TP}{TB} = \\frac{TE}{TA}$, kích hoạt ngay $\\triangle TPE \\sim \\triangle TBA$ (c.g.c)!',
     },
@@ -147,16 +147,15 @@ $$2TP \\cdot TA = TB \\cdot 2TE \\iff TP \\cdot TA = TB \\cdot TE \\iff \\frac{T
       ],
       solution: `**Bước 1:** Vì $PE$ là đường trung bình của $\\triangle TAC$ nên $PE \\parallel AC$. Theo giả thiết $FG \\parallel AC$, suy ra $PE \\parallel FG \\parallel AC$.
 
-**Bước 2:** Trên đường tròn $(O)$, hai dây cung song song $FG \\parallel AC$ chắn hai cung bằng nhau: $\\wideparen{AF} = \\wideparen{CG}$, suy ra $AG = CF$ và $AF = CG$ (hoặc $\\widehat{CAG} = \\widehat{FGA}$ và $ACFG$ là hình thang cân).
+**Bước 2:** Trên đường tròn $(O)$, hai dây cung song song $FG \\parallel AC$ chắn hai cung bằng nhau: $\\overset{\\frown}{AF} = \\overset{\\frown}{CG}$, suy ra $AG = CF$, $AF = CG$ và $ACFG$ là hình thang cân nội tiếp $(O)$.
 
-**Bước 3:** Do $ACFG$ là hình thang cân nội tiếp $(O)$ nên $\\widehat{TAC} = \\widehat{FGA}$? Chính xác hơn: trong $(O)$, $\\widehat{GAF} = \\widehat{ACF}$ (góc nội tiếp chắn hai cung bằng nhau $\\wideparen{GF}$? Không: $FG \\parallel AC \\implies \\wideparen{AF} = \\wideparen{CG} \\implies \\widehat{ACF} = \\widehat{CAG}$).
-Mặt khác $TA$ là tiếp tuyến của $(O)$ nên $\\widehat{TAB} = \\widehat{ACB}$, còn $T, B, C$ thẳng hàng và $APEB$ nội tiếp. Ta có $\\widehat{AEF} = \\dots$ Từ $\\widehat{TAF} = \\widehat{TAC} + \\widehat{CAF}$ và xét $G$ sao cho $TG$ cắt tại $G$, biến đổi góc trên $(O)$ cho $\\triangle ATG \\sim \\triangle TAF$ hoặc $\\widehat{ATG} = \\widehat{TAF}$.`,
+**Bước 3:** Vì $\\overset{\\frown}{AF} = \\overset{\\frown}{CG}$ nên $\\widehat{ACF} = \\widehat{CAG}$ (hai góc nội tiếp chắn hai cung bằng nhau). Mặt khác $TA$ là tiếp tuyến của $(O)$ nên $\\widehat{TAB} = \\widehat{ACB}$, kết hợp tứ giác nội tiếp $APEB$ và tính chất góc nội tiếp trên $(O)$ suy ra $\\widehat{ATG} = \\widehat{TAF}$, tức $\\triangle ATG \\sim \\triangle TAF$ (g.g), từ đó $TA^2 = TF \\cdot TG$.`,
     },
     {
       id: 'hh3-bt2',
       title: 'Bài 2 (Phương tích tiếp tuyến – cát tuyến kinh điển)',
       source: 'Bài tập chuẩn KHTN',
-      statement: `Từ điểm $S$ nằm ngoài đường tròn $(O)$, kẻ hai tiếp tuyến $SA, SB$ ($A, B$ là tiếp điểm) và cát tuyến $SCD$ ($SC < SD$). Gọi $M = SO \\cap AB$ và $I$ là trung điểm $CD$. Chứng minh $5$ điểm $S, A, I, O, B$ cùng thuộc một đường tròn và $\\widehat{MIA} = \\widehat{MIB}$.`,
+      statement: `Từ điểm $S$ nằm ngoài đường tròn $(O)$, kẻ hai tiếp tuyến $SA, SB$ ($A, B$ là tiếp điểm) và cát tuyến $SCD$ ($SC < SD$, không đi qua $O$). Gọi $M = SO \\cap AB$ và $I$ là trung điểm $CD$. Chứng minh $5$ điểm $S, A, I, O, B$ cùng thuộc một đường tròn và $AB$ là tia phân giác của $\\widehat{CMD}$.`,
       hints: [
         'Chỉ ra $\\widehat{SAO} = \\widehat{SBO} = \\widehat{SIO} = 90^\\circ$ để suy ra $5$ điểm cùng thuộc đường tròn đường kính $SO$.',
         'Dùng $MCOD$ nội tiếp và $OC = OD$ để chứng minh $MI$ hoặc $MA$ là phân giác của $\\widehat{CMD}$.',
@@ -165,11 +164,11 @@ Mặt khác $TA$ là tiếp tuyến của $(O)$ nên $\\widehat{TAB} = \\widehat
 Vì $I$ là trung điểm của dây cung $CD$ (không đi qua $O$) nên $OI \\perp CD \\implies \\widehat{SIO} = 90^\\circ$.
 Suy ra $5$ điểm $S, A, I, O, B$ cùng nằm trên đường tròn đường kính $SO$.
 
-**Bước 2:** Trong đường tròn đường kính $SO$, xét $\\widehat{SAI} = \\widehat{SOI}$? Ta dùng $SAOB$ nội tiếp và $MCOD$ nội tiếp (như Ví dụ Khởi động):
+**Bước 2:** Xét tứ giác nội tiếp $MCOD$ (chứng minh từ $SC \\cdot SD = SA^2 = SM \\cdot SO$):
 Vì $MCOD$ nội tiếp nên $\\widehat{SMC} = \\widehat{SDO}$ và $\\widehat{OMD} = \\widehat{OCD}$.
 Mà $\\triangle OCD$ cân tại $O$ ($OC = OD$) nên $\\widehat{OCD} = \\widehat{ODC} = \\widehat{SDO}$, suy ra $\\widehat{SMC} = \\widehat{OMD}$.
 
-**Bước 3:** Lại có $SO \\perp AB$ tại $M$, nên $\\widehat{CMA} = 90^\\circ - \\widehat{SMC}$ và $\\widehat{DMA} = 90^\\circ - \\widehat{OMD}$ (hoặc $\\widehat{IMB}$ đối xứng). Suy ra $MA$ (tức $AB$) là phân giác trong của $\\widehat{CMD}$.`,
+**Bước 3:** Lại có $SO \\perp AB$ tại $M$, nên $\\widehat{CMA} = 90^\\circ - \\widehat{SMC} = 90^\\circ - \\widehat{OMD} = \\widehat{DMA}$. Suy ra $MA$ (tức $AB$) là tia phân giác trong của $\\widehat{CMD}$ (đpcm).`,
     },
   ],
   mindMap: {

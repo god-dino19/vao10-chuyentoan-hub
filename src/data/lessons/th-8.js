@@ -145,7 +145,7 @@ export default {
       },
       {
         id: 'th8-q3',
-        prompt: 'Trên mặt phẳng tọa độ $Oxy$, cần chọn tối thiểu bao nhiêu điểm nguyên để chắc chắn tồn tại $3$ điểm tạo thành tam giác có trọng tâm cũng là điểm nguyên?',
+        prompt: 'Trên mặt phẳng tọa độ $Oxy$, cần chọn tối thiểu bao nhiêu điểm nguyên (không có $3$ điểm nào thẳng hàng) để chắc chắn tồn tại $3$ điểm tạo thành tam giác có trọng tâm cũng là điểm nguyên?',
         options: ['$5$', '$7$', '$9$', '$10$'],
         correctIndex: 2,
         explanation: 'Xét $9$ lớp số dư $(x \\bmod 3, y \\bmod 3)$: hoặc có $3$ điểm cùng lớp (tổng tọa độ chia hết $3$), hoặc đủ $3$ lớp khác nhau có tổng chia hết $3$; đáp án kinh điển là $9$ điểm (chứng minh bằng Dirichlet 2 tầng trên $\\bmod 3$).',

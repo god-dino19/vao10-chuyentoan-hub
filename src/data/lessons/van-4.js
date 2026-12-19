@@ -20,7 +20,7 @@ export default {
     {
       symbol: 'Phương tiện phi ngôn ngữ',
       meaning: 'Các yếu tố không phải chữ viết thuần túy như biểu đồ, bảng số liệu, hình ảnh, infographic.',
-      example: 'Biểu đồ PISA 2025 cho thấy 69% học sinh dùng AI nhưng 59% chưa đạt mức đọc hiểu cơ bản.',
+      example: 'Biểu đồ PISA 2025 cho thấy 95,9% học sinh dùng AI nhưng 59% chưa đạt mức đọc hiểu cơ bản.',
     },
   ],
   warmupExample: {
@@ -86,7 +86,7 @@ export default {
 > *(Trích Báo Nhân Dân điện tử, ngày 20/4/2026)*
 >
 > **Dữ liệu biểu đồ khảo sát PISA 2025 (OECD công bố tháng 9/2026) đi kèm:**
-> - **69%** học sinh 15 tuổi ở Việt Nam từng dùng chatbot AI hỗ trợ học tập (**52%** nhờ soạn thảo bài viết, **47%** nhờ tóm tắt văn bản).
+> - **95,9%** học sinh 15 tuổi ở Việt Nam từng dùng chatbot AI hỗ trợ học tập (**52%** nhờ soạn thảo bài viết, **47%** nhờ tóm tắt văn bản).
 > - **59%** học sinh Việt Nam chưa đạt mức đọc hiểu cơ bản trong PISA 2025 (so với mức trung bình **31%** của các nước OECD).
 
 **Câu 1 (0,5 điểm):** Xác định phần sa-pô của văn bản trên và nêu một chức năng chính của phần sa-pô đó.
@@ -95,7 +95,7 @@ export default {
 **Câu 4 (1,0 điểm):** Việc kết hợp trích dẫn ý kiến chuyên gia (TS Nguyễn Thị Ngọc Minh) với biểu đồ số liệu khảo sát PISA 2025 mang lại hiệu quả gì cho văn bản?
 **Câu 5 (1,0 điểm):** Em có đồng tình với nhận định *"AI có thể đưa ra câu trả lời sau vài giây, nhưng không thể thay thế quá trình con người tự suy nghĩ"* không? Hãy nêu một thói quen học tập cụ thể em sẽ duy trì để không rơi vào "bệnh đọc vội".`,
       hint: `- Câu 1: Sa-pô là đoạn in đậm ngay dưới nhan đề.
-- Câu 2: Chỉ cần ghi đúng 1 cặp số liệu tương phản (xuất bản 51 nghìn đầu sách/500 triệu bản in vs đọc tự nguyện 1 cuốn/năm; HOẶC 69% dùng AI vs 59% chưa đạt đọc hiểu cơ bản).
+- Câu 2: Chỉ cần ghi đúng 1 cặp số liệu tương phản (xuất bản 51 nghìn đầu sách/500 triệu bản in vs đọc tự nguyện 1 cuốn/năm; HOẶC 95,9% dùng AI vs 59% chưa đạt đọc hiểu cơ bản).
 - Câu 3: So sánh bản chất "biết nhanh" (bề mặt, thụ động, ảo giác đã hiểu) vs "hiểu sâu" (tự phân tích, liên kết, phản biện).
 - Câu 4: Tách tác dụng của 2 yếu tố: Ý kiến chuyên gia (nền tảng học thuật, lý giải bản chất) + Biểu đồ số liệu (trực quan, khách quan, sức nặng cảnh báo).`,
       solution: `**Đáp án ngắn gọn, trúng từ khóa chấm điểm:**
@@ -107,7 +107,7 @@ export default {
 - **Câu 2 (Nhận biết – 0,5đ):**
   - Đối chiếu đúng **1 cặp số liệu tương phản** (0,5đ):
     - *Cách 1:* Năm 2025 thị trường có hơn 51 nghìn xuất bản phẩm và hơn 500 triệu bản in, nhưng mức đọc tự nguyện chỉ khoảng 1 cuốn/người/năm (và 26% dân số không đọc sách).
-    - *Cách 2:* 69% học sinh Việt Nam dùng chatbot AI hỗ trợ học tập (52% nhờ soạn bài, 47% nhờ tóm tắt), nhưng 59% chưa đạt mức đọc hiểu cơ bản trong PISA 2025 so với trung bình OECD 31%.
+    - *Cách 2:* 95,9% học sinh Việt Nam dùng chatbot AI hỗ trợ học tập (52% nhờ soạn bài, 47% nhờ tóm tắt), nhưng 59% chưa đạt mức đọc hiểu cơ bản trong PISA 2025 so với trung bình OECD 31%.
 
 - **Câu 3 (Thông hiểu – 1,0đ):**
   - Phân biệt hai khái niệm để vạch rõ mặt trái của sự tiện lợi công nghệ:

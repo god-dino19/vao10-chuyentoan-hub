@@ -54,7 +54,7 @@ export default {
     {
       type: 'theorem',
       title: 'Kiến thức cốt lõi',
-      content: `- **Phương pháp $\\Delta$:** Phương trình $ay^2 + by + c = 0$ ($a \\ne 0$) có nghiệm nguyên khi và chỉ khi $\\Delta = b^2 - 4ac \\ge 0$ và $\\Delta$ là số chính phương (cộng thêm điều kiện $a \\mid -b \\pm \\sqrt{\\Delta}$).
+      content: `- **Phương pháp $\\Delta$:** Phương trình $ay^2 + by + c = 0$ ($a \\ne 0$) có ít nhất một nghiệm nguyên khi và chỉ khi $\\Delta = b^2 - 4ac \\ge 0$, $\\Delta$ là số chính phương, và ít nhất một trong hai giá trị $-b + \\sqrt{\\Delta}$ hoặc $-b - \\sqrt{\\Delta}$ chia hết cho $2a$ (có cả hai nghiệm nguyên khi cả hai giá trị đều chia hết cho $2a$).
 - **Kỹ thuật nhân $4$ tạo hiệu hai bình phương:** Khi gặp phương trình bậc $2$ hai ẩn không có hệ số chẵn ở $xy$ hoặc $x$, nhân hai vế với $4$ (hoặc hằng số phù hợp) để hoàn thành bình phương $A^2 - B^2 = C$, rồi xét ước của $C$.
 - **Mẹo giảm một nửa trường hợp:** $(A - B)$ và $(A + B)$ luôn **cùng tính chẵn lẻ** (vì hiệu của chúng là $2B$ chẵn), và với $A, B \\ge 0$ thì $A + B \\ge |A - B|$.`,
     },

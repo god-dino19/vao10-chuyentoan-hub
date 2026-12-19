@@ -174,7 +174,7 @@ $$9^x - 7^x = 2^y$$`,
       id: 'sh7-bt2',
       title: 'Bài 2 (LTE cho p lẻ)',
       source: 'Ôn thi Số học KHTN',
-      statement: `Tìm tất cả các số nguyên dương $n$ sao cho $3^n - 1$ chia hết cho $2^n$ (hoặc tìm $n$ nguyên dương để $4^n + 1$ chia hết cho $3$? Tốt hơn: tìm $v_3(10^n - 1)$ theo $n$). Tính $v_3(10^{27} - 1)$ và tìm số nguyên dương $k$ lớn nhất sao cho $3^k \\mid (10^{27} - 1)$.`,
+      statement: `Tính $v_3(10^{27} - 1)$ và tìm số nguyên dương $k$ lớn nhất sao cho $3^k \\mid (10^{27} - 1)$.`,
       hints: [
         'Gợi ý 1 (Hướng mở): Kiểm tra điều kiện LTE cho $p = 3$ với $x = 10, y = 1$.',
         'Gợi ý 2 (Nút thắt): Vì $3 \\mid (10 - 1) = 9$ và $3 \\nmid 10, 1$, áp dụng $v_3(10^{27} - 1^{27}) = v_3(9) + v_3(27)$.',

@@ -22,7 +22,7 @@ export default {
     {
       symbol: 'Bước nhảy Viète ($y_2 = kx - y_1$)',
       meaning: 'Coi phương trình là bậc 2 theo $y$: $y^2 - kxy + (x^2 + \\dots) = 0$. Nếu đã có 1 nghiệm $y_1$, nghiệm thứ hai là $y_2 = kx - y_1$ (vẫn là số nguyên!) nhưng nhỏ hơn $y_1$, giúp "nhảy lùi" về cặp nhỏ nhất.',
-      tinyExample: 'Từ $y^2 - 3xy + x^2 = 0$, nếu $(x, y_1) = (1, 2)$ thì $y_2 = 3(1) - 2 = 1$ (nhỏ hơn!).',
+      tinyExample: 'Từ $y^2 - 3xy + x^2 + 1 = 0$, nếu $(x, y_1) = (1, 2)$ thì $y_2 = 3(1) - 2 = 1$ (nhỏ hơn!).',
     },
   ],
   warmupExample: {

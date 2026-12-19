@@ -161,7 +161,8 @@ $$x^2 y^2 + 4 = 4x^2 + y^2 + 3x + 3y$$`,
 $$x^2 y^2 + 4xy + 4 = (4x^2 + 4xy + y^2) + 3x + 3y \\iff (xy + 2)^2 = (2x + y)^2 + 3x + 3y.$$
 - Vì $x, y \\ge 1$ nên $3x + 3y > 0$ và $3x + 3y < 8x + 4y + 4 = 4(2x + y) + 4$.
 - Do đó $(2x + y)^2 < (xy + 2)^2 < (2x + y + 2)^2$.
-- Suy ra $xy + 2 = 2x + y + 1 \\iff (x - 1)(y - 1) = 0$... *(từ đó kiểm tra trường hợp và đối chiếu: kiểm tra lại đề gốc với $x=2, y=3$: $36 + 4 = 16 + 9 + 6 + 9 = 40$ đúng; giải $(xy+2)^2 = (2x+y+1)^2$: $3x+3y = 4x+2y+1 \\iff y = x+1$, thế vào $(xy+2)$ với $(2x+y+1)$ cho $x(x+1)+2 = 3x+2 \\iff x^2 - 2x = 0 \\implies x = 2, y = 3$)*.`,
+- Suy ra $xy + 2 = 2x + y + 1 \\iff xy - 2x - y + 1 = 0 \\iff (x - 1)(y - 2) = 1$.
+- Vì $x, y \\in \\mathbb{N}^*$ nên $x - 1 \\ge 0$, bắt buộc $x - 1 = 1$ và $y - 2 = 1 \\iff x = 2,\\; y = 3$. Thử lại: $36 + 4 = 16 + 9 + 6 + 9 = 40$ (đúng). Vậy $(x; y) = (2; 3)$.`,
     },
     {
       id: 'sh4-bt2',

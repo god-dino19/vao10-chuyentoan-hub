@@ -28,7 +28,7 @@ export const QUICK_QUIZZES_CHUYEN = {
         prompt: 'Để chứng minh một biểu thức nguyên $A$ chia hết cho $30$, cần chứng minh $A$ chia hết cho bộ ba số nào?',
         options: ['$2, 3, 5$', '$5$ và $6$', '$3$ và $10$', 'Cả A, B, C đều đúng vì các cặp đều nguyên tố cùng nhau'],
         correctIndex: 3,
-        explanation: '$\\gcd(2,3,5)=1$, $\\gcd(5,6)=1$, $\\gcd(3,10)=1$ nên cách tách nào cũng suy ra chia hết cho $30$.',
+        explanation: '$2, 3, 5$ đôi một nguyên tố cùng nhau, $\\gcd(5,6)=1$, $\\gcd(3,10)=1$ nên cách tách nào cũng suy ra chia hết cho $30$.',
       },
       {
         id: 'sh2-q2',
@@ -318,7 +318,7 @@ export const QUICK_QUIZZES_CHUYEN = {
         prompt: 'Muốn đánh giá $\\sqrt{a} \\le \\dots$ đạt dấu bằng tại $a = \\frac{1}{4}$ bằng AM-GM $2$ số, ta viết:',
         options: [
           '$\\sqrt{a \\cdot 1} \\le \\frac{a + 1}{2}$',
-          '$\\sqrt{a \\cdot \\frac{1}{4}} \\le \\frac{a + \\frac{1}{4}}{2} \\iff \\sqrt{a} \\le 2a + \\frac{1}{2}$? (Chính xác: $\\frac{1}{2}\\sqrt{a} \\le \\frac{a+1/4}{2} \\implies \\sqrt{a} \\le a + \\frac{1}{4}$)',
+          '$\\sqrt{a \\cdot \\frac{1}{4}} \\le \\frac{a + \\frac{1}{4}}{2} \\iff \\sqrt{a} \\le a + \\frac{1}{4}$',
           '$\\sqrt{a \\cdot 4} \\le \\frac{a + 4}{2}$',
           '$\\sqrt{a} \\le a$',
         ],
@@ -425,15 +425,15 @@ export const QUICK_QUIZZES_CHUYEN = {
     questions: [
       {
         id: 'hh2-q1',
-        prompt: 'Trên đường thẳng Euler ($O, G, N_9, H$), đẳng thức vectơ nào đúng?',
+        prompt: 'Trên đường thẳng Euler (với $O, G, N_9, H$ thẳng hàng theo thứ tự $O - G - N_9 - H$), hệ thức độ dài nào đúng?',
         options: [
-          '$\\overrightarrow{OH} = 2\\overrightarrow{OG}$',
-          '$\\overrightarrow{OH} = 3\\overrightarrow{OG} = 2\\overrightarrow{ON_9}$',
-          '$\\overrightarrow{OG} = 3\\overrightarrow{OH}$',
+          '$OH = 2OG$',
+          '$OH = 3OG = 2ON_9$ (tức $GH = 2GO$ và $N_9$ là trung điểm $OH$)',
+          '$OG = 3OH$',
           '$N_9$ trùng $G$',
         ],
         correctIndex: 1,
-        explanation: '$N_9$ là trung điểm $OH$ và $G$ chia $OH$ theo tỉ số $OG = \\frac{1}{3}OH$.',
+        explanation: '$N_9$ là trung điểm $OH$ và $G$ nằm trên đoạn $OH$ thỏa $OG = \\frac{1}{3}OH$ (hay $GH = 2GO$).',
       },
       {
         id: 'hh2-q2',
@@ -548,7 +548,7 @@ export const QUICK_QUIZZES_CHUYEN = {
       {
         id: 'hh7-q2',
         prompt: 'Điểm Miquel $K$ của $\\triangle ABC$ với $D \\in AC, E \\in AB, M \\in BC$ là giao điểm của:',
-        options: ['Ba đường cao', 'Ba đường tròn $(ABM), (ACM), (ADE)$', 'Ba trung tuyến', 'Ba phân giác'],
+        options: ['Ba đường cao', 'Ba đường tròn $(ADE), (BEM), (CDM)$', 'Ba trung tuyến', 'Ba phân giác'],
         correctIndex: 1,
         explanation: 'Giao điểm thứ hai của hai đường tròn bất kỳ trong bộ ba đường tròn cũng nằm trên đường tròn thứ ba.',
       },
@@ -560,7 +560,7 @@ export const QUICK_QUIZZES_CHUYEN = {
     questions: [
       {
         id: 'hh8-q1',
-        prompt: 'Khi cần tìm giá trị lớn nhất của tổng $MA + MB$ với $M$ chạy trên đường thẳng $d$ hoặc đường tròn $(O)$, công cụ hay dùng nhất là:',
+        prompt: 'Khi cần tìm giá trị nhỏ nhất của tổng $MA + MB$ với $M$ chạy trên đường thẳng $d$ ($A, B$ cùng phía so với $d$), công cụ hay dùng nhất là:',
         options: [
           'Lấy đối xứng một điểm qua $d$ rồi dùng BĐT tam giác',
           'Tính tọa độ $M$',

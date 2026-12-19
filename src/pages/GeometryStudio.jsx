@@ -1346,16 +1346,16 @@ export default function GeometryStudio({ initialPresetId = 'hh-1' }) {
       {/* Studio Top Bar */}
       <div className="card-hub px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#065F46] to-[#0F766E] text-white flex items-center justify-center shadow-xs">
+          <div className="w-8 h-8 rounded-xl bg-[var(--brand)] text-[var(--brand-on)] flex items-center justify-center shadow-xs">
             <Compass className="w-4 h-4" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight">
+              <h1 className="text-sm sm:text-base font-extrabold text-[var(--text-primary)] tracking-tight">
                 Xưởng Hình học Phẳng
               </h1>
               {currentPreset && (
-                <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-[#065F46] dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-border)]">
                   {currentPreset.badge}
                 </span>
               )}

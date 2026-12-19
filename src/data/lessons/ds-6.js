@@ -61,7 +61,7 @@ export default {
       content: `- **Bất đẳng thức Hölder 3 dãy:** Với các số thực dương $a_i, b_i, c_i$:
 $$\\left(\\sum_{i=1}^n a_i^3\\right)\\left(\\sum_{i=1}^n b_i^3\\right)\\left(\\sum_{i=1}^n c_i^3\\right) \\ge \\left(\\sum_{i=1}^n a_i b_i c_i\\right)^3$$
 - **AM-GM $3$ số tại điểm rơi $a = k$:**
-  - Để khử $\\sqrt{a^2}$ (hoặc $\\sqrt[3]{a^2 k}$): viết $\\sqrt{a^2} = \\frac{1}{\\sqrt{k}} \\sqrt{a \\cdot a \\cdot k} \\le \\frac{1}{\\sqrt{k}} \\cdot \\frac{2a + k}{3}$.
+  - Để khử $\\sqrt[3]{a^2}$ (với $a, k > 0$): viết $\\sqrt[3]{a^2} = \\frac{1}{\\sqrt[3]{k}} \\sqrt[3]{a \\cdot a \\cdot k} \\le \\frac{1}{\\sqrt[3]{k}} \\cdot \\frac{2a + k}{3}$.
   - Để chặn trên $(2a + k)(M - a)^2$: nhân hệ số cho biến $a$ ở hai thừa số triệt tiêu nhau khi cộng (ví dụ $(4a+1) + (4-2a) + (4-2a) = 9$, hằng số!).`,
     },
     {
@@ -97,7 +97,7 @@ $$P = \\frac{\\sqrt{a}}{(2 - a)^2(2a + 5)} + \\frac{\\sqrt{b}}{(2 - b)^2(2b + 5)
   Làm tương tự cho $b, c$ rồi cộng theo vế (với $a + b + c = \\frac{3}{2}$):
   $$\\sum \\frac{\\sqrt{a}}{(2 - a)^2(2a + 5)} \\ge \\frac{2\\sqrt{2}}{27}(a + b + c) = \\frac{2\\sqrt{2}}{27} \\cdot \\frac{3}{2} = \\frac{\\sqrt{2}}{9}.$$
 - **Bước 3 (Chứng minh và áp dụng BĐT cộng mẫu Engel cho $3$ số):**
-  Với các số dương $y_1, y_2, y_3$, theo Bunyakovsky: $(1 + 1 + 1)(y_1 + y_2 + y_3) \\ge (1+1+1)^2 \\implies \\frac{1}{y_1} + \\frac{1}{y_2} + \\frac{1}{y_3} \\ge \\frac{9}{y_1 + y_2 + y_3}$.
+  Với các số dương $y_1, y_2, y_3$, theo Bunyakovsky: $\\left(\\frac{1}{y_1} + \\frac{1}{y_2} + \\frac{1}{y_3}\\right)(y_1 + y_2 + y_3) \\ge (1+1+1)^2 = 9 \\implies \\frac{1}{y_1} + \\frac{1}{y_2} + \\frac{1}{y_3} \\ge \\frac{9}{y_1 + y_2 + y_3}$.
   Áp dụng cho $\\sum \\frac{1}{a + b + \\frac{1}{2}}$:
   $$\\frac{1}{a + b + \\frac{1}{2}} + \\frac{1}{b + c + \\frac{1}{2}} + \\frac{1}{c + a + \\frac{1}{2}} \\ge \\frac{9}{2(a + b + c) + \\frac{3}{2}} = \\frac{9}{3 + \\frac{3}{2}} = 2.$$
 - **Bước 4 (Kết luận):**

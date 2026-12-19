@@ -4,26 +4,167 @@
 
 @theme {
   --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-display: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  /* Highlighter Studio — Light Mode (Crisp Chalk Paper & Carbon Ink) */
+  --bg-page: #F4F4F0;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EAEAE3;
+  --border: #D4D4CB;
+  --border-strong: #A8A89E;
+  --border-ink: #111110;
+  --text-primary: #111110;
+  --text-secondary: #44443F;
+  --text-muted: #6B6B63;
+
+  /* Core Ink & Stabilo Volt Tokens */
+  --ink: #111110;
+  --volt: #C8F135;
+  --volt-hover: #D6F75C;
+  --volt-soft: #ECF9B8;
+  --volt-border: #111110;
+
+  /* High-Contrast Chuyên KHTN Stamp */
+  --khtn-bg: #111110;
+  --khtn-text: #C8F135;
+  --khtn-border: #111110;
+
+  /* Safe Semantic Brand Aliases (NEVER lime text on light backgrounds!) */
+  --brand: #111110;
+  --brand-hover: #292926;
+  --brand-soft: #ECF9B8;
+  --brand-border: #111110;
+  --brand-on: #FFFFFF;
+
+  /* KHTN inline text/accent compatibility */
+  --khtn: #111110;
+  --khtn-soft: #ECF9B8;
+  --khtn-on: #C8F135;
+
+  /* SVG Lab High-Contrast Curve Tokens (Light: Carbon Ink + Dark Olive-Lime + Volt dots) */
+  --svg-curve-primary: #111110;
+  --svg-curve-accent: #5F7E00;
+  --svg-dot-fill: #C8F135;
+  --svg-dot-stroke: #111110;
+  --svg-area-fill: #C8F135;
+
+  /* Semantic Mastery Status (strictly separated from Volt lime) */
+  --mastery-unlearned: #71717A;
+  --mastery-unlearned-soft: #E4E4E7;
+  --mastery-review: #C2410C;
+  --mastery-review-soft: #FFEDD5;
+  --mastery-review-border: #FDBA74;
+  --mastery-mastered: #047857;
+  --mastery-mastered-soft: #D1FAE5;
+  --mastery-mastered-border: #6EE7B7;
+
+  /* Danger / Trap Alerts */
+  --danger: #B91C1C;
+  --danger-soft: #FEF2F2;
+  --danger-border: #FECACA;
+
+  /* Tactile Hard Offset Shadows */
+  --shadow-hard: 0 3px 0 #111110;
+  --shadow-hard-sm: 0 2px 0 #111110;
+  --shadow-subtle: 0 2px 0 #D4D4CB;
+  --dot-grid: rgba(17, 17, 16, 0.035);
+}
+
+html.dark {
+  /* Highlighter Studio — Dark Mode ("Matte Studio Night", neutral carbon black) */
+  --bg-page: #0E0E0D;
+  --bg-surface: #181816;
+  --bg-subtle: #23231F;
+  --border: #2E2E2A;
+  --border-strong: #46463F;
+  --border-ink: #57574F;
+  --text-primary: #F5F5F0;
+  --text-secondary: #C8C8BE;
+  --text-muted: #8E8E84;
+
+  /* Core Ink & Stabilo Volt Tokens */
+  --ink: #F5F5F0;
+  --volt: #C8F135;
+  --volt-hover: #D6F75C;
+  --volt-soft: #22290F;
+  --volt-border: #4E6310;
+
+  /* High-Contrast Chuyên KHTN Stamp */
+  --khtn-bg: #22290F;
+  --khtn-text: #C8F135;
+  --khtn-border: #4E6310;
+
+  /* Primary CTA & Accents invert to Volt fill with Carbon Ink text */
+  --brand: #C8F135;
+  --brand-hover: #D6F75C;
+  --brand-soft: #22290F;
+  --brand-border: #4E6310;
+  --brand-on: #111110;
+
+  /* KHTN inline text/accent compatibility */
+  --khtn: #C8F135;
+  --khtn-soft: #22290F;
+  --khtn-on: #111110;
+
+  /* SVG Lab High-Contrast Curve Tokens (Dark: Glowing Volt curve on Matte Carbon) */
+  --svg-curve-primary: #C8F135;
+  --svg-curve-accent: #F5F5F0;
+  --svg-dot-fill: #C8F135;
+  --svg-dot-stroke: #0E0E0D;
+  --svg-area-fill: #C8F135;
+
+  /* Semantic Mastery Status */
+  --mastery-unlearned: #71717A;
+  --mastery-unlearned-soft: #27272A;
+  --mastery-review: #FB923C;
+  --mastery-review-soft: #31190B;
+  --mastery-review-border: #7C2D12;
+  --mastery-mastered: #34D399;
+  --mastery-mastered-soft: #0B2B22;
+  --mastery-mastered-border: #115E48;
+
+  /* Danger / Trap Alerts */
+  --danger: #F87171;
+  --danger-soft: #2C1212;
+  --danger-border: #6E2222;
+
+  /* Tactile Hard Offset Shadows */
+  --shadow-hard: 0 3px 0 #000000;
+  --shadow-hard-sm: 0 2px 0 #000000;
+  --shadow-subtle: 0 2px 0 #000000;
+  --dot-grid: rgba(245, 245, 240, 0.032);
 }
 
 @layer base {
   html,
   body {
-    background-color: #F6F7F4;
-    color: #1E293B;
+    background-color: var(--bg-page);
+    background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--text-primary);
     font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     margin: 0;
     min-height: 100vh;
-    transition: background-color 200ms ease, color 200ms ease;
+    overflow-x: clip;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
-  html.dark,
-  html.dark body {
-    background-color: #0B1311;
-    color: #E2E8F0;
+  h1,
+  h2,
+  h3,
+  .font-display,
+  .font-serif {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
   }
 
   code,
@@ -33,94 +174,7 @@
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
-}
 
-@layer components {
-  .card-hub {
-    background-color: #FFFFFF;
-    border-radius: 16px;
-    border: 1px solid #E2E8F0;
-    box-shadow: 0 4px 20px -2px rgb(15 23 42 / 0.04);
-    transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 200ms ease;
-  }
-
-  .card-hub:hover {
-    border-color: #CBD5E1;
-    box-shadow: 0 10px 25px -4px rgb(15 23 42 / 0.07);
-  }
-
-  html.dark .card-hub {
-    background-color: #111C19;
-    border-color: #1E322C;
-    box-shadow: 0 4px 16px 0 rgb(0 0 0 / 0.28);
-  }
-
-  html.dark .card-hub:hover {
-    border-color: #059669;
-    box-shadow: 0 12px 26px -6px rgb(16 185 129 / 0.16);
-  }
-
-  .card-hub-elevated {
-    background-color: #FFFFFF;
-    border-radius: 20px;
-    border: 1px solid #E2E8F0;
-    box-shadow: 0 8px 28px -4px rgb(15 23 42 / 0.06);
-    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 200ms ease;
-  }
-
-  button:not(:disabled):active {
-    transform: scale(0.985);
-  }
-
-  html.dark .card-hub-elevated {
-    background-color: #111C19;
-    border-color: #1E322C;
-    box-shadow: 0 8px 24px -2px rgb(0 0 0 / 0.36);
-  }
-
-  .math-grid-bg {
-    background-image:
-      linear-gradient(to right, rgba(6, 95, 70, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(6, 95, 70, 0.045) 1px, transparent 1px);
-    background-size: 28px 28px;
-  }
-
-  html.dark .math-grid-bg {
-    background-image:
-      linear-gradient(to right, rgba(52, 211, 153, 0.055) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(52, 211, 153, 0.055) 1px, transparent 1px);
-    background-size: 28px 28px;
-  }
-
-  /* JSXGraph Drafting Studio */
-  .jxgbox {
-    position: relative;
-    overflow: hidden;
-    touch-action: none;
-    user-select: none;
-    background-color: #FDFCF8;
-  }
-
-  html.dark .jxgbox {
-    background-color: #0D1512;
-  }
-
-  .jxg-math-label {
-    font-family: 'KaTeX_Math', 'Times New Roman', Georgia, serif !important;
-    font-style: italic !important;
-    font-weight: 700 !important;
-    pointer-events: none;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
-  }
-
-  html.dark .jxg-math-label {
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
-  }
-}
-
-@layer base {
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
   a[href] {
@@ -132,8 +186,186 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid #065f46;
+    outline: 2px solid var(--volt);
     outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Standard Tactile Notebook Card */
+  .notebook-surface {
+    background-color: var(--bg-surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-subtle);
+    transition: border-color 150ms ease, transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease;
+  }
+
+  /* Featured Ink-Framed Studio Card (Resume Card, Active Highlights) */
+  .studio-card-featured {
+    background-color: var(--bg-surface);
+    border: 1.5px solid var(--border-ink);
+    border-radius: 14px;
+    box-shadow: var(--shadow-hard);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms ease, background-color 180ms ease;
+  }
+
+  .notebook-surface-interactive {
+    background-color: var(--bg-surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-subtle);
+    transition: border-color 150ms ease, transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms ease;
+  }
+
+  .notebook-surface-interactive:hover {
+    border-color: var(--border-ink);
+    box-shadow: var(--shadow-hard-sm);
+    transform: translateY(-1px);
+  }
+
+  .notebook-subtle {
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  /* Tactile Pressed-Key Primary CTA */
+  .studio-btn-primary {
+    background-color: var(--brand);
+    color: var(--brand-on);
+    border: 1.5px solid var(--border-ink);
+    box-shadow: var(--shadow-hard);
+    transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms ease, background-color 140ms ease;
+  }
+
+  html.dark .studio-btn-primary {
+    border-color: #4E6310;
+  }
+
+  .studio-btn-primary:hover {
+    background-color: var(--brand-hover);
+    transform: translateY(-1px);
+  }
+
+  .studio-btn-primary:active {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+
+  /* Tactile Mini-Chip / Secondary Button */
+  .studio-chip {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1.5px solid var(--border-ink);
+    box-shadow: var(--shadow-hard-sm);
+    transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms ease, background-color 140ms ease;
+  }
+
+  .studio-chip:hover {
+    background-color: var(--volt-soft);
+    transform: translateY(-1px);
+  }
+
+  .studio-chip:active {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+
+  /* Signature Chuyên KHTN Stamp Badge */
+  .studio-khtn-stamp {
+    background-color: var(--khtn-bg);
+    color: var(--khtn-text);
+    border: 1px solid var(--khtn-border);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  /* Intentional Stabilo Volt Highlighter Marker Swipe behind a short word */
+  .highlighter-swipe {
+    position: relative;
+    display: inline-block;
+    z-index: 0;
+    padding: 0 0.2em;
+  }
+
+  .highlighter-swipe::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.06em;
+    height: 0.42em;
+    background-color: var(--volt);
+    z-index: -1;
+    border-radius: 2px;
+  }
+
+  html.dark .highlighter-swipe::before {
+    background-color: rgba(200, 241, 53, 0.28);
+  }
+
+  /* Volt Marker Pill (always Carbon Ink #111110 text on #C8F135) */
+  .volt-pill {
+    background-color: var(--volt);
+    color: #111110;
+    border: 1.5px solid #111110;
+    font-weight: 700;
+  }
+
+  .paper-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  /* Legacy class aliases mapped cleanly to Highlighter Studio */
+  .card-hub {
+    background-color: var(--bg-surface);
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow-subtle);
+    transition: border-color 150ms ease, background-color 180ms ease;
+  }
+
+  .card-hub:hover {
+    border-color: var(--border-strong);
+  }
+
+  .card-hub-elevated {
+    background-color: var(--bg-surface);
+    border-radius: 14px;
+    border: 1.5px solid var(--border-ink);
+    box-shadow: var(--shadow-hard);
+    transition: border-color 150ms ease, background-color 180ms ease;
+  }
+
+  .math-grid-bg {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .jxgbox {
+    position: relative;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    background-color: var(--bg-page);
+  }
+
+  .jxg-math-label {
+    font-family: 'KaTeX_Math', 'Times New Roman', Georgia, serif !important;
+    font-style: italic !important;
+    font-weight: 700 !important;
+    pointer-events: none;
+  }
+
+  button:not(:disabled):active {
+    transform: translateY(1px);
   }
 }
 
@@ -148,8 +380,30 @@
   }
 }
 
+/* KaTeX pure Carbon Ink (Light) / Chalk White (Dark) legibility & mobile containment */
+.katex {
+  color: var(--text-primary);
+  font-size: 1.04em;
+}
+
 .katex-display {
+  max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 0.35rem 0;
+  padding: 0.4rem 0.1rem;
+  margin: 0.5rem 0;
+}
+
+/* Safe mobile scroll containers */
+.math-scroll-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Range slider styling for Highlighter Studio */
+input[type="range"].notebook-range,
+input[type="range"] {
+  accent-color: var(--brand);
+  cursor: pointer;
 }

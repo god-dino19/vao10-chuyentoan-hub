@@ -92,15 +92,13 @@ $$\\begin{cases} x \\equiv 0 \\pmod 2 \\\\ x \\equiv 2 \\pmod 3 \\\\ x \\equiv 3
       statement: `Tìm tất cả các bộ số nguyên $(x; y; z)$ thỏa mãn phương trình:
 $$x^2 + y^2 + z^2 = 2xyz$$`,
       hint: `Xét $\\pmod{4}$: với mọi $n \\in \\mathbb{Z}$, $n^2 \\pmod 4 \\in \\{0; 1\\}$. Vì vế phải $2xyz$ chẵn nên không thể có đúng $1$ hoặc $3$ số lẻ; nếu có $2$ số lẻ thì vế trái $\\equiv 2 \\pmod 4$ trong khi vế phải $\\equiv 0 \\pmod 4$ (vô lý!). Vậy cả $x, y, z$ đều chẵn.`,
-      solution: `- Trước hết, $x = y = z = 0$ là một nghiệm.
-- Giả sử phương trình có nghiệm $(x; y; z) \\neq (0; 0; 0)$. Khi đó $(|x|; |y|; |z|)$ cũng có tổng bình phương chẵn; giả sử ngược lại tồn tại nghiệm khác $(0;0;0)$, chọn bộ nghiệm $(x; y; z)$ có $|x| + |y| + |z| > 0$ **nhỏ nhất**.
-- Xét tính chẵn lẻ: vế phải $2xyz$ là số chẵn nên tổng $x^2 + y^2 + z^2$ chẵn, suy ra trong $3$ số $x, y, z$ có $0$ hoặc $2$ số lẻ:
-  - Nếu có đúng $2$ số lẻ và $1$ số chẵn: $x^2 + y^2 + z^2 \\equiv 1 + 1 + 0 = 2 \\pmod{4}$. Trong khi đó vì có $1$ số chẵn nên $2xyz \\equiv 0 \\pmod{4}$, vô lý!
-  - Vậy bắt buộc **cả $3$ số $x, y, z$ đều chẵn**.
-- Đặt $x = 2x_1,\\; y = 2y_1,\\; z = 2z_1$ ($x_1, y_1, z_1 \\in \\mathbb{Z}$). Thay vào phương trình:
-$$4(x_1^2 + y_1^2 + z_1^2) = 16x_1 y_1 z_1 \\implies x_1^2 + y_1^2 + z_1^2 = 4x_1 y_1 z_1.$$
-- Lý luận tương tự $\\pmod 4$ ở trên, ta lại suy ra $x_1, y_1, z_1$ đều chẵn (hoặc nếu tiếp tục chia $2$ mãi cho bậc lũy thừa của $2$): tổng $|x_1| + |y_1| + |z_1| = \\frac{|x| + |y| + |z|}{2} < |x| + |y| + |z|$... *(Chính xác hơn: với $x^2 + y^2 + z^2 = 2^k xyz$, mỗi lần chia $2$ thì bậc của $2$ ở vế phải tăng thêm $1$ thành $4, 8, 16\\dots$ nhưng lập luận chẵn lẻ vẫn ép $x_i, y_i, z_i$ đều chẵn mãi!)*.
-- **Cách trình bày cực gọn bằng định nghĩa $v_2$ hoặc lùi vô hạn chuẩn:** Chọn $k = \\min(v_2(x), v_2(y), v_2(z))$ (khi viết ở dạng tổng quát), hoặc ngay ở bước $x_1^2 + y_1^2 + z_1^2 = 4x_1 y_1 z_1$ chứng minh $(x_1, y_1, z_1)$ cũng đều chẵn (vì nếu 2 lẻ 1 chẵn thì $VT \\equiv 2 \\pmod 4$, còn $VP \\equiv 0 \\pmod 4$), từ đó $x_1 = 2x_2\\dots$ dẫn đến vô hạn bước chia đôi một số nguyên dương $> 0$ (mâu thuẫn!).
+      solution: `- Trước hết, $(x; y; z) = (0; 0; 0)$ là một nghiệm.
+- Ta chứng minh bằng quy nạp rằng với mọi nghiệm nguyên $(x; y; z)$ và mọi $n \\ge 1$, cả ba số $x, y, z$ đều chia hết cho $2^n$:
+  - **Bước cơ sở ($n = 1$):** Vế phải $2xyz$ chẵn nên $x^2 + y^2 + z^2$ chẵn, suy ra trong $x, y, z$ có $0$ hoặc $2$ số lẻ. Nếu có đúng $2$ số lẻ và $1$ số chẵn thì $x^2 + y^2 + z^2 \\equiv 1 + 1 + 0 = 2 \\pmod{4}$ trong khi $2xyz \\equiv 0 \\pmod{4}$ (vô lý!). Vậy $x, y, z$ đều chẵn (chia hết cho $2$).
+  - **Bước quy nạp:** Giả sử $x = 2^n x_n,\\; y = 2^n y_n,\\; z = 2^n z_n$ ($x_n, y_n, z_n \\in \\mathbb{Z}$). Thay vào phương trình và chia hai vế cho $4^n$:
+  $$x_n^2 + y_n^2 + z_n^2 = 2^{n+1} x_n y_n z_n.$$
+  Vì $n + 1 \\ge 2$ nên vế phải chia hết cho $4$. Lập luận tương tự theo $\\pmod{4}$: nếu có số lẻ thì tổng bình phương chia $4$ dư $1, 2$ hoặc $3$ (không thể chia hết cho $4$), nên $x_n, y_n, z_n$ đều chẵn $\\implies x, y, z$ đều chia hết cho $2^{n+1}$.
+- Vì một số nguyên khác $0$ không thể chia hết cho $2^n$ với mọi $n \\ge 1$, bắt buộc $x = y = z = 0$.
 - Vậy nghiệm nguyên duy nhất là $(x; y; z) = (0; 0; 0)$.`,
       whyBox: [
         {

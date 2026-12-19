@@ -105,7 +105,7 @@ $$x_1 = \\frac{(x_1 + x_2) - (x_2 + x_3) + (x_3 + x_4) - (x_4 + x_5) + (x_5 + x_
     - $(1+\\sqrt{2})(-1+\\sqrt{2}) = 1 \\in \\mathbb{Q}$ (tổng $2\\sqrt{2} \\notin \\mathbb{Q}$); $(2-\\sqrt{2})(-2-\\sqrt{2}) = -2 \\in \\mathbb{Q}$ (tổng $-2\\sqrt{2} \\notin \\mathbb{Q}$); $4$ cặp còn lại đều có tổng hữu tỷ ($3, -1, 1, -3$) và tích vô tỷ, đồng thời $xy \\ne 0, x + y \\ne 0$.
 - Vậy số phần tử lớn nhất của tập đặc biệt là $4$.`,
       whyBox:
-        'Tại sao nhìn vào đề bài KHTN 2025 Vòng 2 (*"đúng một trong hai số $xy, x+y$ là số hữu tỷ"*) lại nghĩ ngay đến đồ thị tô $2$ màu? Vì mọi cặp phân biệt $(x, y)$ đều rơi vào **đúng $1$ trong $2$ trạng thái** (Đỏ hoặc Xanh)! Khi chuyển sang đồ thị, lập tức có sẵn vũ khí $R(3,3)=6$ để chặn $|M| \le 5$, và vũ khí $C_5$ (mỗi đỉnh có đúng 2 cạnh Đỏ) để hạ tiếp xuống $|M| \le 4$.',
+        'Tại sao nhìn vào đề bài KHTN 2025 Vòng 2 (*"đúng một trong hai số $xy, x+y$ là số hữu tỉ"*) lại nghĩ ngay đến đồ thị tô $2$ màu? Vì mọi cặp phân biệt $(x, y)$ đều rơi vào **đúng $1$ trong $2$ trạng thái** (Đỏ hoặc Xanh)! Khi chuyển sang đồ thị, lập tức có sẵn vũ khí $R(3,3)=6$ để chặn $|M| \\le 5$, và vũ khí $C_5$ (mỗi đỉnh có đúng 2 cạnh Đỏ) để hạ tiếp xuống $|M| \\le 4$.',
     },
   ],
   quickQuiz: {

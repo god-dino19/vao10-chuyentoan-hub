@@ -56,7 +56,7 @@ export default {
     },
     {
       wrong: 'Viết tắt *"4 điểm $A, H, D, C$ nhìn $HC$ dưới góc $90^\\circ$"*.',
-      right: 'Viết chuẩn GDPT 2018: *"$\widehat{HAC} = 90^\\circ \\implies A$ thuộc đường tròn đường kính $HC$; $\\widehat{HDC} = 90^\\circ \\implies D$ thuộc đường tròn đường kính $HC$."*',
+      right: 'Viết chuẩn GDPT 2018: *"$\\widehat{HAC} = 90^\\circ \\implies A$ thuộc đường tròn đường kính $HC$; $\\widehat{HDC} = 90^\\circ \\implies D$ thuộc đường tròn đường kính $HC$."*',
     },
   ],
   quickQuiz: {

@@ -120,12 +120,12 @@ $$P \\ge \\frac{3^2}{9} = 1.$$
         label: 'Câu 3 (3,0 điểm)',
         points: 3.0,
         statement: `Cho hai đường tròn $(O_1; R_1)$ và $(O_2; R_2)$ ($R_1 \\ne R_2$) cắt nhau tại hai điểm phân biệt $A$ và $B$. Gọi $CD$ là một tiếp tuyến chung ngoài của hai đường tròn $(O_1)$ và $(O_2)$ với $C \\in (O_1),\\; D \\in (O_2)$ sao cho điểm $B$ nằm trong miền tam giác $ACD$ (gần đường thẳng $CD$ hơn điểm $A$). Đường thẳng $AB$ cắt đoạn thẳng $CD$ tại $M$. Đường thẳng qua $B$ song song với $CD$ cắt đường tròn $(O_1)$ tại điểm thứ hai $P$ ($P \\ne B$) và cắt đường tròn $(O_2)$ tại điểm thứ hai $Q$ ($Q \\ne B$). Gọi $S$ là giao điểm của hai đường thẳng $PC$ và $QD$; gọi $K$ là giao điểm thứ hai của đường thẳng $AB$ với đường tròn ngoại tiếp tam giác $ACD$ ($K \\ne A$).
-- a) *(1,0 điểm)* Chứng minh rằng $M$ là trung điểm của đoạn thẳng $CD$ và tứ giác $ACKD$ là hình bình hành.
+- a) *(1,0 điểm)* Chứng minh rằng $M$ là trung điểm của đoạn thẳng $CD$ và tứ giác $BCKD$ là hình bình hành.
 - b) *(1,0 điểm)* Chứng minh rằng năm điểm $A, C, S, D, K$ cùng thuộc một đường tròn và $AC \\cdot SD + AD \\cdot SC = AS \\cdot CD$.
 - c) *(1,0 điểm)* Chứng minh rằng hai tiếp tuyến tại $C$ và $D$ của đường tròn ngoại tiếp tam giác $ACD$ cắt nhau tại một điểm nằm trên đường thẳng $AS$.`,
-        tier1Hint: `- **Ý a):** Mô hình tiếp tuyến chung ngoài $CD$ và trục đẳng phương $AB$ bật ra ngay: (1) $\\triangle MBC \\sim \\triangle MCA$ và $\\triangle MBD \\sim \\triangle MDA \\implies MC^2 = MB \\cdot MA = MD^2 \\implies M$ là trung điểm $CD$; (2) $\\triangle MKC \\sim \\triangle MDA$ cho $MK \\cdot MA = MC \\cdot MD = MB \\cdot MA \\implies MK = MB$, suy ra $ACKD$? (chính xác là $BCKD$ là hình bình hành! Lưu ý kiểm tra $M$ là trung điểm $CD$ và $BK$, nên tứ giác $BCKD$ là hình bình hành).
+        tier1Hint: `- **Ý a):** Mô hình tiếp tuyến chung ngoài $CD$ và trục đẳng phương $AB$ bật ra ngay: (1) $\\triangle MBC \\sim \\triangle MCA$ và $\\triangle MBD \\sim \\triangle MDA \\implies MC^2 = MB \\cdot MA = MD^2 \\implies M$ là trung điểm $CD$; (2) $\\triangle MKC \\sim \\triangle MDA$ cho $MK \\cdot MA = MC \\cdot MD = MB \\cdot MA \\implies MK = MB$, suy ra $M$ là trung điểm cả $CD$ và $BK$, nên tứ giác $BCKD$ là hình bình hành.
 - **Ý b):** Từ $PQ \\parallel CD$ chuyển góc đồng vị $\\widehat{SPC} = \\widehat{MCD}$ và $\\widehat{SQD} = \\widehat{MDC}$, cộng lại ra $\\widehat{CSD} + \\widehat{CAD} = 180^\\circ$. Đẳng thức $AC \\cdot SD + AD \\cdot SC = AS \\cdot CD$ chính là **Định lý Ptolemy** cho tứ giác nội tiếp $ACSD$ (viết chứng minh phụ 5 dòng!).
-- **Ý c):** Hai tiếp tuyến tại $C, D$ của $(ACD)$ cắt nhau trên $AS$ là đặc trưng của **tứ giác điều hòa $ACSD$**: chứng minh $\\triangle SAC \\sim \\triangle L\\dots$ hoặc $\\frac{SC}{SD} = \\frac{AC}{AD}$ bằng cách ghép $\\triangle SBC \\sim \\triangle SBD$? Chính xác: $\\triangle BPC \\sim \\triangle BQD$? Trong lời giải chuẩn: $\\triangle SPC \\sim \\triangle SQD$ (hoặc $\\triangle SCD$ với góc đồng vị) $\\implies \\triangle ASC$ và $\\triangle ASD$ cho $\\frac{SC}{SD} = \\frac{AC}{AD}$.`,
+- **Ý c):** Hai tiếp tuyến tại $C, D$ của $(ACD)$ cắt nhau trên $AS$ là đặc trưng của **tứ giác điều hòa $ACSD$**: từ $BP \\parallel CD$ chứng minh $\\triangle CBP$ cân tại $C$ ($CP = CB$) và $\\triangle DBQ$ cân tại $D$ ($DQ = DB$), rồi dùng định lý Thales trong $\\triangle SPQ$ với $CD \\parallel PQ$ để suy ra $\\frac{SC}{SD} = \\frac{CP}{DQ} = \\frac{BC}{BD} = \\frac{AC}{AD}$.`,
         geogebraCommands: [
           'O_1 = (0, 0)',
           'O_2 = (5.5, 0)',
@@ -164,7 +164,6 @@ $$P \\ge \\frac{3^2}{9} = 1.$$
           'AreCollinear(A, S, L)',
         ],
         tier2Solution: `**a) Chứng minh $M$ là trung điểm $CD$ và $BCKD$ là hình bình hành (1,0 điểm):**
-*(Lưu ý ký hiệu: hai đường chéo là $CD$ và $BK$ cắt nhau tại $M$ nên tứ giác $BCKD$ là hình bình hành).*
 - **Chứng minh $M$ là trung điểm $CD$:**
   - Vì $CD$ là tiếp tuyến của $(O_1)$ tại $C$ nên $\\widehat{MCB} = \\widehat{MAC}$ (cùng bằng nửa góc ở tâm chắn cung nhỏ $BC$ của $(O_1)$).
   - Xét $\\triangle MBC$ và $\\triangle MCA$ có $\\widehat{AMC}$ chung và $\\widehat{MCB} = \\widehat{MAC}$, suy ra $\\triangle MBC \\sim \\triangle MCA$ (g.g), do đó:
@@ -192,10 +191,11 @@ $$P \\ge \\frac{3^2}{9} = 1.$$
 
 **c) Chứng minh hai tiếp tuyến tại $C, D$ của $(ACD)$ cắt nhau trên $AS$ (1,0 điểm):**
 - Từ ý a), ta có $\\triangle MBC \\sim \\triangle MCA \\implies \\frac{BC}{CA} = \\frac{MC}{MA}$ và $\\triangle MBD \\sim \\triangle MDA \\implies \\frac{BD}{DA} = \\frac{MD}{MA}$. Do $MC = MD$ nên $\\frac{BC}{CA} = \\frac{BD}{DA} \\implies \\frac{BC}{BD} = \\frac{AC}{AD}$.
-- Mặt khác, vì $PQ \\parallel CD$ và $M$ là trung điểm $CD$: xét $\\triangle SCD$ và $\\triangle SPQ$, hoặc dùng $\\frac{SC}{SD}$ qua $\\triangle SBC, \\triangle SBD$? Chính xác: $BCKD$ là hình bình hành nên $KD = BC,\\; KC = BD$; hơn nữa $\\triangle KSC$ và $\\triangle KSD$... Hoặc trực tiếp từ $\\triangle PBC \\sim \\triangle ...$ và $\\triangle QBD \\sim \\triangle ...$, ta thu được $\\frac{SC}{SD} = \\frac{BC}{BD} = \\frac{AC}{AD}$ ($\\iff AC \\cdot SD = AD \\cdot SC$).
+- Mặt khác, vì $BP \\parallel CD$ và $CD$ là tiếp tuyến của $(O_1)$ tại $C$ nên $\\widehat{PBC} = \\widehat{BCD}$ (so le trong) và $\\widehat{BPC} = \\widehat{BCD}$ (góc nội tiếp và góc tạo bởi tiếp tuyến – dây cung cùng chắn cung nhỏ $BC$), suy ra $\\triangle CBP$ cân tại $C \\implies CP = CB$. Tương tự trong $(O_2)$, $\\triangle DBQ$ cân tại $D \\implies DQ = DB$.
+- Trong $\\triangle SPQ$ có $CD \\parallel PQ$, áp dụng định lý Thales ta được $\\frac{SC}{CP} = \\frac{SD}{DQ} \\implies \\frac{SC}{SD} = \\frac{CP}{DQ} = \\frac{BC}{BD} = \\frac{AC}{AD}$ ($\\iff AC \\cdot SD = AD \\cdot SC$).
 - Gọi $L$ là giao điểm của hai tiếp tuyến tại $C$ và $D$ của $(ACD)$ (chứng minh $\\widehat{ACD} + \\widehat{ADC} < 180^\\circ$ nên hai tiếp tuyến cắt nhau tại $L$ nằm cùng phía với $S$ so với $CD$, khác phía với $A$). Gọi $S'$ là giao điểm thứ hai của $AL$ với $(ACD)$.
 - Áp dụng **Bổ đề Đường đối trung – Tứ giác điều hòa** (Mục 7 Phần 1):
-  - $\\triangle LAC \\sim \\triangle LS'C$? Không, $\\triangle LCD$ cân và $\\triangle LAC \\sim \\triangle LS'D$? Chính xác: $\\triangle LCS' \\sim \\triangle LAC$ (g.g) $\\implies \\frac{S'C}{AC} = \\frac{LC}{LA}$, tương tự $\\triangle LDS' \\sim \\triangle LAD$ (g.g) $\\implies \\frac{S'D}{AD} = \\frac{LD}{LA}$.
+  - Xét $\\triangle LCS' \\sim \\triangle LAC$ (g.g) $\\implies \\frac{S'C}{AC} = \\frac{LC}{LA}$, tương tự $\\triangle LDS' \\sim \\triangle LAD$ (g.g) $\\implies \\frac{S'D}{AD} = \\frac{LD}{LA}$.
   - Vì $LC = LD$ nên $\\frac{S'C}{S'D} = \\frac{AC}{AD} = \\frac{SC}{SD}$.
   - Hai điểm $S, S'$ cùng thuộc cung nhỏ $CD$ (không chứa $A$) của $(ACD)$ và có $\\frac{S'C}{S'D} = \\frac{SC}{SD}$, suy ra $S \\equiv S'$ (bằng phép dựng dây song song $CD$ hoặc $\\triangle S'CD \\sim \\triangle SCD$ suy ra $\\widehat{CS'D}$ và tỉ số cạnh).
 - Vậy giao điểm $L$ của hai tiếp tuyến tại $C, D$ của $(ACD)$ nằm trên đường thẳng $AS$ (đpcm).`,
@@ -390,7 +390,7 @@ Theo Hệ quả của Bổ đề 2, không có số nào trong $n$ số liên ti
 - b) *(1,0 điểm)* Chứng minh rằng $SH \\perp AM$ và $\\widehat{BAM} = \\widehat{CAN}$.
 - c) *(1,0 điểm)* Chứng minh rằng khi điểm $A$ di động trên cung lớn $BC$ (thỏa mãn điều kiện đề bài), đường thẳng $AN$ luôn đi qua một điểm cố định.`,
         tier1Hint: `- **Ý a) (Trục đẳng phương):** Từ $\\triangle SBF \\sim \\triangle SEC$ và $\\triangle SKB \\sim \\triangle SCA$ cho ngay $SK \\cdot SA = SB \\cdot SC = SF \\cdot SE \\implies K, F, E, A$ đồng viên nên $K$ nằm trên đường tròn đường kính $AH$. Để chứng minh $K, H, M$ thẳng hàng, kẻ đường kính $AD$ của $(O)$ để có $BHCD$ là hình bình hành ($M$ là trung điểm $HD$) và $\\widehat{AKD} = 90^\\circ$.
-- **Ý b) (Trực tâm ẩn & Cặp đường đẳng giác):** Khi đã có $K, H, M$ thẳng hàng và $AK \\perp KM$, xét ngay $\\triangle SAM$ có hai đường cao $MK$ và $AD_{\\text{cao}}$ cắt nhau tại $H$ là trực tâm $\\triangle SAM \\implies SH \\perp AM$. Còn $\\widehat{BAM} = \\widehat{CAN}$ suy ra trực tiếp từ $\\triangle AEF \\sim \\triangle ABC$ (ngược hướng) kết hợp trung điểm $M, N$ cho $\\triangle ABM \\sim \\triangle AEN$? (chính xác: $\\triangle ABM \\sim \\triangle AEN$? Không, $\\triangle ABM \\sim \\triangle AEN$ sai đỉnh! Chính xác là $\\triangle AEN$ và $\\triangle ABM$? Không: $\\triangle AEF \\sim \\triangle ABC$ có trung tuyến $AN$ và $AM$ tương ứng!).
+- **Ý b) (Trực tâm ẩn & Cặp đường đẳng giác):** Khi đã có $K, H, M$ thẳng hàng và $AK \\perp KM$, xét ngay $\\triangle SAM$ có hai đường cao $MK$ và $AD_{\\text{cao}}$ cắt nhau tại $H$ là trực tâm $\\triangle SAM \\implies SH \\perp AM$. Còn $\\widehat{BAM} = \\widehat{CAN}$ suy ra trực tiếp từ $\\triangle AEF \\sim \\triangle ABC$ (ngược hướng) có hai trung tuyến tương ứng $AN$ và $AM$, suy ra $\\triangle AEN \\sim \\triangle ABM \\implies \\widehat{EAN} = \\widehat{BAM}$.
 - **Ý c) (Điểm cố định qua Đường đối trung):** Vì $\\widehat{BAM} = \\widehat{CAN}$ nên $AN$ chính là **đường đối trung** xuất phát từ $A$ của $\\triangle ABC$; do đó $AN$ luôn đi qua giao điểm cố định $T$ của hai tiếp tuyến tại $B$ và $C$ với đường tròn $(O)$ (viết chứng minh phụ Bổ đề Đường đối trung!).`,
         geogebraCommands: [
           'O = (0, 0)',
@@ -446,7 +446,7 @@ Theo Hệ quả của Bổ đề 2, không có số nào trong $n$ số liên ti
 - Vì đường tròn $(O)$ và dây cung $BC$ cố định (không phải đường kính), nên hai tiếp tuyến tại $B$ và $C$ của $(O)$ cắt nhau tại một điểm $T$ cố định. Ta chứng minh đường thẳng $AN$ luôn đi qua $T$.
 - Gọi $L$ là giao điểm thứ hai của đường thẳng $AT$ với $(O)$ ($L \\ne A$).
 - Áp dụng **Bổ đề Đường đối trung – Tứ giác điều hòa** (viết chứng minh phụ 6 dòng theo Mục 7 Phần 1: qua $L$ kẻ dây $LP \\parallel BC$, chứng minh $\\frac{LB}{LC} = \\frac{AB}{AC}$ rồi dùng hai cặp tam giác đồng dạng suy ra $AP$ đi qua trung điểm $M$ của $BC$, từ đó $\\widehat{BAL} = \\widehat{CAM}$).
-- Kết hợp với ý b) ($\\widehat{BAM} = \\widehat{CAN}$), ta được $\\widehat{CAN} = \\widehat{BAL}$? Chính xác: $\\widehat{BAL} = \\widehat{CAM}$ và $\\widehat{BAM} = \\widehat{CAN}$ $\\implies \\widehat{CAL} = \\widehat{CAN}$ (vì $\\widehat{BAC} - \\widehat{BAL} = \\widehat{BAC} - \\widehat{CAM} = \\widehat{BAM} = \\widehat{CAN}$).
+- Kết hợp $\\widehat{BAL} = \\widehat{CAM}$ với ý b) ($\\widehat{BAM} = \\widehat{CAN}$), ta suy ra $\\widehat{CAL} = \\widehat{BAC} - \\widehat{BAL} = \\widehat{BAC} - \\widehat{CAM} = \\widehat{BAM} = \\widehat{CAN}$.
 - Mặt khác, cả hai tia $AN$ và $AT$ (tức $AL$) cùng nằm trong góc $\\widehat{BAC}$. Do đó tia $AN$ trùng tia $AT$, tức đường thẳng $AN$ luôn đi qua điểm $T$ cố định (đpcm).`,
         tier3Traps: [
           'Ý b): Viết nhầm thứ tự đỉnh đồng dạng $\\triangle AEN \\sim \\triangle ACM$ thay vì $\\triangle AEN \\sim \\triangle ABM$.',

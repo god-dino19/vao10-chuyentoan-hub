@@ -203,7 +203,7 @@ $$\\frac{HI}{HK} = \\frac{EF}{CB}$$
       id: 'hh1-bt2',
       title: 'Bài 2 (KHTN 2020 Vòng 1 – Đợt 1)',
       source: 'Đề kiểm tra KHTN 2020 Vòng 1 – Đợt 1',
-      statement: `Cho $\\triangle ABC$ nhọn ($AB < AC$) nội tiếp $(O)$, đường cao $AD, BE, CF$ cắt nhau tại $H$. Gọi $M$ là trung điểm $BC$. Tia $MH$ cắt $(O)$ tại $K'$. Chứng minh $AK'$ là đường kính của $(O)$ và $\\widehat{HK'A} = 90^\\circ$.`,
+      statement: `Cho $\\triangle ABC$ nhọn ($AB < AC$) nội tiếp $(O)$, đường cao $AD, BE, CF$ cắt nhau tại $H$. Gọi $M$ là trung điểm $BC$. Tia $MH$ cắt $(O)$ tại $K'$. Chứng minh $AK'$ là đường kính của $(O)$ và $AH = 2OM$.`,
       hints: [
         'Kẻ đường kính $AK_0$ của $(O)$ rồi chứng minh $BHCK_0$ là hình bình hành.',
         'Từ hình bình hành $BHCK_0$, suy ra $HK_0$ đi qua trung điểm $M$ của $BC$, nên $K_0 \\equiv K\'$.',
@@ -216,7 +216,7 @@ Suy ra tứ giác $BHCK_0$ là hình bình hành.
 
 **Bước 3:** Do $BHCK_0$ là hình bình hành nên hai đường chéo $BC$ và $HK_0$ cắt nhau tại trung điểm $M$ của $BC$, tức $M$ là trung điểm của $HK_0$.
 Vì $K_0 \\in (O)$ nằm trên tia $MH$ nên $K_0$ trùng với giao điểm $K'$ của tia $MH$ với $(O)$. Vậy $AK'$ là đường kính của $(O)$.
-Vì $M$ là trung điểm $HK'$ và $OM \\perp BC$? Không: $\\widehat{HK'A} = \\widehat{MK'A}$ không bằng $90^\\circ$ nếu $K'$ là điểm trên $(O)$! Khoan: $H, M, K'$ thẳng hàng trên $HK'$, còn góc nội tiếp chắn đường kính là $\\widehat{ABK'} = \\widehat{ACK'} = 90^\\circ$!`,
+Khi đó $O$ là trung điểm $AK'$ và $M$ là trung điểm $HK'$, nên $OM$ là đường trung bình của $\\triangle AHK' \\implies AH = 2OM$ (đpcm).`,
     },
   ],
   mindMap: {

@@ -488,7 +488,7 @@ export function buildPresetOnBoard(board, presetId, layers, isDark) {
         return [
           { label: 'Bán kính R', value: r.toFixed(2) },
           { label: 'Bán kính Euler R₉', value: (r / 2).toFixed(2) },
-          { label: 'Tỷ số OH / OG', value: og > 1e-4 ? (oh / og).toFixed(3) : '—' },
+          { label: 'Tỉ số OH / OG', value: og > 1e-4 ? (oh / og).toFixed(3) : '—' },
         ];
       },
     };
@@ -751,9 +751,9 @@ export function buildPresetOnBoard(board, presetId, layers, isDark) {
         const id = Math.hypot(I.X() - D.X(), I.Y() - D.Y());
         const ratio = ic > 1e-4 && sd > 1e-4 ? -(sc / ic) / (sd / id) : NaN;
         return [
-          { label: 'Tỷ số SC/SD', value: sd > 1e-4 ? (sc / sd).toFixed(3) : '—' },
-          { label: 'Tỷ số IC/ID', value: id > 1e-4 ? (ic / id).toFixed(3) : '—' },
-          { label: 'Tỷ số kép (S,I;C,D)', value: Number.isFinite(ratio) ? ratio.toFixed(3) : '—' },
+          { label: 'Tỉ số SC/SD', value: sd > 1e-4 ? (sc / sd).toFixed(3) : '—' },
+          { label: 'Tỉ số IC/ID', value: id > 1e-4 ? (ic / id).toFixed(3) : '—' },
+          { label: 'Tỉ số kép (S,I;C,D)', value: Number.isFinite(ratio) ? ratio.toFixed(3) : '—' },
         ];
       },
     };

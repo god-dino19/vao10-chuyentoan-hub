@@ -1,11 +1,19 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { CURRICULUM } from '../data/curriculum';
+import {
+  migrateMasteryValue,
+  masteryToLegacyProgress,
+} from '../utils/studyEngine';
 
-const STORAGE_KEY = 'vao10_hub_state';
-const COMPLETED_STORAGE_KEY = 'vao10_completed_lessons';
-const ERROR_LOG_STORAGE_KEY = 'vao10_error_log';
+export const STORAGE_KEY = 'vao10_hub_state';
+export const COMPLETED_STORAGE_KEY = 'vao10_completed_lessons';
+export const ERROR_LOG_STORAGE_KEY = 'vao10_error_log';
+export const EXAM_TARGET_DATE_KEY = 'vao10_exam_target_date';
+export const PINNED_FORMULAS_KEY = 'vao10_pinned_formulas';
+export const REFLEX_STATS_KEY = 'vao10_reflex_stats';
+
 const VALID_STATUSES = new Set(['not_started', 'in_progress', 'completed']);
-const VALID_MASTERY = new Set(['red', 'yellow', 'green']);
+const VALID_MASTERY = new Set(['unlearned', 'review', 'mastered']);
 const VALID_TARGET_MODES = new Set(['so-hn', 'khtn-so']);
 const VALID_LESSON_IDS = new Set(CURRICULUM.map((item) => item.id));
 const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
@@ -41,9 +49,9 @@ const DEFAULT_STATE = {
   dailyGoal: 2,
 };
 
-function sanitizeState(raw) {
+export function sanitizeAndMigrateState(raw, legacyCompletedIds = null, legacyErrorLog = null) {
   if (!isPlainObject(raw)) {
-    return { ...DEFAULT_STATE };
+    raw = {};
   }
 
   const progressMap = {};
@@ -55,12 +63,31 @@ function sanitizeState(raw) {
     }
   }
 
-  const masteryMap = {};
-  if (isPlainObject(raw.masteryMap)) {
-    for (const [lessonId, level] of Object.entries(raw.masteryMap)) {
-      if (typeof lessonId === 'string' && VALID_MASTERY.has(level)) {
-        masteryMap[lessonId] = level;
+  // Safely merge legacy vao10_completed_lessons if present
+  if (Array.isArray(legacyCompletedIds)) {
+    for (const id of legacyCompletedIds) {
+      if (typeof id === 'string' && VALID_LESSON_IDS.has(id) && !progressMap[id]) {
+        progressMap[id] = 'completed';
       }
+    }
+  }
+
+  // Safely migrate masteryMap from legacy ('red'|'yellow'|'green') + progressMap -> ('unlearned'|'review'|'mastered')
+  const masteryMap = {};
+  const rawMasteryMap = isPlainObject(raw.masteryMap) ? raw.masteryMap : {};
+  const allSeenIds = new Set([
+    ...Object.keys(progressMap),
+    ...Object.keys(rawMasteryMap),
+  ]);
+  for (const lessonId of allSeenIds) {
+    if (typeof lessonId !== 'string') continue;
+    const migrated = migrateMasteryValue(rawMasteryMap[lessonId], progressMap[lessonId]);
+    if (migrated !== 'unlearned') {
+      masteryMap[lessonId] = migrated;
+    }
+    // Keep progressMap synced when only masteryMap existed
+    if (!progressMap[lessonId] && migrated !== 'unlearned') {
+      progressMap[lessonId] = masteryToLegacyProgress(migrated);
     }
   }
 
@@ -84,41 +111,46 @@ function sanitizeState(raw) {
     }
   }
 
-  const mistakes = Array.isArray(raw.mistakes)
-    ? raw.mistakes
-        .filter((item) => isPlainObject(item))
-        .map((item, idx) => ({
-          ...item,
-          id:
-            typeof item.id === 'string' || typeof item.id === 'number'
-              ? String(item.id)
-              : `mistake_${Date.now()}_${idx}`,
-          date:
-            typeof item.date === 'string' && item.date.trim()
-              ? item.date
-              : getLocalDateString(),
-          problemName:
-            typeof item.problemName === 'string'
-              ? item.problemName
-              : typeof item.title === 'string'
-                ? item.title
-                : 'Bài tập chưa đặt tên',
-          errorType:
-            typeof item.errorType === 'string'
-              ? item.errorType
-              : typeof item.type === 'string'
-                ? item.type
-                : 'WA',
-          lessonLearned:
-            typeof item.lessonLearned === 'string'
-              ? item.lessonLearned
-              : typeof item.takeaway === 'string'
-                ? item.takeaway
-                : typeof item.note === 'string'
-                  ? item.note
-                  : '',
-        }))
-    : [];
+  const sourceMistakes =
+    Array.isArray(raw.mistakes) && raw.mistakes.length > 0
+      ? raw.mistakes
+      : Array.isArray(legacyErrorLog)
+        ? legacyErrorLog
+        : [];
+
+  const mistakes = sourceMistakes
+    .filter((item) => isPlainObject(item))
+    .map((item, idx) => ({
+      ...item,
+      id:
+        typeof item.id === 'string' || typeof item.id === 'number'
+          ? String(item.id)
+          : `mistake_${Date.now()}_${idx}`,
+      date:
+        typeof item.date === 'string' && item.date.trim()
+          ? item.date
+          : getLocalDateString(),
+      problemName:
+        typeof item.problemName === 'string'
+          ? item.problemName
+          : typeof item.title === 'string'
+            ? item.title
+            : 'Bài tập chưa đặt tên',
+      errorType:
+        typeof item.errorType === 'string'
+          ? item.errorType
+          : typeof item.type === 'string'
+            ? item.type
+            : 'Sai ĐKXĐ',
+      lessonLearned:
+        typeof item.lessonLearned === 'string'
+          ? item.lessonLearned
+          : typeof item.takeaway === 'string'
+            ? item.takeaway
+            : typeof item.note === 'string'
+              ? item.note
+              : '',
+    }));
 
   const studyDatesSet = new Set();
   if (Array.isArray(raw.studyDates)) {
@@ -136,7 +168,7 @@ function sanitizeState(raw) {
         typeof lessonId === 'string' &&
         typeof d === 'string' &&
         DATE_REGEX.test(d) &&
-        progressMap[lessonId] === 'completed'
+        (progressMap[lessonId] === 'completed' || masteryMap[lessonId] === 'mastered')
       ) {
         completedDatesMap[lessonId] = d;
         studyDatesSet.add(d);
@@ -176,11 +208,39 @@ function loadInitialState() {
   }
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (!saved) return { ...DEFAULT_STATE };
-    const parsed = JSON.parse(saved);
-    return sanitizeState(parsed);
+    const savedCompleted = window.localStorage.getItem(COMPLETED_STORAGE_KEY);
+    const savedErrors = window.localStorage.getItem(ERROR_LOG_STORAGE_KEY);
+
+    const parsedMain = saved ? JSON.parse(saved) : {};
+    const parsedCompleted = savedCompleted ? JSON.parse(savedCompleted) : null;
+    const parsedErrors = savedErrors ? JSON.parse(savedErrors) : null;
+
+    return sanitizeAndMigrateState(parsedMain, parsedCompleted, parsedErrors);
   } catch {
     return { ...DEFAULT_STATE };
+  }
+}
+
+function loadExamTargetDate() {
+  if (typeof window === 'undefined') return '';
+  try {
+    const saved = window.localStorage.getItem(EXAM_TARGET_DATE_KEY);
+    if (saved && DATE_REGEX.test(saved)) return saved;
+  } catch {
+    // ignore
+  }
+  return '';
+}
+
+function loadPinnedFormulas() {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(PINNED_FORMULAS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
   }
 }
 
@@ -209,11 +269,12 @@ function calculateStreak(studyDates) {
 
 function validateBackupPayload(parsed) {
   if (!isPlainObject(parsed)) {
-    throw new Error('File JSON không đúng định dạng đối tượng dữ liệu Vào 10 Chuyên Toán Hub.');
+    throw new Error('File JSON không đúng định dạng đối tượng dữ liệu Vào 10 Toán.');
   }
 
   const recognizedKeys = [
     'progressMap',
+    'masteryMap',
     'notesMap',
     'mistakes',
     'studyDates',
@@ -222,27 +283,16 @@ function validateBackupPayload(parsed) {
   ];
   const hasAnyKey = recognizedKeys.some((key) => key in parsed);
   if (!hasAnyKey) {
-    throw new Error('File JSON không chứa dữ liệu tiến độ hợp lệ của Vào 10 Chuyên Toán Hub.');
+    throw new Error('File JSON không chứa dữ liệu tiến độ hợp lệ của Vào 10 Toán.');
   }
 
-  if ('progressMap' in parsed && !isPlainObject(parsed.progressMap)) {
-    throw new Error('Trường "progressMap" trong file backup không hợp lệ.');
-  }
-  if ('notesMap' in parsed && !isPlainObject(parsed.notesMap)) {
-    throw new Error('Trường "notesMap" trong file backup không hợp lệ.');
-  }
-  if ('mistakes' in parsed && !Array.isArray(parsed.mistakes)) {
-    throw new Error('Trường "mistakes" trong file backup phải là mảng.');
-  }
-  if ('studyDates' in parsed && !Array.isArray(parsed.studyDates)) {
-    throw new Error('Trường "studyDates" trong file backup phải là mảng.');
-  }
-
-  return sanitizeState(parsed);
+  return sanitizeAndMigrateState(parsed);
 }
 
 export function useProgress() {
   const [state, setState] = useState(loadInitialState);
+  const [examTargetDate, setExamTargetDateState] = useState(loadExamTargetDate);
+  const [pinnedFormulas, setPinnedFormulas] = useState(loadPinnedFormulas);
 
   useEffect(() => {
     try {
@@ -257,6 +307,47 @@ export function useProgress() {
     }
   }, [state]);
 
+  useEffect(() => {
+    try {
+      if (examTargetDate) {
+        window.localStorage.setItem(EXAM_TARGET_DATE_KEY, examTargetDate);
+      } else {
+        window.localStorage.removeItem(EXAM_TARGET_DATE_KEY);
+      }
+    } catch {
+      // ignore
+    }
+  }, [examTargetDate]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(PINNED_FORMULAS_KEY, JSON.stringify(pinnedFormulas));
+    } catch {
+      // ignore
+    }
+  }, [pinnedFormulas]);
+
+  const setExamTargetDate = useCallback((dateStr) => {
+    if (!dateStr) {
+      setExamTargetDateState('');
+      return;
+    }
+    if (DATE_REGEX.test(dateStr)) {
+      setExamTargetDateState(dateStr);
+    }
+  }, []);
+
+  const togglePinFormula = useCallback((topicId, formula) => {
+    if (!topicId || !formula) return;
+    setPinnedFormulas((prev) => {
+      const exists = prev.some((p) => p.topicId === topicId && p.formula === formula);
+      if (exists) {
+        return prev.filter((p) => !(p.topicId === topicId && p.formula === formula));
+      }
+      return [{ id: `${topicId}_${Date.now()}`, topicId, formula }, ...prev].slice(0, 40);
+    });
+  }, []);
+
   const setStatus = useCallback((lessonId, status) => {
     if (!lessonId || !VALID_STATUSES.has(status)) return;
 
@@ -267,6 +358,11 @@ export function useProgress() {
         ...prev.progressMap,
         [lessonId]: status,
       };
+      const nextMasteryMap = { ...prev.masteryMap };
+      if (status === 'completed') nextMasteryMap[lessonId] = 'mastered';
+      else if (status === 'in_progress' && !nextMasteryMap[lessonId]) nextMasteryMap[lessonId] = 'review';
+      else if (status === 'not_started') delete nextMasteryMap[lessonId];
+
       const nextCompletedDatesMap = { ...prev.completedDatesMap };
       const nextStudyDatesSet = new Set(prev.studyDates);
 
@@ -293,6 +389,51 @@ export function useProgress() {
 
       return {
         ...prev,
+        progressMap: nextProgressMap,
+        masteryMap: nextMasteryMap,
+        completedDatesMap: nextCompletedDatesMap,
+        studyDates: Array.from(nextStudyDatesSet).sort(),
+        lastLessonId: VALID_LESSON_IDS.has(lessonId) ? lessonId : prev.lastLessonId,
+      };
+    });
+  }, []);
+
+  const setMastery = useCallback((lessonId, level) => {
+    if (!lessonId) return;
+    const normalized = migrateMasteryValue(level);
+    if (!VALID_MASTERY.has(normalized)) return;
+
+    const today = getLocalDateString();
+    setState((prev) => {
+      const nextMasteryMap = { ...prev.masteryMap };
+      if (normalized === 'unlearned') {
+        delete nextMasteryMap[lessonId];
+      } else {
+        nextMasteryMap[lessonId] = normalized;
+      }
+
+      const syncedProgress = masteryToLegacyProgress(normalized);
+      const nextProgressMap = {
+        ...prev.progressMap,
+        [lessonId]: syncedProgress,
+      };
+
+      const nextCompletedDatesMap = { ...prev.completedDatesMap };
+      const nextStudyDatesSet = new Set(prev.studyDates);
+
+      if (normalized === 'mastered') {
+        nextCompletedDatesMap[lessonId] = nextCompletedDatesMap[lessonId] || today;
+        nextStudyDatesSet.add(today);
+      } else if (normalized === 'review') {
+        delete nextCompletedDatesMap[lessonId];
+        nextStudyDatesSet.add(today);
+      } else {
+        delete nextCompletedDatesMap[lessonId];
+      }
+
+      return {
+        ...prev,
+        masteryMap: nextMasteryMap,
         progressMap: nextProgressMap,
         completedDatesMap: nextCompletedDatesMap,
         studyDates: Array.from(nextStudyDatesSet).sort(),
@@ -344,6 +485,7 @@ export function useProgress() {
         typeof item.date === 'string' && item.date.trim()
           ? item.date
           : getLocalDateString(),
+      createdAt: item.createdAt || new Date().toISOString(),
       problemName:
         typeof item.problemName === 'string' && item.problemName.trim()
           ? item.problemName.trim()
@@ -355,7 +497,7 @@ export function useProgress() {
           ? item.errorType.trim()
           : typeof item.type === 'string' && item.type.trim()
             ? item.type.trim()
-            : 'WA',
+            : 'Sai ĐKXĐ',
       lessonLearned:
         typeof item.lessonLearned === 'string' && item.lessonLearned.trim()
           ? item.lessonLearned.trim()
@@ -397,19 +539,6 @@ export function useProgress() {
     }));
   }, []);
 
-  const setMastery = useCallback((lessonId, level) => {
-    if (!lessonId || !VALID_MASTERY.has(level)) return;
-    const today = getLocalDateString();
-    setState((prev) => ({
-      ...prev,
-      masteryMap: {
-        ...prev.masteryMap,
-        [lessonId]: level,
-      },
-      studyDates: Array.from(new Set([...prev.studyDates, today])).sort(),
-    }));
-  }, []);
-
   const setTargetMode = useCallback((mode) => {
     if (!VALID_TARGET_MODES.has(mode)) return;
     setState((prev) => ({
@@ -422,7 +551,7 @@ export function useProgress() {
     const today = getLocalDateString();
     const payload = {
       app: 'Vào 10 Chuyên Toán Hub',
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
       progressMap: state.progressMap,
       masteryMap: state.masteryMap,
@@ -433,6 +562,8 @@ export function useProgress() {
       completedDatesMap: state.completedDatesMap,
       lastLessonId: state.lastLessonId,
       dailyGoal: state.dailyGoal,
+      examTargetDate,
+      pinnedFormulas,
     };
 
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
@@ -446,7 +577,7 @@ export function useProgress() {
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
-  }, [state]);
+  }, [state, examTargetDate, pinnedFormulas]);
 
   const importData = useCallback(async (fileOrData) => {
     if (!fileOrData) {
@@ -475,16 +606,24 @@ export function useProgress() {
 
     const nextState = validateBackupPayload(parsed);
     setState(nextState);
+    if (typeof parsed.examTargetDate === 'string' && DATE_REGEX.test(parsed.examTargetDate)) {
+      setExamTargetDateState(parsed.examTargetDate);
+    }
+    if (Array.isArray(parsed.pinnedFormulas)) {
+      setPinnedFormulas(parsed.pinnedFormulas);
+    }
     return nextState;
   }, []);
 
   const resetData = useCallback(() => {
     const fresh = { ...DEFAULT_STATE };
     setState(fresh);
+    setPinnedFormulas([]);
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
       window.localStorage.setItem(COMPLETED_STORAGE_KEY, JSON.stringify([]));
       window.localStorage.setItem(ERROR_LOG_STORAGE_KEY, JSON.stringify([]));
+      window.localStorage.setItem(PINNED_FORMULAS_KEY, JSON.stringify([]));
     } catch {
       // Ignore storage error
     }
@@ -513,6 +652,8 @@ export function useProgress() {
     studyDates: state.studyDates,
     lastLessonId: state.lastLessonId,
     dailyGoal: state.dailyGoal,
+    examTargetDate,
+    pinnedFormulas,
     streak,
     todayCount,
     setStatus,
@@ -524,6 +665,8 @@ export function useProgress() {
     deleteMistake,
     setLastLessonId,
     setDailyGoal,
+    setExamTargetDate,
+    togglePinFormula,
     exportData,
     importData,
     resetData,

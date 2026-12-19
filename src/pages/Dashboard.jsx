@@ -2,686 +2,625 @@ import { useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookMarked,
-  BookOpen,
-  Calculator,
   CalendarClock,
-  CheckCircle2,
-  Compass,
+  Check,
+  Edit3,
   Flame,
-  Languages,
+  FlaskConical,
   Play,
+  RefreshCw,
+  RotateCcw,
   ShieldAlert,
-  Sparkles,
-  Target,
-  TrendingUp,
+  Zap,
 } from 'lucide-react';
-import { STAGES, CURRICULUM, compareLessonId } from '../data/curriculum';
-import { getLocalDateString } from '../hooks/useProgress';
+import { CURRICULUM, compareLessonId } from '../data/curriculum';
+import { TOPIC_GUIDES } from '../data/topicGuides';
+import {
+  ACADEMIC_BRANCHES,
+  formatLatexExpression,
+  getCardPreviewSentence,
+  getDefaultTrackForLesson,
+  matchesTargetMode,
+} from '../utils/studyEngine';
+import MathMarkdown from '../components/MathMarkdown';
 
-const PART_THEMES = {
-  1: {
-    label: 'Toán Sở HN',
-    colorHex: '#0284C7',
-    iconBgClass:
-      'bg-sky-50 text-[#0284C7] dark:bg-sky-950/70 dark:text-sky-300',
-    badgeClass:
-      'bg-sky-50/80 text-[#0284C7] border-sky-200/80 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800',
-    barClass: 'bg-[#0284C7]',
-    textClass: 'text-[#0284C7] dark:text-sky-300',
-    btnClass:
-      'text-[#0284C7] hover:bg-sky-50/80 dark:text-sky-300 dark:hover:bg-sky-950/50',
-    Icon: Calculator,
-  },
-  2: {
-    label: 'Ngữ văn 2018',
-    colorHex: '#BE123C',
-    iconBgClass:
-      'bg-rose-50 text-[#BE123C] dark:bg-rose-950/70 dark:text-rose-300',
-    badgeClass:
-      'bg-rose-50/80 text-[#BE123C] border-rose-200/80 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800',
-    barClass: 'bg-[#BE123C]',
-    textClass: 'text-[#BE123C] dark:text-rose-300',
-    btnClass:
-      'text-[#BE123C] hover:bg-rose-50/80 dark:text-rose-300 dark:hover:bg-rose-950/50',
-    Icon: BookOpen,
-  },
-  3: {
-    label: 'Toán Chuyên KHTN',
-    colorHex: '#059669',
-    iconBgClass:
-      'bg-emerald-50 text-[#059669] dark:bg-emerald-950/70 dark:text-emerald-300',
-    badgeClass:
-      'bg-emerald-50/80 text-[#065F46] border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
-    barClass: 'bg-[#059669]',
-    textClass: 'text-[#059669] dark:text-emerald-300',
-    btnClass:
-      'text-[#065F46] hover:bg-emerald-50/80 dark:text-emerald-300 dark:hover:bg-emerald-950/50',
-    Icon: Compass,
-  },
-  4: {
-    label: 'Chiến thuật & Casio',
-    colorHex: '#6D28D9',
-    iconBgClass:
-      'bg-violet-50 text-[#6D28D9] dark:bg-violet-950/70 dark:text-violet-300',
-    badgeClass:
-      'bg-violet-50/80 text-[#6D28D9] border-violet-200/80 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800',
-    barClass: 'bg-[#6D28D9]',
-    textClass: 'text-[#6D28D9] dark:text-violet-300',
-    btnClass:
-      'text-[#6D28D9] hover:bg-violet-50/80 dark:text-violet-300 dark:hover:bg-violet-950/50',
-    Icon: Languages,
-  },
-};
-
-function getDaysUntilEndOfMay() {
+function getDaysUntil(dateStr) {
+  if (!dateStr) return null;
+  const parts = dateStr.split('-').map(Number);
+  if (parts.length !== 3) return null;
+  const target = new Date(parts[0], parts[1] - 1, parts[2]);
   const now = new Date();
-  const currentYear = now.getFullYear();
-  let target = new Date(currentYear, 4, 30); // May 30
-  if (now > target) {
-    target = new Date(currentYear + 1, 4, 30);
-  }
-  const diffMs = target.getTime() - now.getTime();
-  return Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diff = Math.ceil((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+  return Math.max(0, diff);
 }
 
-function getRecent7Days(studyDates = []) {
-  const studySet = new Set(studyDates);
-  const dayNames = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
-  const days = [];
-  const now = new Date();
-
-  for (let i = 6; i >= 0; i -= 1) {
-    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
-    const key = getLocalDateString(d);
-    days.push({
-      key,
-      label: dayNames[d.getDay()],
-      isToday: i === 0,
-      studied: studySet.has(key),
-    });
-  }
-  return days;
-}
-
-function getRecentExamHistory() {
-  if (typeof window === 'undefined') return [];
-  try {
-    const raw = window.localStorage.getItem('vao10_exam_history');
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.slice(0, 3) : [];
-  } catch {
-    return [];
-  }
-}
+const FLASHCARD_TOPIC_IDS = [
+  'so-3',
+  'so-10',
+  'so-14',
+  'ds-3',
+  'sh-2',
+  'hh-1',
+  'hh-3',
+  'th-1',
+];
 
 export function Dashboard({
-  progressMap = {},
   masteryMap = {},
   targetMode = 'khtn-so',
-  onChangeTargetMode,
   mistakes = [],
-  studyDates = [],
   streak = 0,
   todayCount = 0,
   dailyGoal = 2,
   lastLessonId = null,
+  examTargetDate = '',
+  onChangeExamTargetDate,
   onOpenLesson,
-  onOpenPart,
+  onOpenBranch,
   onNavigateTab,
+  onOpenLab,
 }) {
-  const [masteryFilter, setMasteryFilter] = useState('red');
-  const visibleStages = useMemo(
-    () => (targetMode === 'so-hn' ? STAGES.filter((s) => s.id !== 3) : STAGES),
-    [targetMode]
-  );
-  const visibleCurriculum = useMemo(
-    () => (targetMode === 'so-hn' ? CURRICULUM.filter((c) => c.stage !== 3) : CURRICULUM),
-    [targetMode]
-  );
-  const totalLessons = visibleCurriculum.length;
-  const daysToExam = useMemo(() => getDaysUntilEndOfMay(), []);
-  const recentExams = useMemo(() => getRecentExamHistory(), []);
+  const [editingDate, setEditingDate] = useState(false);
+  const [draftDate, setDraftDate] = useState(examTargetDate);
+  const [flashIdx, setFlashIdx] = useState(0);
+  const [flashFlipped, setFlashFlipped] = useState(false);
 
-  const resumeLesson = useMemo(() => {
+  const visibleCurriculum = useMemo(() => {
+    return CURRICULUM.filter((item) => {
+      const track = TOPIC_GUIDES[item.id]?.targetTrack || getDefaultTrackForLesson(item);
+      return matchesTargetMode(track, targetMode);
+    }).sort((a, b) => compareLessonId(a.id, b.id));
+  }, [targetMode]);
+
+  const recommendedLesson = useMemo(() => {
     if (lastLessonId) {
       const found = visibleCurriculum.find((item) => item.id === lastLessonId);
       if (found) return found;
     }
-    return visibleCurriculum[0] || CURRICULUM[0];
-  }, [lastLessonId, visibleCurriculum]);
+    const reviewFirst = visibleCurriculum.find((item) => masteryMap[item.id] === 'review');
+    if (reviewFirst) return reviewFirst;
+    const unlearnedFirst = visibleCurriculum.find(
+      (item) => !masteryMap[item.id] || masteryMap[item.id] === 'unlearned'
+    );
+    return unlearnedFirst || visibleCurriculum[0] || CURRICULUM[0];
+  }, [lastLessonId, visibleCurriculum, masteryMap]);
 
-  const masteryStats = useMemo(() => {
-    const red = [];
-    const yellow = [];
-    const green = [];
-    for (const item of visibleCurriculum) {
-      const m = masteryMap[item.id];
-      if (m === 'red') red.push(item);
-      else if (m === 'yellow') yellow.push(item);
-      else if (m === 'green') green.push(item);
-    }
-    return { red, yellow, green };
-  }, [visibleCurriculum, masteryMap]);
-
-  const stats = useMemo(() => {
-    const stageStats = visibleStages.map((stage) => {
-      const lessons = CURRICULUM.filter((item) => item.stage === stage.id).sort((a, b) =>
-        compareLessonId(a.id, b.id)
-      );
-      let completed = 0;
-      let inProgress = 0;
-
-      for (const lesson of lessons) {
-        const st = progressMap[lesson.id] || 'not_started';
-        if (st === 'completed') completed += 1;
-        else if (st === 'in_progress') inProgress += 1;
+  const branchRows = useMemo(() => {
+    return ACADEMIC_BRANCHES.filter((branch) =>
+      matchesTargetMode(branch.track, targetMode)
+    ).map((branch) => {
+      const items = CURRICULUM.filter((c) => branch.match(c));
+      let mastered = 0;
+      let review = 0;
+      let unlearned = 0;
+      for (const item of items) {
+        const m = masteryMap[item.id] || 'unlearned';
+        if (m === 'mastered') mastered += 1;
+        else if (m === 'review') review += 1;
+        else unlearned += 1;
       }
-
-      const percent =
-        lessons.length > 0 ? Math.round((completed / lessons.length) * 100) : 0;
-
+      const total = items.length || 1;
       return {
-        ...stage,
-        lessons,
-        completed,
-        inProgress,
-        percent,
+        ...branch,
+        total: items.length,
+        mastered,
+        review,
+        unlearned,
+        masteredPct: Math.round((mastered / total) * 100),
+        reviewPct: Math.round((review / total) * 100),
       };
     });
+  }, [targetMode, masteryMap]);
 
-    const completedCount = stageStats.reduce((sum, s) => sum + s.completed, 0);
-    const inProgressCount = stageStats.reduce((sum, s) => sum + s.inProgress, 0);
-    const completionPercent =
-      totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
-
+  const overallCounts = useMemo(() => {
+    let mastered = 0;
+    let review = 0;
+    for (const item of visibleCurriculum) {
+      const m = masteryMap[item.id] || 'unlearned';
+      if (m === 'mastered') mastered += 1;
+      else if (m === 'review') review += 1;
+    }
     return {
-      completedCount,
-      inProgressCount,
-      completionPercent,
-      stageStats,
+      total: visibleCurriculum.length,
+      mastered,
+      review,
+      unlearned: visibleCurriculum.length - mastered - review,
     };
-  }, [progressMap, totalLessons, visibleStages]);
+  }, [visibleCurriculum, masteryMap]);
 
-  const recent7Days = useMemo(() => getRecent7Days(studyDates), [studyDates]);
-  const safeGoal = Math.max(1, dailyGoal || 2);
-  const goalProgressPercent = Math.min(100, Math.round((todayCount / safeGoal) * 100));
-  const goalReached = todayCount >= safeGoal;
+  const reviewQueue = useMemo(() => {
+    return visibleCurriculum.filter((item) => masteryMap[item.id] === 'review').slice(0, 6);
+  }, [visibleCurriculum, masteryMap]);
+
+  const topMistakeTags = useMemo(() => {
+    const counts = new Map();
+    for (const m of mistakes || []) {
+      const tag = m.errorType || 'Sai ĐKXĐ';
+      counts.set(tag, (counts.get(tag) || 0) + 1);
+    }
+    return Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 4);
+  }, [mistakes]);
+
+  const flashCards = useMemo(() => {
+    const ids = FLASHCARD_TOPIC_IDS.filter((id) => Boolean(TOPIC_GUIDES[id]));
+    const pool = ids.length > 0 ? ids : Object.keys(TOPIC_GUIDES).slice(0, 8);
+    return pool.map((id) => {
+      const guide = TOPIC_GUIDES[id];
+      const meta = CURRICULUM.find((c) => c.id === id);
+      return {
+        topicId: id,
+        title: meta?.title || id,
+        front: guide?.keyLemmas?.[0] || meta?.title || id,
+        back: guide?.intuition15s || '',
+      };
+    });
+  }, []);
+
+  const activeFlash = flashCards[flashIdx % Math.max(1, flashCards.length)];
+  const daysRemaining = useMemo(() => getDaysUntil(examTargetDate), [examTargetDate]);
+
+  const handleSaveDate = () => {
+    onChangeExamTargetDate?.(draftDate);
+    setEditingDate(false);
+  };
 
   return (
-    <div className="space-y-7 pb-14">
-      {/* TẦNG 0: Nút gạt 2 chế độ mục tiêu */}
-      <section className="card-hub px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div className="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">
-          Chế độ mục tiêu ôn thi:
+    <div className="space-y-6">
+      {/* Page Title Row (youth-editorial Highlighter Studio) */}
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="font-display text-2xl sm:text-[28px] font-extrabold tracking-[-0.03em] text-[var(--text-primary)] leading-tight">
+            Bàn học <span className="highlighter-swipe">hôm nay</span>
+          </h1>
+          <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
+            {targetMode === 'so-hn'
+              ? `Lộ trình Công lập Sở GD&ĐT Hà Nội · ${overallCounts.total} chuyên đề trọng tâm`
+              : `Lộ trình Chuyên Toán KHTN + Sở Hà Nội · Đủ ${overallCounts.total} chuyên đề`}
+          </p>
         </div>
-        <div className="inline-flex flex-wrap items-center gap-1.5 rounded-xl bg-slate-100 dark:bg-[#0B1311] p-1 border border-slate-200 dark:border-[#1E322C]">
+
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={() => onChangeTargetMode?.('so-hn')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              targetMode === 'so-hn'
-                ? 'bg-[#0284C7] text-white shadow-xs'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
-            }`}
+            onClick={() => onNavigateTab?.('cheatsheets', 'reflex45s')}
+            className="studio-chip inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold whitespace-nowrap"
           >
-            🎯 Công lập Sở Hà Nội
+            <Zap className="h-3.5 w-3.5 text-[#111110] dark:text-[#C8F135]" />
+            <span>Phản xạ 45s</span>
           </button>
           <button
             type="button"
-            onClick={() => onChangeTargetMode?.('khtn-so')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              targetMode === 'khtn-so'
-                ? 'bg-[#065F46] text-white shadow-xs'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
-            }`}
+            onClick={() => onNavigateTab?.('cheatsheets', 'mistakes')}
+            className="studio-chip inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold whitespace-nowrap"
           >
-            🚀 Chuyên KHTN + Sở Hà Nội
-          </button>
-        </div>
-      </section>
-
-      {/* TẦNG 1: Hero Strip hiện đại với Lưới tọa độ Toán học tinh tế */}
-      <section className="card-hub-elevated math-grid-bg p-6 lg:p-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          {/* Bên trái: Tiêu đề + Bài gần nhất + Nút CTA */}
-          <div className="lg:col-span-7 space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50/90 dark:bg-emerald-950/70 border border-emerald-200/80 dark:border-emerald-800 px-3 py-1 text-xs font-semibold text-[#065F46] dark:text-emerald-300">
-              <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
-              <span className="font-mono">Lộ trình tự học {totalLessons} chuyên đề trọng tâm</span>
-            </div>
-
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white leading-snug">
-              Chinh phục Lớp 10{' '}
-              <span className="text-[#065F46] dark:text-emerald-400">
-                Chuyên Toán KHTN &amp; Sở Hà Nội
-              </span>
-            </h1>
-
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => onOpenLesson?.(resumeLesson.id)}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white px-5 py-2.5 text-sm font-semibold shadow-sm transition-colors cursor-pointer"
-              >
-                <Play className="w-4 h-4 fill-current text-amber-300" />
-                <span>Tiếp tục học bài gần nhất</span>
-              </button>
-
-              <div className="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 bg-slate-50/90 dark:bg-[#0B1311]/80 border border-slate-200/80 dark:border-[#1E322C] rounded-xl px-3.5 py-2 max-w-full">
-                <span className="font-mono font-semibold text-[#065F46] dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded shrink-0">
-                  {resumeLesson.id}
-                </span>
-                <span className="truncate font-medium">{resumeLesson.title}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Bên phải: Đếm ngược kỳ thi cuối tháng 5 & Ngưỡng điểm mục tiêu */}
-          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="rounded-2xl bg-white/95 dark:bg-[#0B1311]/90 border border-slate-200/80 dark:border-[#1E322C] p-5 flex flex-col justify-between gap-3 shadow-xs">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  Tới kỳ thi (Cuối T5)
-                </span>
-                <CalendarClock className="w-4 h-4 text-[#0F766E] dark:text-emerald-400 shrink-0" />
-              </div>
-              <div>
-                <div className="font-mono tabular-nums text-2xl font-bold text-[#065F46] dark:text-emerald-300">
-                  {daysToExam}{' '}
-                  <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    ngày
-                  </span>
-                </div>
-                <div className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">
-                  Đếm ngược tự động
-                </div>
-              </div>
-            </div>
-
-            <div className="rounded-2xl bg-amber-50/50 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-800/50 p-5 flex flex-col justify-between gap-3 shadow-xs">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-amber-800 dark:text-amber-300">
-                  Mục tiêu KHTN
-                </span>
-                <Target className="w-4 h-4 text-[#D97706] dark:text-amber-400 shrink-0" />
-              </div>
-              <div>
-                <div className="font-mono tabular-nums text-2xl font-bold text-[#D97706] dark:text-amber-300">
-                  21,50{' '}
-                  <span className="text-xs font-medium text-amber-800/70 dark:text-amber-200/70">
-                    / 30đ
-                  </span>
-                </div>
-                <div className="text-[11px] text-amber-800/70 dark:text-amber-300/70 mt-0.5">
-                  Toán chuyên hệ số 2
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* TẦNG 2: Lưới Thẻ Chặng học tập */}
-      <section
-        className={`grid grid-cols-1 sm:grid-cols-2 ${
-          visibleStages.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
-        } gap-5`}
-      >
-        {stats.stageStats.map((stage) => {
-          const theme = PART_THEMES[stage.id] || PART_THEMES[1];
-          const PartIcon = theme.Icon;
-          return (
-            <article
-              key={stage.id}
-              className="card-hub p-6 flex flex-col justify-between gap-5"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <div
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${theme.iconBgClass}`}
-                    >
-                      <PartIcon className="w-[18px] h-[18px]" />
-                    </div>
-                    <span
-                      className={`font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${theme.badgeClass}`}
-                    >
-                      Chặng {stage.id}
-                    </span>
-                  </div>
-                  <span className="font-mono tabular-nums text-xs font-medium text-slate-500 dark:text-slate-400">
-                    {stage.completed}/{stage.lessons.length} bài
-                  </span>
-                </div>
-
-                <div>
-                  <h2 className="text-base font-bold text-slate-900 dark:text-white leading-snug">
-                    {theme.label}
-                  </h2>
-                  <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed">
-                    {stage.description}
-                  </p>
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-500 dark:text-slate-400">Tiến độ</span>
-                    <span className={`font-mono tabular-nums font-semibold ${theme.textClass}`}>
-                      {stage.percent}%
-                    </span>
-                  </div>
-                  <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-[#0B1311] overflow-hidden">
-                    <div
-                      className={`h-full rounded-full transition-all duration-500 ${theme.barClass}`}
-                      style={{ width: `${stage.percent}%` }}
-                    />
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => onOpenPart?.(stage.id)}
-                  className={`w-full inline-flex items-center justify-between pt-3 border-t border-slate-100 dark:border-[#1E322C] px-1 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${theme.btnClass}`}
-                >
-                  <span>Vào lộ trình Chặng {stage.id}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </article>
-          );
-        })}
-      </section>
-
-      {/* TẦNG 2.5: Tự đánh giá làm chủ 3 mức (🔴 / 🟡 / 🟢) */}
-      <section className="card-hub p-5 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-              Mức độ làm chủ kiến thức (Tự đánh giá 3 mức)
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Chọn bộ lọc để mở lại ngay những bài còn vướng hoặc làm chậm.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            {[
-              { id: 'red', label: `🔴 Chưa hiểu rõ (${masteryStats.red.length})`, activeClass: 'bg-rose-600 text-white border-rose-600' },
-              { id: 'yellow', label: `🟡 Hiểu nhưng chậm (${masteryStats.yellow.length})`, activeClass: 'bg-amber-500 text-white border-amber-500' },
-              { id: 'green', label: `🟢 Đã làm chủ (${masteryStats.green.length})`, activeClass: 'bg-emerald-600 text-white border-emerald-600' },
-            ].map((pill) => (
-              <button
-                key={pill.id}
-                type="button"
-                onClick={() => setMasteryFilter(pill.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
-                  masteryFilter === pill.id
-                    ? pill.activeClass
-                    : 'bg-slate-50 dark:bg-[#0B1311] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-[#1E322C]'
-                }`}
-              >
-                {pill.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          {(masteryFilter === 'red'
-            ? masteryStats.red
-            : masteryFilter === 'yellow'
-              ? masteryStats.yellow
-              : masteryStats.green
-          ).length === 0 ? (
-            <span className="text-xs text-slate-500 dark:text-slate-400">
-              Chưa có bài nào được đánh dấu ở mức này. Hãy tự đánh giá ở Tab 4 trong mỗi bài học.
+            <BookMarked className="h-3.5 w-3.5 text-[var(--mastery-review)]" />
+            <span>Sổ tay lỗi sai</span>
+            <span className="font-mono text-[11px] tabular-nums opacity-75">
+              ({mistakes.length})
             </span>
-          ) : (
-            (masteryFilter === 'red'
-              ? masteryStats.red
-              : masteryFilter === 'yellow'
-                ? masteryStats.yellow
-                : masteryStats.green
-            )
-              .slice(0, 12)
-              .map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => onOpenLesson?.(item.id)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0B1311] border border-slate-200 dark:border-[#1E322C] hover:border-[#065F46] text-xs font-semibold text-slate-800 dark:text-slate-200 cursor-pointer"
-                >
-                  <span className="font-mono font-bold text-[#065F46] dark:text-emerald-300">
-                    {item.id}
-                  </span>
-                  <span className="truncate max-w-[220px]">{item.title}</span>
-                </button>
-              ))
-          )}
+          </button>
         </div>
-      </section>
+      </div>
 
-      {/* TẦNG 3: Khu vực Theo dõi Nhịp độ & Sổ tay Lỗi sai (Bento 7 / 5) */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Cột trái (7 cols): Nhịp độ Streak + Mục tiêu ngày + Tiến độ tổng */}
-        <div className="lg:col-span-7 card-hub p-6 flex flex-col justify-between gap-6">
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/70 flex items-center justify-center shrink-0">
-                  <Flame className="w-5 h-5 text-[#D97706] dark:text-amber-400" />
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-                    Nhịp độ học tập &amp; Mục tiêu ngày
-                  </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    Chuỗi hiện tại:{' '}
-                    <span className="font-mono tabular-nums font-semibold text-[#D97706] dark:text-amber-300">
-                      {streak} ngày
-                    </span>{' '}
-                    · Hoàn thành tổng:{' '}
-                    <span className="font-mono tabular-nums font-semibold text-[#065F46] dark:text-emerald-300">
-                      {stats.completedCount}/{totalLessons} ({stats.completionPercent}%)
+      {/* Asymmetric 2-Column Bento Grid (~68% Left / ~32% Right) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* LEFT COLUMN (~68% -> 8 cols) */}
+        <div className="lg:col-span-8 space-y-6">
+          {/* 1. Featured Studio Resume Card (ink frame + 4px Volt top bar + hard offset shadow + geometric parabola line-art) */}
+          <section className="studio-card-featured relative overflow-hidden">
+            {/* Thin 4px Stabilo Volt top marker bar */}
+            <div aria-hidden="true" className="h-1 w-full bg-[var(--volt)]" />
+
+            {/* Subtle geometric parabola & compass line-art watermark on right edge */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 220 150"
+              className="pointer-events-none absolute right-2 bottom-0 h-36 w-52 text-[var(--text-primary)] opacity-[0.06] dark:opacity-[0.09]"
+              fill="none"
+            >
+              <line x1="16" y1="126" x2="208" y2="126" stroke="currentColor" strokeWidth="1.2" />
+              <line x1="112" y1="12" x2="112" y2="142" stroke="currentColor" strokeWidth="1.2" />
+              <path d="M 38 18 Q 112 226 186 18" stroke="currentColor" strokeWidth="2" />
+              <line x1="28" y1="98" x2="196" y2="30" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4" />
+              <circle cx="112" cy="76" r="46" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 4" />
+              <circle cx="62" cy="84" r="4" fill="currentColor" />
+              <circle cx="154" cy="47" r="4" fill="currentColor" />
+            </svg>
+
+            <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6">
+              <div className="space-y-2 min-w-0">
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span className="volt-pill inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 font-mono text-[11px] uppercase tracking-tight">
+                    <span>{recommendedLesson.id.toUpperCase()}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>
+                      {recommendedLesson.part === 1 ? 'KHTN' : 'SỞ HN'}
                     </span>
-                  </p>
+                  </span>
+                  <span className="font-semibold text-[var(--text-secondary)]">
+                    Gợi ý học tiếp theo · {recommendedLesson.subject}
+                  </span>
+                </div>
+                <h2 className="font-display text-lg sm:text-[20px] font-extrabold tracking-[-0.025em] text-[var(--text-primary)] leading-snug">
+                  {recommendedLesson.title}
+                </h2>
+                <div className="text-xs sm:text-[13.5px] text-[var(--text-secondary)] leading-relaxed">
+                  <MathMarkdown
+                    content={getCardPreviewSentence(
+                      TOPIC_GUIDES[recommendedLesson.id]?.intuition15s ||
+                        recommendedLesson.examWeight
+                    )}
+                    inline
+                  />
                 </div>
               </div>
 
-              <span
-                className={`font-mono tabular-nums text-xs font-semibold px-3 py-1 rounded-full border ${
-                  goalReached
-                    ? 'bg-emerald-50 text-[#065F46] border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800'
-                    : 'bg-slate-50 text-slate-700 border-slate-200 dark:bg-[#0B1311] dark:text-slate-300 dark:border-[#1E322C]'
-                }`}
-              >
-                Hôm nay: {todayCount}/{safeGoal} bài
-              </span>
-            </div>
-
-            {/* Thanh mục tiêu ngày */}
-            <div className="space-y-1.5">
-              <div className="h-2 w-full rounded-full bg-slate-100 dark:bg-[#0B1311] overflow-hidden">
-                <div
-                  className={`h-full rounded-full transition-all duration-500 ${
-                    goalReached ? 'bg-[#065F46] dark:bg-emerald-500' : 'bg-[#D97706]'
-                  }`}
-                  style={{ width: `${goalProgressPercent}%` }}
-                />
-              </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {goalReached
-                  ? 'Bạn đã đạt mục tiêu hôm nay! Có thể ôn thêm Sổ tay Lỗi sai hoặc bấm giờ làm 1 đề.'
-                  : `Hoàn thành thêm ${Math.max(0, safeGoal - todayCount)} chuyên đề nữa để giữ vững chuỗi ngày học.`}
-              </p>
-            </div>
-          </div>
-
-          {/* Lịch 7 ngày gần nhất */}
-          <div className="space-y-2.5">
-            <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500">
-              7 ngày gần nhất
-            </div>
-            <div className="grid grid-cols-7 gap-2 text-center">
-              {recent7Days.map((day) => (
-                <div
-                  key={day.key}
-                  className={`flex flex-col items-center gap-2 rounded-xl py-2.5 px-1 border transition-colors ${
-                    day.isToday
-                      ? 'bg-emerald-50/70 dark:bg-emerald-950/40 border-emerald-300/80 dark:border-emerald-700'
-                      : day.studied
-                        ? 'bg-slate-50/80 dark:bg-[#0B1311] border-slate-200/70 dark:border-[#1E322C]'
-                        : 'bg-slate-50/50 dark:bg-[#0B1311]/70 border-slate-200/50 dark:border-[#1E322C]/70'
-                  }`}
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => onOpenLesson?.(recommendedLesson.id)}
+                  className="studio-btn-primary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold whitespace-nowrap"
                 >
-                  <span
-                    className={`font-mono text-[11px] font-semibold ${
-                      day.isToday
-                        ? 'text-[#065F46] dark:text-emerald-300'
-                        : 'text-slate-500 dark:text-slate-400'
-                    }`}
-                  >
-                    {day.label}
-                  </span>
-                  <span
-                    className={`w-7 h-7 rounded-full flex items-center justify-center font-mono text-xs font-bold ${
-                      day.studied
-                        ? 'bg-[#065F46] text-white dark:bg-emerald-500 dark:text-slate-950'
-                        : day.isToday
-                          ? 'border border-dashed border-[#D97706] text-[#D97706] dark:text-amber-300'
-                          : 'border border-dashed border-slate-300 dark:border-slate-700 text-slate-300 dark:text-slate-600'
-                    }`}
-                  >
-                    {day.studied ? '✓' : '·'}
-                  </span>
-                </div>
+                  <Play className="h-4 w-4 fill-current" />
+                  <span>Tiếp tục học</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {/* 2. Branch Mastery Matrix (all real Math/Lit branches, 3-state segmented bars) */}
+          <section className="notebook-surface p-5 sm:p-6 space-y-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <h2 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
+                  Ma trận làm chủ theo phân môn
+                </h2>
+                <p className="text-xs text-[var(--text-muted)] mt-0.5 tabular-nums">
+                  Thành thạo {overallCounts.mastered} · Cần ôn {overallCounts.review} · Chưa học{' '}
+                  {overallCounts.unlearned} (tổng {overallCounts.total} bài)
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3 text-[11px] font-semibold text-[var(--text-secondary)]">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-[2px] border border-[#111110]/30 bg-[var(--mastery-mastered)]" />
+                  Thành thạo
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-[2px] border border-[#111110]/30 bg-[var(--mastery-review)]" />
+                  Cần ôn
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-[2px] border border-[#111110]/25 bg-[var(--mastery-unlearned-soft)]" />
+                  Chưa học
+                </span>
+              </div>
+            </div>
+
+            <div className="divide-y divide-[var(--border)]">
+              {branchRows.map((branch) => (
+                <button
+                  key={branch.id}
+                  type="button"
+                  onClick={() => onOpenBranch?.(branch.id)}
+                  className="group w-full py-3.5 first:pt-0 last:pb-0 text-left transition-colors"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-sm font-bold text-[var(--text-primary)] group-hover:underline decoration-[var(--volt)] decoration-2 underline-offset-4 transition-colors">
+                          {branch.label}
+                        </span>
+                        {branch.track === 'khtn' && (
+                          <span className="studio-khtn-stamp rounded-sm px-1.5 py-0.5 text-[10px] leading-none">
+                            Chuyên KHTN
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs text-[var(--text-muted)] mt-0.5 line-clamp-1">
+                        {branch.subtitle}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0 font-mono text-xs font-bold tabular-nums text-[var(--text-primary)]">
+                      <span>
+                        <strong className="text-[var(--mastery-mastered)]">{branch.mastered}</strong>
+                        <span className="text-[var(--text-muted)]">/{branch.total}</span>
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5 text-[var(--text-muted)] group-hover:translate-x-0.5 group-hover:text-[var(--text-primary)] transition-transform" />
+                    </div>
+                  </div>
+
+                  {/* Sharp Rectangular 3-State Segmented Mastery Progress Bar */}
+                  <div className="mt-2.5 flex h-2.5 w-full overflow-hidden rounded-sm border border-[var(--border-ink)]/30 dark:border-[var(--border-strong)] bg-[var(--mastery-unlearned-soft)]">
+                    {branch.masteredPct > 0 && (
+                      <div
+                        style={{ width: `${branch.masteredPct}%` }}
+                        className="h-full bg-[var(--mastery-mastered)] transition-all duration-300"
+                      />
+                    )}
+                    {branch.reviewPct > 0 && (
+                      <div
+                        style={{ width: `${branch.reviewPct}%` }}
+                        className="h-full bg-[var(--mastery-review)] transition-all duration-300"
+                      />
+                    )}
+                  </div>
+                </button>
               ))}
             </div>
-          </div>
+          </section>
 
-          {/* Quick stats row */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-            <div className="rounded-xl bg-slate-50/80 dark:bg-[#0B1311] border border-slate-200/70 dark:border-[#1E322C] p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-[#059669] dark:text-emerald-300 flex items-center justify-center shrink-0">
-                <CheckCircle2 className="w-5 h-5" />
-              </div>
-              <div>
-                <div className="text-xs text-slate-500 dark:text-slate-400">
-                  Đã hoàn thành
-                </div>
-                <div className="font-mono tabular-nums text-base font-bold text-slate-900 dark:text-white">
-                  {stats.completedCount} chuyên đề
-                </div>
-              </div>
-            </div>
-            <div className="rounded-xl bg-slate-50/80 dark:bg-[#0B1311] border border-slate-200/70 dark:border-[#1E322C] p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-[#D97706] dark:text-amber-300 flex items-center justify-center shrink-0">
-                <TrendingUp className="w-5 h-5" />
-              </div>
-              <div>
-                <div className="text-xs text-slate-500 dark:text-slate-400">
-                  Đang học dở
-                </div>
-                <div className="font-mono tabular-nums text-base font-bold text-slate-900 dark:text-white">
-                  {stats.inProgressCount} chuyên đề
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Cột phải (5 cols): Sổ tay Lỗi sai gần nhất & Lịch sử thi thử */}
-        <div className="lg:col-span-5 flex flex-col gap-5">
-          {/* Sổ tay Lỗi sai gần nhất */}
-          <div className="card-hub p-6 space-y-4">
+          {/* 3. Hàng đợi cần ôn lại */}
+          <section className="notebook-surface p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <ShieldAlert className="w-4 h-4 text-[#BE123C] dark:text-rose-400 shrink-0" />
-                <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                  Lỗi sai cần khắc phục ({mistakes.length})
+              <div>
+                <h2 className="text-base font-bold text-[var(--text-primary)]">
+                  Hàng đợi cần ôn lại
                 </h2>
+                <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                  Các chuyên đề đánh dấu &ldquo;Cần ôn / Dễ sai&rdquo; và ý barem vừa bỏ sót.
+                </p>
               </div>
               <button
                 type="button"
-                onClick={() => onNavigateTab?.('mistakes')}
-                className="text-xs font-semibold text-[#BE123C] dark:text-rose-300 hover:underline cursor-pointer shrink-0"
+                onClick={() => onNavigateTab?.('roadmap')}
+                className="text-xs font-semibold text-[var(--brand)] hover:underline whitespace-nowrap"
+              >
+                Xem lộ trình →
+              </button>
+            </div>
+
+            {reviewQueue.length === 0 ? (
+              <div className="rounded-xl border border-dashed border-[var(--border-strong)] p-4 text-xs sm:text-sm text-[var(--text-muted)] flex flex-wrap items-center justify-between gap-3">
+                <span>
+                  Chưa có bài nào trong hàng đợi cần ôn. Khi học bài, chọn mức &ldquo;Cần ôn / Dễ sai&rdquo; ở thanh bên phải để ghim vào đây.
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onOpenLab?.('parabola', 'co-ban')}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand)] hover:underline"
+                >
+                  <FlaskConical className="h-3.5 w-3.5" />
+                  <span>Thử 6 Lab Toán tương tác →</span>
+                </button>
+              </div>
+            ) : (
+              <div className="divide-y divide-[var(--border)]">
+                {reviewQueue.map((item) => (
+                  <div
+                    key={item.id}
+                    className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-xs text-[var(--mastery-review)] font-semibold">
+                        Cần ôn · {item.id} · {item.subject}
+                      </div>
+                      <div className="text-sm font-medium text-[var(--text-primary)] truncate">
+                        {item.title}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onOpenLesson?.(item.id)}
+                      className="shrink-0 rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--brand)] hover:text-[var(--brand)]"
+                    >
+                      Ôn ngay
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        </div>
+
+        {/* RIGHT RAIL (~32% -> 4 cols) */}
+        <aside className="lg:col-span-4 space-y-5">
+          {/* 1. Streak + Editable Exam Countdown */}
+          <section className="notebook-surface p-5 space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
+                <CalendarClock className="h-4 w-4 text-[var(--brand)]" />
+                <span>Đếm ngược ngày thi</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setDraftDate(examTargetDate);
+                  setEditingDate((v) => !v);
+                }}
+                aria-label="Chỉnh ngày thi mục tiêu"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--brand)] hover:underline"
+              >
+                <Edit3 className="h-3.5 w-3.5" />
+                <span>{examTargetDate ? 'Đổi ngày' : 'Đặt ngày'}</span>
+              </button>
+            </div>
+
+            {editingDate ? (
+              <div className="space-y-2.5">
+                <label className="block text-xs text-[var(--text-muted)]">
+                  Chọn ngày thi dự kiến của bạn (lưu riêng trên máy):
+                </label>
+                <input
+                  type="date"
+                  value={draftDate}
+                  onChange={(e) => setDraftDate(e.target.value)}
+                  className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-2 text-sm text-[var(--text-primary)]"
+                />
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleSaveDate}
+                    className="inline-flex items-center gap-1 rounded-lg bg-[var(--brand)] px-3 py-1.5 text-xs font-semibold text-[var(--brand-on)]"
+                  >
+                    <Check className="h-3.5 w-3.5" />
+                    <span>Lưu ngày</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setEditingDate(false)}
+                    className="rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)]"
+                  >
+                    Hủy
+                  </button>
+                </div>
+              </div>
+            ) : daysRemaining !== null ? (
+              <div className="flex items-baseline justify-between gap-2">
+                <div>
+                  <div className="font-mono text-3xl font-bold tabular-nums text-[var(--brand)]">
+                    {daysRemaining}
+                    <span className="ml-1.5 font-sans text-sm font-medium text-[var(--text-muted)]">
+                      ngày nữa
+                    </span>
+                  </div>
+                  <div className="text-xs text-[var(--text-muted)] mt-0.5 font-mono">
+                    Mục tiêu: {examTargetDate.split('-').reverse().join('/')}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                Chưa đặt ngày thi. Bấm <strong>Đặt ngày</strong> để chọn lịch thi Sở Hà Nội hoặc Chuyên KHTN của năm học bạn dự thi.
+              </div>
+            )}
+
+            <div className="border-t border-[var(--border)] pt-3.5 flex items-center justify-between text-xs">
+              <div className="flex items-center gap-1.5 font-semibold text-[var(--khtn)] tabular-nums">
+                <Flame className="h-4 w-4" />
+                <span>Chuỗi {streak} ngày</span>
+              </div>
+              <span className="font-mono tabular-nums text-[var(--text-muted)]">
+                Hôm nay: {todayCount}/{dailyGoal} bài
+              </span>
+            </div>
+          </section>
+
+          {/* 2. Hiểu nhanh trong 10 giây (Interactive Flip Card) */}
+          {activeFlash && (
+            <section className="notebook-surface p-5 space-y-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-sm font-bold text-[var(--text-primary)]">
+                  Hiểu nhanh trong 10 giây
+                </h2>
+                <span className="font-mono text-[11px] tabular-nums text-[var(--text-muted)]">
+                  {(flashIdx % flashCards.length) + 1}/{flashCards.length}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setFlashFlipped((v) => !v)}
+                className="w-full rounded-xl border-[1.5px] border-[var(--border)] bg-[var(--bg-page)] p-4 text-left transition-colors hover:border-[var(--border-ink)] min-h-[124px] flex flex-col justify-between gap-2"
+              >
+                <div className="inline-flex w-fit items-center rounded bg-[var(--volt-soft)] px-2 py-0.5 font-mono text-[10.5px] font-bold text-[#111110] dark:bg-[#22290F] dark:text-[#C8F135]">
+                  {flashFlipped
+                    ? `Trực giác bản chất (${activeFlash.topicId.toUpperCase()})`
+                    : `Công thức / Bổ đề (${activeFlash.topicId.toUpperCase()})`}
+                </div>
+                <div className="text-xs sm:text-[13px] text-[var(--text-primary)] leading-relaxed overflow-x-auto">
+                  <MathMarkdown
+                    content={
+                      flashFlipped
+                        ? activeFlash.back
+                        : formatLatexExpression(activeFlash.front, true)
+                    }
+                  />
+                </div>
+                <div className="text-[11px] text-[var(--text-muted)]">
+                  {flashFlipped ? 'Bấm để xem lại công thức' : 'Bấm để lật xem trực giác 10 giây'}
+                </div>
+              </button>
+
+              <div className="flex items-center justify-between text-xs">
+                <button
+                  type="button"
+                  onClick={() => onOpenLesson?.(activeFlash.topicId)}
+                  className="font-bold text-[var(--text-primary)] underline decoration-[var(--volt)] decoration-2 underline-offset-4 hover:opacity-80"
+                >
+                  Mở bài {activeFlash.topicId} →
+                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setFlashFlipped((v) => !v)}
+                    className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-[var(--border)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-ink)]"
+                  >
+                    <RotateCcw className="h-3 w-3" />
+                    <span>Lật</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFlashIdx((i) => (i + 1) % flashCards.length);
+                      setFlashFlipped(false);
+                    }}
+                    className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-[var(--border)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-ink)]"
+                  >
+                    <RefreshCw className="h-3 w-3" />
+                    <span>Thẻ khác</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* 3. Bẫy mất điểm gần đây */}
+          <section className="notebook-surface p-5 space-y-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-sm font-bold text-[var(--text-primary)]">
+                <ShieldAlert className="h-4 w-4 text-[var(--mastery-review)]" />
+                <span>Bẫy mất điểm gần đây</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigateTab?.('cheatsheets', 'mistakes')}
+                className="text-xs font-semibold text-[var(--brand)] hover:underline"
               >
                 Mở sổ tay →
               </button>
             </div>
 
             {mistakes.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-slate-200 dark:border-[#1E322C] p-4 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                Chưa có lỗi sai nào được ghi lại. Hãy lưu lại các bẫy mất điểm khi luyện đề để ôn lại nhanh.
-              </div>
+              <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+                Chưa có lỗi nào được ghi. Khi tự chấm đề ở <strong>Luyện đề</strong>, bạn có thể đẩy thẳng ý barem bị thiếu sang Sổ tay chỉ với 1 chạm.
+              </p>
             ) : (
-              <div className="space-y-2.5">
-                {mistakes.slice(0, 2).map((m, idx) => (
-                  <div
-                    key={m.id || idx}
-                    className="rounded-xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200/80 dark:border-rose-900/50 p-3.5 space-y-1"
-                  >
-                    <div className="text-[11px] font-semibold text-[#BE123C] dark:text-rose-300">
-                      {m.errorType}
+              <div className="space-y-3">
+                <div className="space-y-1.5">
+                  {topMistakeTags.map(([tag, count]) => (
+                    <div
+                      key={tag}
+                      className="flex items-center justify-between text-xs py-1 border-b border-[var(--border)] last:border-b-0"
+                    >
+                      <span className="font-medium text-[var(--text-secondary)] truncate pr-2">
+                        {tag}
+                      </span>
+                      <span className="font-mono font-bold tabular-nums text-[var(--brand)] shrink-0">
+                        {count} lần
+                      </span>
                     </div>
-                    <div className="text-[13px] font-medium text-slate-800 dark:text-slate-100 line-clamp-1">
-                      {m.problemName}
+                  ))}
+                </div>
+                {mistakes[0] && (
+                  <div className="rounded-lg bg-[var(--bg-subtle)] p-3 text-xs">
+                    <div className="font-semibold text-[var(--text-primary)] line-clamp-1">
+                      Gần nhất: {mistakes[0].problemName}
+                    </div>
+                    <div className="text-[var(--text-muted)] line-clamp-2 mt-0.5">
+                      {mistakes[0].lessonLearned || mistakes[0].takeaway}
                     </div>
                   </div>
-                ))}
+                )}
               </div>
             )}
-          </div>
-
-          {/* Lịch sử điểm thi thử KHTN / Sở HN */}
-          <div className="card-hub p-6 space-y-4 flex-1">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <BookMarked className="w-4 h-4 text-[#D97706] dark:text-amber-400 shrink-0" />
-                <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                  Lịch sử điểm thi thử
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => onNavigateTab?.('lab')}
-                className="text-xs font-semibold text-[#065F46] dark:text-emerald-300 hover:underline cursor-pointer shrink-0"
-              >
-                Tính điểm →
-              </button>
-            </div>
-
-            {recentExams.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-slate-200 dark:border-[#1E322C] p-4 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                Chưa có kết quả thi thử nào. Vào <strong>Phòng Luyện Thi</strong> để bấm giờ &amp; lưu điểm KHTN / Sở HN.
-              </div>
-            ) : (
-              <div className="space-y-2.5">
-                {recentExams.map((ex) => (
-                  <div
-                    key={ex.id}
-                    className="rounded-xl bg-slate-50/90 dark:bg-[#0B1311] border border-slate-200/70 dark:border-[#1E322C] px-3.5 py-3 flex items-center justify-between gap-3"
-                  >
-                    <div className="min-w-0">
-                      <div className="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate">
-                        {ex.mode} · {ex.date}
-                      </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
-                        {ex.detail}
-                      </div>
-                    </div>
-                    <span className="font-mono tabular-nums text-sm font-bold text-[#065F46] dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-lg border border-emerald-200/70 dark:border-emerald-800/60 shrink-0">
-                      {ex.total}/30
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
+          </section>
+        </aside>
+      </div>
     </div>
   );
 }

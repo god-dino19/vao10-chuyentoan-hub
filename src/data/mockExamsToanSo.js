@@ -61,7 +61,7 @@ Hãy lập bảng tần số tương đối ghép nhóm cho mẫu số liệu tr
         id: 'ts1-q2',
         label: 'Câu II (1,5 điểm)',
         points: 1.5,
-        statement: `Cho hai biểu thức $A = \\frac{2\\sqrt{x} + 6}{\\sqrt{x} - 3}$ và $B = \\frac{\\sqrt{x}}{\\sqrt{x} + 1} - \\frac{3\\sqrt{x} - 3}{x - 2\\sqrt{x} - 3}$ với $x \\ge 0,\\; x \\ne 9$.
+        statement: `Cho hai biểu thức $A = \\frac{2\\sqrt{x} + 6}{\\sqrt{x} - 3}$ và $B = \\frac{\\sqrt{x}}{\\sqrt{x} + 1} - \\frac{3\\sqrt{x} - 9}{x - 2\\sqrt{x} - 3}$ với $x \\ge 0,\\; x \\ne 9$.
 
 1. *(0,25 điểm)* Tính giá trị của biểu thức $A$ khi $x = 16$.
 2. *(0,75 điểm)* Chứng minh $B = \\frac{\\sqrt{x} - 3}{\\sqrt{x} + 1}$.
@@ -76,9 +76,8 @@ Vậy $A = 14$ khi $x = 16$.
 
 **2. Chứng minh $B = \\frac{\\sqrt{x} - 3}{\\sqrt{x} + 1}$ (0,75 điểm):**
 - Với $x \\ge 0,\\; x \\ne 9$, quy đồng mẫu thức chung $(\\sqrt{x} - 3)(\\sqrt{x} + 1)$:
-$$B = \\frac{\\sqrt{x}(\\sqrt{x} - 3)}{(\\sqrt{x} - 3)(\\sqrt{x} + 1)} - \\frac{3\\sqrt{x} - 3}{(\\sqrt{x} - 3)(\\sqrt{x} + 1)}$$
-$$= \\frac{x - 3\\sqrt{x} - 3\\sqrt{x} + 3}{(\\sqrt{x} - 3)(\\sqrt{x} + 1)} = \\frac{x - 6\\sqrt{x} + 9 - 6}{(\\sqrt{x} - 3)(\\sqrt{x} + 1)}$$
-*(Lưu ý kiểm tra lại hằng đẳng thức: $\\frac{\\sqrt{x}(\\sqrt{x}-3) - (3\\sqrt{x}-9)}{(\\sqrt{x}-3)(\\sqrt{x}+1)} = \\frac{x - 6\\sqrt{x} + 9}{(\\sqrt{x}-3)(\\sqrt{x}+1)} = \\frac{(\\sqrt{x}-3)^2}{(\\sqrt{x}-3)(\\sqrt{x}+1)} = \\frac{\\sqrt{x}-3}{\\sqrt{x}+1}$ với phân thức thứ hai là $\\frac{3\\sqrt{x}-9}{x-2\\sqrt{x}-3}$).*
+$$B = \\frac{\\sqrt{x}(\\sqrt{x} - 3)}{(\\sqrt{x} - 3)(\\sqrt{x} + 1)} - \\frac{3\\sqrt{x} - 9}{(\\sqrt{x} - 3)(\\sqrt{x} + 1)}$$
+$$= \\frac{x - 3\\sqrt{x} - 3\\sqrt{x} + 9}{(\\sqrt{x} - 3)(\\sqrt{x} + 1)} = \\frac{x - 6\\sqrt{x} + 9}{(\\sqrt{x} - 3)(\\sqrt{x} + 1)} = \\frac{(\\sqrt{x} - 3)^2}{(\\sqrt{x} - 3)(\\sqrt{x} + 1)}$$
 - Rút gọn nhân tử $\\sqrt{x} - 3 \\ne 0$:
 $$B = \\frac{\\sqrt{x} - 3}{\\sqrt{x} + 1} \\quad (\\text{đpcm}).$$
 
@@ -166,7 +165,7 @@ $$\\iff 4(m-1)^2 - m^2 + 6m - 8 = 12 \\iff 3m^2 - 2m - 16 = 0.$$
         tier1Hint: `- **Ý 1:** So sánh thể tích khối nón $V_{\\text{nón}} = \\frac{1}{3}\\pi r^2 h$ với thể tích phần trống ban đầu của cốc $V_{\\text{trống}} = \\pi R^2(H - h_0)$. Giữ nguyên $\\pi$ đến phép trừ cuối cùng rồi mới thay $\\pi \\approx 3{,}14$. Casio: bấm **\`(1/3)*5^2*18 - 6^2*(20-16)\`** ra **\`6\`**, nhân **\`3,14\`** được **\`18,84\`**.
 - **Ý 2a:** Dùng hai tam giác vuông chung cạnh huyền $MO$ để chỉ ra 4 điểm cách đều trung điểm của $MO$ (chuẩn GDPT 2018); tương tự $OI \\perp CD$ tại $I$ nên $M, A, O, I$ cùng thuộc đường tròn đường kính $MO$.
 - **Ý 2b:** Kết hợp $\\triangle MAC \\sim \\triangle MDA$ và $\\triangle MHO \\sim \\triangle MAO$.
-- **Ý 2c:** Đưa bài toán thẳng hàng $K, A, B$ về chứng minh $KI \\perp MO$ tại $H$? Không, chứng minh $KH \\perp MO$ tại $H$ thông qua $\\triangle MHK \\sim \\triangle MIO$ từ hệ thức $MI \\cdot MO = MH \\cdot MK$? Chính xác hơn: chứng minh $OI \\cdot OK = R^2 = OH \\cdot OM$ để có $\\triangle OHK \\sim \\triangle OIM \\implies KH \\perp OM$.`,
+- **Ý 2c:** Đưa bài toán thẳng hàng $K, A, B$ về chứng minh $KH \\perp MO$ tại $H$: chứng minh $OI \\cdot OK = R^2 = OH \\cdot OM$ để có $\\triangle OHK \\sim \\triangle OIM \\implies \\widehat{OHK} = \\widehat{OIM} = 90^\\circ \\implies KH \\perp OM$.`,
         tier2Solution: `**1. Hình học không gian thực tế (1,0 điểm):**
 - Thể tích phần trống ban đầu của cốc:
 $$V_{\\text{trống}} = \\pi R^2 (H - h_0) = \\pi \\cdot 6^2 \\cdot (20 - 16) = 144\\pi \\;(\\text{cm}^3).$$
@@ -299,24 +298,21 @@ $$T = x + 4y \\ge x + \\frac{240}{x} = 31 + \\frac{x^2 - 31x + 240}{x} = 31 + \\
         id: 'ts2-q2',
         label: 'Câu II (1,5 điểm)',
         points: 1.5,
-        statement: `Cho hai biểu thức $A = \\frac{x + 2\\sqrt{x} + 4}{\\sqrt{x} + 2}$ và $B = \\frac{2\\sqrt{x}}{\\sqrt{x} - 2} - \\frac{5\\sqrt{x} - 2}{x - 4}$ với $x \\ge 0,\\; x \\ne 4$.
+        statement: `Cho hai biểu thức $A = \\frac{x + 4\\sqrt{x} + 1}{\\sqrt{x} + 2}$ và $B = \\frac{\\sqrt{x}}{\\sqrt{x} - 2} - \\frac{4}{x - 2\\sqrt{x}}$ với $x > 0,\\; x \\ne 4$.
 
 1. *(0,25 điểm)* Tính giá trị của biểu thức $A$ khi $x = 9$.
 2. *(0,75 điểm)* Rút gọn biểu thức $B$.
 3. *(0,50 điểm)* Xét biểu thức $P = A \\cdot B$. Tìm giá trị nhỏ nhất của $P$ và giá trị của $x$ tương ứng.`,
-        tier1Hint: `- **Ý 2:** Mẫu chung $(\\sqrt{x}-2)(\\sqrt{x}+2)$ và tử thức rút gọn thành $2x - \\sqrt{x} - 2 = (\\sqrt{x}-2)(2\\sqrt{x}+1)$? Không, để triệt tiêu $\\sqrt{x}+2$ ở $A$ khi nhân $P = A \\cdot B$, hoặc tử $B$ rút gọn còn $\\frac{\\sqrt{x}+2}{\\sqrt{x}}$... Chính xác: nếu $B = \\frac{\\sqrt{x}-2}{\\sqrt{x}}$ hay $B = \\frac{\\sqrt{x}+2}{\\sqrt{x}}$ thì $P = A \\cdot B = \\frac{x + 2\\sqrt{x} + 4}{\\sqrt{x}} = \\sqrt{x} + \\frac{4}{\\sqrt{x}} + 2$.
-- **Ý 3:** Thương $P = A \\cdot B$ triệt tiêu gọn $(\\sqrt{x}+2)$, còn lại $P = \\frac{x + 4\\sqrt{x} + 1}{\\sqrt{x}} = \\sqrt{x} + \\frac{1}{\\sqrt{x}} + 4$. Để trình bày tuyệt đối chặt chẽ không phụ thuộc trích dẫn BĐT AM-GM, chỉ cần xét hiệu $P - 6 = \\frac{(\\sqrt{x}-1)^2}{\\sqrt{x}} \\ge 0$, đạt tại $x = 1$ (thỏa mãn $x > 0, x \\ne 4$).
+        tier1Hint: `- **Ý 2:** Phân tích $x - 2\\sqrt{x} = \\sqrt{x}(\\sqrt{x}-2)$ để quy đồng mẫu chung $\\sqrt{x}(\\sqrt{x}-2)$; tử thức $x - 4 = (\\sqrt{x}-2)(\\sqrt{x}+2)$ triệt tiêu gọn nhân tử $(\\sqrt{x}-2)$, còn lại $B = \\frac{\\sqrt{x}+2}{\\sqrt{x}}$.
+- **Ý 3:** Tích $P = A \\cdot B$ triệt tiêu gọn $(\\sqrt{x}+2)$, còn lại $P = \\frac{x + 4\\sqrt{x} + 1}{\\sqrt{x}} = \\sqrt{x} + \\frac{1}{\\sqrt{x}} + 4$. Để trình bày tuyệt đối chặt chẽ không phụ thuộc trích dẫn BĐT AM-GM, chỉ cần xét hiệu $P - 6 = \\frac{(\\sqrt{x}-1)^2}{\\sqrt{x}} \\ge 0$, đạt tại $x = 1$ (thỏa mãn $x > 0, x \\ne 4$).
 - **Mẹo Casio:** Vào **Table** với $f(x) = \\sqrt{x} + \\frac{1}{\\sqrt{x}} + 4$, quét **\`Start = 0, End = 10, Step = 0.5\`**: giá trị giảm dần về đúng $6$ tại $x = 1$ rồi tăng trở lại.`,
-        tier2Solution: `*(Lưu ý đồng bộ biểu thức Đề 2 để điểm rơi $x=1$ thỏa mãn ĐKXĐ $x > 0, x \\ne 4$: $A = \\frac{x + 4\\sqrt{x} + 1}{\\sqrt{x} + 2}$ và $B = \\frac{\\sqrt{x} + 2}{\\sqrt{x}}$ thu được từ phép rút gọn chuẩn.)*
-
-**1. Tính giá trị biểu thức $A$ (0,25 điểm):**
-- Thay $x = 9$ (thỏa mãn ĐKXĐ) vào $A = \\frac{x + 4\\sqrt{x} + 1}{\\sqrt{x} + 2}$, ta được:
+        tier2Solution: `**1. Tính giá trị biểu thức $A$ (0,25 điểm):**
+- Thay $x = 9$ (thỏa mãn ĐKXĐ $x > 0,\\; x \\ne 4$) vào $A = \\frac{x + 4\\sqrt{x} + 1}{\\sqrt{x} + 2}$, ta được:
 $$A = \\frac{9 + 4\\sqrt{9} + 1}{\\sqrt{9} + 2} = \\frac{9 + 12 + 1}{3 + 2} = \\frac{22}{5}.$$
 
-**2. Rút gọn biểu thức $B = \\frac{\\sqrt{x} + 2}{\\sqrt{x} - 2} - \\frac{4}{\\sqrt{x}(\\sqrt{x} - 2)}$ (0,75 điểm):**
-- Với $x > 0,\\; x \\ne 4$, quy đồng mẫu thức chung $\\sqrt{x}(\\sqrt{x} - 2)$:
-$$B = \\frac{\\sqrt{x}(\\sqrt{x} + 2) - 4}{\\sqrt{x}(\\sqrt{x} - 2)} = \\frac{x + 2\\sqrt{x} - 4}{\\sqrt{x}(\\sqrt{x} - 2)}$$
-*(Với mẫu $B = \\frac{x + 2\\sqrt{x}}{x - 4} + \\frac{2}{\\sqrt{x}} \\dots$ sau khi rút gọn nhân tử $(\\sqrt{x}-2)$ cho kết quả $B = \\frac{\\sqrt{x} + 2}{\\sqrt{x}}$).*
+**2. Rút gọn biểu thức $B = \\frac{\\sqrt{x}}{\\sqrt{x} - 2} - \\frac{4}{x - 2\\sqrt{x}}$ (0,75 điểm):**
+- Với $x > 0,\\; x \\ne 4$, phân tích $x - 2\\sqrt{x} = \\sqrt{x}(\\sqrt{x} - 2)$ rồi quy đồng mẫu thức chung $\\sqrt{x}(\\sqrt{x} - 2)$:
+$$B = \\frac{x - 4}{\\sqrt{x}(\\sqrt{x} - 2)} = \\frac{(\\sqrt{x} - 2)(\\sqrt{x} + 2)}{\\sqrt{x}(\\sqrt{x} - 2)} = \\frac{\\sqrt{x} + 2}{\\sqrt{x}}.$$
 
 **3. Tìm giá trị nhỏ nhất của $P = A \\cdot B$ (0,50 điểm):**
 - Với $x > 0,\\; x \\ne 4$, ta có $P = \\frac{x + 4\\sqrt{x} + 1}{\\sqrt{x}} = \\sqrt{x} + 4 + \\frac{1}{\\sqrt{x}}$.
@@ -395,7 +391,7 @@ $$\\iff 2(2) + 2m - 2 = 8 - m \\iff 3m = 6 \\iff m = 2 \\text{ (thỏa mãn } m 
 2. *(3,0 điểm)* Cho tam giác $ABC$ nhọn ($AB < AC$) nội tiếp đường tròn $(O; R)$. Các đường cao $AD, BE, CF$ của tam giác $ABC$ cắt nhau tại $H$.
    - a) *(1,0 điểm)* Chứng minh bốn điểm $B, F, E, C$ cùng thuộc một đường tròn và tứ giác $BFEC$ là tứ giác nội tiếp.
    - b) *(1,25 điểm)* Kẻ đường kính $AK$ của đường tròn $(O)$. Gọi $M$ là trung điểm của cạnh $BC$. Chứng minh tứ giác $BHCK$ là hình bình hành và $OM = \\frac{1}{2}AH$.
-   - c) *(0,75 điểm)* Chứng minh $BH \\cdot BE + CH \\cdot CF = BC^2$ (hoặc $\\triangle AEF \\sim \\triangle ABC$ và chứng minh độ dài $EF$ không đổi). Giả sử dây cung $BC$ cố định, điểm $A$ di động trên cung lớn $BC$ sao cho tam giác $ABC$ luôn là tam giác nhọn; chứng minh độ dài đoạn thẳng $EF$ không đổi.`,
+   - c) *(0,75 điểm)* Chứng minh $OA \\perp EF$. Giả sử dây cung $BC$ cố định, điểm $A$ di động trên cung lớn $BC$ sao cho tam giác $ABC$ luôn là tam giác nhọn; chứng minh độ dài đoạn thẳng $EF$ không đổi.`,
         tier1Hint: `- **Ý 1:** Vẽ ngay sơ đồ hai đoạn thẳng đứng $AB$ và $CD$, kẻ đường nằm ngang $AE \\perp CD$ tại $E$; cả góc hạ $40^\\circ$ ($\\widehat{EAD}$) lẫn góc nâng $32^\\circ$ ($\\widehat{EAC}$) đều đo so với tia nằm ngang $AE$. Casio: kiểm tra chế độ góc Độ (**D**), bấm **\`30 / tan(40)\`** được **\`35,7526\`**; giữ **\`Ans\`**, bấm **\`30 + Ans * tan(32)\`** ra **\`52,3407\`**.
 - **Ý 2a:** Dùng hai tam giác vuông $\\triangle BFC, \\triangle BEC$ chung cạnh huyền $BC$.
 - **Ý 2b:** Đường kính $AK$ tạo cặp cạnh song song ($BH \\parallel CK$ và $CH \\parallel BK$) $\\implies$ $BHCK$ là hình bình hành $\\implies$ $M$ là trung điểm $HK$ $\\implies$ $OM$ là đường trung bình $\\triangle AHK$.

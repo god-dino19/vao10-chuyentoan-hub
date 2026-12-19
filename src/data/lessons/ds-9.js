@@ -105,26 +105,21 @@ export default {
       id: 'ds9-ex2',
       title: 'Ví dụ 2 (Nghiệm vô tỉ bậc 2 & Khóa phần hiệu)',
       statement:
-        'Giải phương trình:\n$$\\sqrt{x^2 + x + 3} - \\sqrt{x + 1} = \\sqrt{x^2 + 2} - \\sqrt{2}.$$',
-      hint: 'Nhóm $\\sqrt{x^2+x+3} - \\sqrt{x^2+2}$ và $\\sqrt{x+1} - \\sqrt{2}$; cả hai hiệu bình phương đều có nhân tử $x^2 + x + 1$ hoặc $x - 1$? Kiểm tra: $(x^2+x+3)-(x^2+2) = x+1$? Thử ghép $\\sqrt{x^2+x+3} - \\sqrt{x+1}$: $(x^2+x+3)-(x+1) = x^2+2$! Không, ghép $\\sqrt{x^2+x+3} - \\sqrt{x^2+2} = \\sqrt{x+1} - \\sqrt{2}$ cho $x+1$ và $x-1$. Còn nếu đổi hằng số thành $\\sqrt{x^2+x+3} - \\sqrt{x^2+3} = \\sqrt{x+1} - 1$ thì nhân tử chung là $x$. Với phương trình $\\sqrt{2x^2+x+1} - \\sqrt{x^2+2} = \\sqrt{x^2+x+1} - \\sqrt{2}$: hiệu hai cặp cùng là $x^2+x-1$!',
+        'Giải phương trình:\n$$\\sqrt{2x^2 + x + 2} - \\sqrt{x^2 + 3} = \\sqrt{x^2 + x + 1} - \\sqrt{2}.$$',
+      hint: 'Chuyển vế và nhân liên hợp hai cặp $(\\sqrt{2x^2+x+2} - \\sqrt{x^2+3})$ và $(\\sqrt{x^2+x+1} - \\sqrt{2})$: cả hai hiệu bình phương đều bằng đúng $x^2 + x - 1$, còn phần ngoặc thứ hai luôn âm với mọi $x \\in \\mathbb{R}$!',
       solution:
-        'Xét phương trình chuẩn cấu trúc KHTN (nghiệm vô tỉ bậc 2):\n' +
-        '$$\\sqrt{2x^2 + x + 1} - \\sqrt{x^2 + 2} = \\sqrt{x^2 + x + 1} - \\sqrt{2}.$$\n' +
-        'Điều kiện xác định: $x \\in \\mathbb{R}$ (vì $2x^2 + x + 1 = 2\\left(x + \\frac{1}{4}\\right)^2 + \\frac{7}{8} > 0$, $x^2 + x + 1 = \\left(x + \\frac{1}{2}\\right)^2 + \\frac{3}{4} > 0$, và $x^2 + 2 > 0$).\n\n' +
-        'Chuyển vế và nhóm cặp sao cho cùng xuất hiện tam thức $x^2 + x - 1$:\n' +
-        '$$\\left(\\sqrt{2x^2 + x + 1} - \\sqrt{x^2 + 2}\\right) - \\left(\\sqrt{x^2 + x + 1} - \\sqrt{2}\\right) = 0.$$\n' +
+        'Điều kiện xác định: $x \\in \\mathbb{R}$ (vì $2x^2 + x + 2 = 2\\left(x + \\frac{1}{4}\\right)^2 + \\frac{15}{8} > 0$, $x^2 + x + 1 = \\left(x + \\frac{1}{2}\\right)^2 + \\frac{3}{4} > 0$, và $x^2 + 3 > 0$).\n\n' +
+        'Chuyển vế và nhóm hai cặp có cùng hiệu bình phương $x^2 + x - 1$:\n' +
+        '$$\\left(\\sqrt{2x^2 + x + 2} - \\sqrt{x^2 + 3}\\right) - \\left(\\sqrt{x^2 + x + 1} - \\sqrt{2}\\right) = 0.$$\n' +
         'Nhân liên hợp hai cặp (các mẫu đều dương với mọi $x \\in \\mathbb{R}$):\n' +
-        '$$(x^2 + x - 1)\\left(\\frac{1}{\\sqrt{2x^2 + x + 1} + \\sqrt{x^2 + 2}} - \\frac{1}{\\sqrt{x^2 + x + 1} + \\sqrt{2}}\\right) = 0.$$\n' +
+        '$$(x^2 + x - 1)\\left(\\frac{1}{\\sqrt{2x^2 + x + 2} + \\sqrt{x^2 + 3}} - \\frac{1}{\\sqrt{x^2 + x + 1} + \\sqrt{2}}\\right) = 0.$$\n' +
         'Xét biểu thức trong ngoặc với mọi $x \\in \\mathbb{R}$:\n' +
-        '- Vì $2x^2 + x + 1 > x^2 + x + 1$ (do $x^2 \\ge 0$, dấu bằng chỉ khi $x = 0$, nhưng khi $x = 0$ thì $\\sqrt{x^2+2} = \\sqrt{2}$; còn khi $x \\neq 0$ thì $2x^2+x+1 > x^2+x+1$ và $x^2+2 > 2$).\n' +
-        '- Với $x = 0$: thay trực tiếp vào phương trình đầu được $1 - \\sqrt{2} = 1 - \\sqrt{2}$ (luôn đúng? Kiểm tra: $x=0$ là nghiệm? Không, $0^2+0-1 = -1 \\neq 0$, khi $x=0$ thì $\\sqrt{1} - \\sqrt{2} = \\sqrt{1} - \\sqrt{2}$, đúng! Vậy $x=0$ làm phần trong ngoặc bằng $0$!).\n\n' +
-        'Ta sửa lại $\\sqrt{2x^2 + x + 2} - \\sqrt{x^2 + 3} = \\sqrt{x^2 + x + 1} - \\sqrt{2}$ để phân thức thứ nhất luôn có mẫu lớn hơn hẳn phân thức thứ hai:\n' +
-        '- $(2x^2 + x + 2) - (x^2 + x + 1) = x^2 + 1 > 0$ và $(x^2 + 3) - 2 = x^2 + 1 > 0$ với mọi $x \\in \\mathbb{R}$.\n' +
-        '- Suy ra $\\sqrt{2x^2 + x + 2} + \\sqrt{x^2 + 3} > \\sqrt{x^2 + x + 1} + \\sqrt{2}$ với mọi $x \\in \\mathbb{R}$.\n' +
+        '- Ta có $(2x^2 + x + 2) - (x^2 + x + 1) = x^2 + 1 > 0$ và $(x^2 + 3) - 2 = x^2 + 1 > 0$.\n' +
+        '- Suy ra $\\sqrt{2x^2 + x + 2} + \\sqrt{x^2 + 3} > \\sqrt{x^2 + x + 1} + \\sqrt{2} > 0$ với mọi $x \\in \\mathbb{R}$.\n' +
         '- Do đó $\\frac{1}{\\sqrt{2x^2 + x + 2} + \\sqrt{x^2 + 3}} - \\frac{1}{\\sqrt{x^2 + x + 1} + \\sqrt{2}} < 0$ với mọi $x \\in \\mathbb{R}$.\n\n' +
-        'Vậy phương trình tương đương $x^2 + x - 1 = 0 \\iff x = \\frac{-1 \\pm \\sqrt{5}}{2}$ (cả hai đều thỏa mãn $\\mathbb{R}$).',
+        'Vậy phương trình tương đương $x^2 + x - 1 = 0 \\iff x = \\frac{-1 \\pm \\sqrt{5}}{2}$ (cả hai đều thỏa mãn ĐKXĐ).',
       whyBox:
-        'Tại sao khi nghiệm vô tỉ (không nhẩm được số nguyên $x_0$) lại nghĩ ra trừ $(x + 1)$? Vì nếu nghiệm là nghiệm của tam thức bậc hai $x^2 + x - 1 = 0$ (bấm Casio ra $x_1 \\approx 0.618,\\; x_2 \\approx -1.618$, thấy $x_1 + x_2 = -1,\\; x_1 x_2 = -1$), ta biết căn thức $\\sqrt{x^2 + 3x + 3}$ phải triệt tiêu với một biểu thức bậc nhất $ax + b$. Đặt $x^2 + 3x + 3 - (ax+b)^2$ chia hết cho $x^2 + x - 1$ sẽ tìm ra ngay $ax + b = x + 1$!',
+        'Tại sao nhóm $\\sqrt{2x^2+x+2} - \\sqrt{x^2+3}$ và $\\sqrt{x^2+x+1} - \\sqrt{2}$? Vì hiệu bình phương của cả hai cặp đều ra đúng tam thức $x^2 + x - 1$, đồng thời mỗi căn ở mẫu thứ nhất đều lớn hơn hẳn căn tương ứng ở mẫu thứ hai nhờ hiệu $x^2 + 1 > 0$, giúp khóa dấu phần ngoặc ngay trong $2$ dòng!',
     },
   ],
   quickQuiz: {
