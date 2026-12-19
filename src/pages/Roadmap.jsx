@@ -16,6 +16,8 @@ import {
   getCardPreviewSentence,
   getDefaultTrackForLesson,
   getLessonBadgeMeta,
+  matchesStudyPart,
+  matchesStudySubject,
   matchesTargetMode,
   normalizeVietnamese,
 } from '../utils/studyEngine';
@@ -73,20 +75,20 @@ export function Roadmap({
     [effectiveMode]
   );
 
-  // Preserve exact recommended study order from CURRICULUM (Bài 1 -> cuối within each subject)
+  // Preserve exact recommended study order from CURRICULUM (Bài 1 -> cuối within each visible subject)
   const studyOrderByLessonId = useMemo(() => {
     const map = new Map();
-    for (const subj of STUDY_SUBJECTS) {
+    for (const subj of visibleSubjects) {
       let idx = 1;
       for (const lesson of CURRICULUM) {
-        if (subj.match(lesson)) {
+        if (matchesStudySubject(subj, lesson, effectiveMode)) {
           map.set(lesson.id, idx);
           idx += 1;
         }
       }
     }
     return map;
-  }, []);
+  }, [visibleSubjects, effectiveMode]);
 
   const visibleBase = useMemo(() => {
     return CURRICULUM.filter((lesson) => {
@@ -103,10 +105,12 @@ export function Roadmap({
   const filteredLessons = useMemo(() => {
     return visibleBase.filter((lesson) => {
       if (activeSubjectObj) {
-        if (!activeSubjectObj.match(lesson)) return false;
+        if (!matchesStudySubject(activeSubjectObj, lesson, effectiveMode)) return false;
         if (selectedPart !== 'all') {
           const partObj = activeSubjectObj.parts.find((p) => p.id === selectedPart);
-          if (partObj && lesson.group !== partObj.groupMatch) return false;
+          if (partObj && !matchesStudyPart(activeSubjectObj, partObj, lesson, effectiveMode)) {
+            return false;
+          }
         }
       }
 
@@ -124,7 +128,7 @@ export function Roadmap({
 
       return true;
     });
-  }, [visibleBase, activeSubjectObj, selectedPart, masteryFilter, normQuery, masteryMap]);
+  }, [visibleBase, activeSubjectObj, selectedPart, effectiveMode, masteryFilter, normQuery, masteryMap]);
 
   // Group into clear Subject + Exam Part sections in exact study order
   const groupedSections = useMemo(() => {
@@ -138,11 +142,11 @@ export function Roadmap({
           : subj.parts;
 
       for (const part of targetParts) {
-        const allInPart = CURRICULUM.filter(
-          (c) => subj.match(c) && c.group === part.groupMatch
+        const allInPart = visibleBase.filter((c) =>
+          matchesStudyPart(subj, part, c, effectiveMode)
         );
-        const lessons = filteredLessons.filter(
-          (c) => subj.match(c) && c.group === part.groupMatch
+        const lessons = filteredLessons.filter((c) =>
+          matchesStudyPart(subj, part, c, effectiveMode)
         );
         if (lessons.length === 0) continue;
 
@@ -163,7 +167,7 @@ export function Roadmap({
     }
 
     return sections;
-  }, [activeSubjectObj, visibleSubjects, selectedPart, filteredLessons, masteryMap]);
+  }, [activeSubjectObj, visibleSubjects, visibleBase, selectedPart, effectiveMode, filteredLessons, masteryMap]);
 
   const handleSelectSubject = (subjId) => {
     setSelectedSubject(subjId);
@@ -229,7 +233,9 @@ export function Roadmap({
                 Tất cả môn ({visibleBase.length})
               </button>
               {visibleSubjects.map((s) => {
-                const count = visibleBase.filter((c) => s.match(c)).length;
+                const count = visibleBase.filter((c) =>
+                  matchesStudySubject(s, c, effectiveMode)
+                ).length;
                 return (
                   <button
                     key={s.id}
@@ -267,8 +273,8 @@ export function Roadmap({
                   Tất cả phần
                 </button>
                 {activeSubjectObj.parts.map((p) => {
-                  const pCount = visibleBase.filter(
-                    (c) => activeSubjectObj.match(c) && c.group === p.groupMatch
+                  const pCount = visibleBase.filter((c) =>
+                    matchesStudyPart(activeSubjectObj, p, c, effectiveMode)
                   ).length;
                   return (
                     <button

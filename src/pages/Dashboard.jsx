@@ -22,6 +22,7 @@ import {
   getCardPreviewSentence,
   getDefaultTrackForLesson,
   getLessonBadgeMeta,
+  matchesStudyPart,
   matchesTargetMode,
 } from '../utils/studyEngine';
 import MathMarkdown from '../components/MathMarkdown';
@@ -322,8 +323,8 @@ export function Dashboard({
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {subj.parts.map((part) => {
-                      const partCount = CURRICULUM.filter(
-                        (c) => subj.match(c) && c.group === part.groupMatch
+                      const partCount = visibleCurriculum.filter((c) =>
+                        matchesStudyPart(subj, part, c, targetMode)
                       ).length;
                       return (
                         <button

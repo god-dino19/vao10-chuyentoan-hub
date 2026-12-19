@@ -334,6 +334,7 @@ export interface StudyPartFilter {
   label: string;
   shortLabel: string;
   groupMatch: string;
+  soHnBridgeIds?: string[];
 }
 
 export interface StudySubjectFilter {
@@ -356,8 +357,8 @@ export const STUDY_SUBJECTS: StudySubjectFilter[] = [
       { id: 'cau-1', label: 'Câu I: Thống kê & Xác suất', shortLabel: 'Câu I: Thống kê–XS', groupMatch: 'Câu I: Thống kê & Xác suất' },
       { id: 'cau-2', label: 'Câu II: Biểu thức căn', shortLabel: 'Câu II: Căn thức', groupMatch: 'Câu II: Biểu thức căn' },
       { id: 'cau-3', label: 'Câu III: Lập PT/HPT & Vi-ét', shortLabel: 'Câu III: PT & Vi-ét', groupMatch: 'Câu III: Lập PT/HPT & Viète' },
-      { id: 'cau-4', label: 'Câu IV: Hình học & Thực tế', shortLabel: 'Câu IV: Hình học', groupMatch: 'Câu IV: Hình học & Thực tế' },
-      { id: 'cau-5', label: 'Câu V: Tối ưu & Cực trị', shortLabel: 'Câu V: Tối ưu', groupMatch: 'Câu V: Tối ưu & Cực trị' },
+      { id: 'cau-4', label: 'Câu IV: Hình học & Thực tế', shortLabel: 'Câu IV: Hình học', groupMatch: 'Câu IV: Hình học & Thực tế', soHnBridgeIds: ['hh-1'] },
+      { id: 'cau-5', label: 'Câu V: Tối ưu & Cực trị', shortLabel: 'Câu V: Tối ưu', groupMatch: 'Câu V: Tối ưu & Cực trị', soHnBridgeIds: ['ds-3'] },
     ],
   },
   {
@@ -397,6 +398,29 @@ export const STUDY_SUBJECTS: StudySubjectFilter[] = [
     ],
   },
 ];
+
+export function matchesStudyPart(
+  subj: StudySubjectFilter,
+  part: StudyPartFilter,
+  lesson: { id: string; stage: number; subject: string; group?: string },
+  mode: TargetMode = 'khtn-so'
+): boolean {
+  if (subj.match(lesson) && lesson.group === part.groupMatch) return true;
+  if (mode === 'so-hn' && part.soHnBridgeIds?.includes(lesson.id)) return true;
+  return false;
+}
+
+export function matchesStudySubject(
+  subj: StudySubjectFilter,
+  lesson: { id: string; stage: number; subject: string; group?: string },
+  mode: TargetMode = 'khtn-so'
+): boolean {
+  if (subj.match(lesson)) return true;
+  if (mode === 'so-hn') {
+    return subj.parts.some((p) => p.soHnBridgeIds?.includes(lesson.id));
+  }
+  return false;
+}
 
 export interface LessonBadgeMeta {
   subjectLabel: string;
